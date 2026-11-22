@@ -2678,7 +2678,7 @@
     window.__rcUnit = viewUnit;
     var admin = isAdmin();
 
-    var all = await getData('recebimentos-anexos', []);
+    var all; try{ all = await getDataFresh('recebimentos-anexos', []); }catch(e){ all = await getData('recebimentos-anexos', []); }
     var itensUnit = all.filter(function(r){ return r.unit===viewUnit; });
     var pendentes = itensUnit.filter(function(r){ return r.status!=='lancado'; })
       .sort(function(a,b){ return (b.data+b.enviadoEm).localeCompare(a.data+a.enviadoEm); });
@@ -2777,7 +2777,7 @@
         lancadoPor: null,
         lancadoEm: null
       };
-      var allNow = await getData('recebimentos-anexos', []);
+      var allNow = await getDataFresh('recebimentos-anexos', []);
       allNow.push(novo);
       var saved = await setData('recebimentos-anexos', allNow);
       if(!saved){
@@ -2816,7 +2816,7 @@
     main.querySelectorAll('[data-rc-lancar]').forEach(function(btn){
       btn.onclick = async function(){
         var id = btn.getAttribute('data-rc-lancar');
-        var allNow = await getData('recebimentos-anexos', []);
+        var allNow = await getDataFresh('recebimentos-anexos', []);
         var item = allNow.find(function(x){ return x.id===id; });
         if(!item) return;
         item.status = 'lancado';
@@ -2833,7 +2833,7 @@
       btn.onclick = async function(){
         var id = btn.getAttribute('data-rc-remover');
         if(!(await showConfirm('Remover esta foto de recebimento? Essa ação não pode ser desfeita.', 'Remover'))) return;
-        var allNow = await getData('recebimentos-anexos', []);
+        var allNow = await getDataFresh('recebimentos-anexos', []);
         allNow = allNow.filter(function(x){ return x.id!==id; });
         var saved = await setData('recebimentos-anexos', allNow);
         if(!saved) return;
