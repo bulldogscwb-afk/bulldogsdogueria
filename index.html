@@ -501,7 +501,7 @@
   .ct-small{display:block; font-size:11px; color:var(--muted); white-space:normal;}
   .ct-conf{margin-top:12px; font-size:13px; padding:10px 12px; background:var(--card); border:1px dashed var(--line); border-radius:10px;}
   .ct-limp{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr)); gap:8px;}
-  .ct-lp{display:flex; gap:10px; align-items:center; padding:11px 12px; border:1px solid var(--line); background:var(--paper); border-radius:10px; cursor:pointer; font-size:14px;} .ct-lp.feito{background:#E9F5E7; border-color:#B7DBB3;} .ct-lp input{width:24px; height:24px; accent-color:var(--ember); flex-shrink:0;} .ct-lp small{display:block; font-size:11px; color:var(--ok-txt);}
+  .ct-lp{display:flex; gap:10px; align-items:center; padding:11px 12px; border:1px solid var(--line); background:var(--paper); border-radius:10px; cursor:pointer; font-size:14px;} .ct-lp.feito{background:#E9F5E7; border-color:#B7DBB3;} .ct-lp input{width:24px; height:24px; accent-color:var(--ember); flex-shrink:0;} .ct-lp.atrasado{background:#FDECEA; border-color:#F0B5AD;} .ct-atr{color:#B3261E !important; font-weight:700;} .ct-lp small{display:block; font-size:11px; color:var(--ok-txt);}
   .ct-cal{display:grid; grid-template-columns:repeat(7,1fr); gap:5px;} .ct-cd{border:1px solid var(--line); background:var(--paper); border-radius:8px; padding:9px 0; font-weight:600; font-size:13px; text-align:center; color:var(--ink-2);} .ct-cd.fut{opacity:.4;} .ct-cd.ok{background:#D8EFD6; border-color:#9CCB98;} .ct-cd.warn{background:#FFF0C7; border-color:#E6C25A;} .ct-cd.bad{background:#FBD9D0; border-color:#E59C88;} .ct-cd.sel{outline:2px solid var(--ink);}
 
   .toast{position:fixed; bottom:calc(20px + env(safe-area-inset-bottom)); right:20px; z-index:10001; background:var(--ink); color:#fff; padding:12px 16px; border-radius:9px; font-size:13px; font-weight:500; box-shadow:var(--shadow-lg); opacity:0; transform:translateY(10px); transition:opacity .25s, transform .25s; z-index:9999; max-width:300px; line-height:1.4;}
@@ -5861,7 +5861,9 @@
       var nvO = cs.oleoSem ? 'warn' : (cs.oleoDias>=15 ? 'bad' : (cs.oleoDias>=7 ? 'warn' : 'ok'));
       if(nvO!=='ok') atencao++;
       cards.push(pnCard(nvO, 'Óleo da fritadeira', cs.oleoSem ? 'sem registro' : cs.oleoDias + ' dia(s)', cs.oleoDias>=15 ? 'Vencido: trocar já' : (cs.oleoDias>=7 ? 'Hora de trocar (7 dias)' : (cs.oleoSem ? 'Registre a última troca' : 'Dentro do prazo')), 'controles'));
-      cards.push(pnCard(cs.limpFeitos===cs.limpTotal ? 'ok' : (cs.limpFeitos>0 ? 'info' : 'info'), 'Limpeza de hoje', cs.limpFeitos + ' de ' + cs.limpTotal, 'locais limpos', 'controles'));
+      var nvL = cs.limpAtraso>0 ? 'warn' : (cs.limpFeitos===cs.limpTotal && cs.limpPend===0 ? 'ok' : 'info');
+      if(nvL==='warn') atencao++;
+      cards.push(pnCard(nvL, 'Limpeza de hoje', cs.limpFeitos + ' de ' + cs.limpTotal, 'diários' + (cs.limpAtraso ? ' · ' + cs.limpAtraso + ' semanal/mensal atrasado(s)' : (cs.limpPend ? ' · ' + cs.limpPend + ' semanal/mensal pendente(s)' : '')), 'controles'));
     }catch(e){}
     // 8) Manutenção
     try{
@@ -6094,6 +6096,7 @@
   var CT_PADRAO = {
     equip:[{id:'e1',nome:'Geladeira 1',tipo:'gel'},{id:'e2',nome:'Geladeira 2',tipo:'gel'},{id:'e3',nome:'Geladeira 3',tipo:'gel'},{id:'e4',nome:'Geladeira 4',tipo:'gel'},{id:'e5',nome:'Freezer 1',tipo:'fre'},{id:'e6',nome:'Freezer 2',tipo:'fre'},{id:'e7',nome:'Freezer 3',tipo:'fre'},{id:'e8',nome:'Estufa',tipo:'est'}],
     limpeza:['Piso','Ralo','Parede','Portas','Interruptor','Teto','Luminárias','Janelas / vidros','Bancadas','Prateleiras','Geladeira 1','Geladeira 2','Geladeira 3','Geladeira 4','Freezer 1','Freezer 2','Freezer 3','Lixeiras','Masseira','Forno'],
+    limpezaFreq:{'Piso':'d','Ralo':'d','Bancadas':'d','Lixeiras':'d','Parede':'s','Portas':'s','Interruptor':'s','Prateleiras':'s','Geladeira 1':'s','Geladeira 2':'s','Geladeira 3':'s','Geladeira 4':'s','Freezer 1':'s','Freezer 2':'s','Freezer 3':'s','Masseira':'s','Forno':'s','Teto':'m','Luminárias':'m','Janelas / vidros':'m'},
     fritadeiras:['Fritadeira 1'],
     setores:['Cozinha','Salão','Expedição'],
     refResfriado:7, refCongelado:-12
@@ -6371,50 +6374,91 @@
     var cf = corpo.querySelector('#ct-cfg'); if(cf) cf.onclick = function(){ ctConfigurar(ctx, function(){ renderControles(ctx.main); }); };
   }
 
-  // ---------- Limpeza mensal ----------
+  // ---------- Frequência da limpeza (diária, semanal, mensal) ----------
+  var CT_FREQ_TXT = {d:'diário', s:'semanal', m:'mensal'};
+  function ctFreq(cfg, nome){ var f = (cfg.limpezaFreq||{})[nome]; return (f==='s' || f==='m') ? f : 'd'; }
+  function ctDiasEntre(a, b){ var pa = a.split('-'), pb = b.split('-'); return Math.round((new Date(+pb[0], +pb[1]-1, +pb[2]) - new Date(+pa[0], +pa[1]-1, +pa[2])) / 86400000); }
+  async function ctLerLimpeza(unit, dia){
+    var meses = {}; [dia, clSomaDias(dia, -31), clSomaDias(dia, -62)].forEach(function(d){ meses[ctMes(d)] = 1; });
+    var listas = await Promise.all(Object.keys(meses).map(function(m){ return ctLer('controles-limpeza-' + m + '-' + unit); }));
+    var todos = []; listas.forEach(function(l){ todos = todos.concat(l); });
+    return todos;
+  }
+  // Para cada local: frequência, se já foi feito no período (semana de segunda a domingo, ou mês) e se está atrasado.
+  function ctLimpStatus(cfg, regs, dia){
+    var seg = clSomaDias(dia, -((clDiaSemana(dia)+6)%7));
+    var iniMes = ctMes(dia) + '-01';
+    return cfg.limpeza.map(function(nome, i){
+      var f = ctFreq(cfg, nome);
+      var meus = regs.filter(function(r){ return r.area===nome && r.data<=dia; }).sort(function(a,b){ return b.data.localeCompare(a.data); });
+      var ultimo = meus[0] || null;
+      if(f==='d'){ var hojeR = regs.find(function(r){ return r.id===dia + '|' + i; }) || null; return {i:i, nome:nome, f:f, rec:hojeR, ultima:ultimo?ultimo.data:null, atrasado:false}; }
+      var ini = f==='s' ? seg : iniMes;
+      var noPeriodo = ultimo && ultimo.data>=ini ? ultimo : null;
+      var limite = f==='s' ? 7 : 30;
+      var atrasado = !noPeriodo && !!ultimo && ctDiasEntre(ultimo.data, dia) > limite;
+      return {i:i, nome:nome, f:f, rec:noPeriodo, ultima:ultimo?ultimo.data:null, atrasado:atrasado};
+    });
+  }
+
+  // ---------- Limpeza (diária, semanal e mensal) ----------
   async function ctLimpeza(corpo, ctx){
     var hoje = clHoje();
     var S = window.__ctL || (window.__ctL = {dia:hoje});
     var dia = S.dia > hoje ? hoje : S.dia;
     var mes = ctMes(dia);
     var chave = 'controles-limpeza-' + mes + '-' + ctx.unit;
-    var regs = await ctLer(chave);
+    var regs = await ctLerLimpeza(ctx.unit, dia);
     var areas = ctx.cfg.limpeza;
     var podeEditar = (dia===hoje) || ctx.admin;
-    var feitosDia = areas.filter(function(a, i){ return regs.find(function(r){ return r.id===dia + '|' + i; }); }).length;
-    var h = '<div class="ct-bar"><button class="btn" id="cl-ant">‹</button><div class="cl-nav-mid"><div class="cl-nav-dia" style="font-size:20px;">' + fmtDateBR(dia) + (dia===hoje ? ' · hoje' : '') + '</div><div class="cl-nav-data">' + feitosDia + ' de ' + areas.length + ' limpos</div></div><button class="btn" id="cl-prox"' + (dia>=hoje ? ' disabled' : '') + '>›</button></div>';
+    var st = ctLimpStatus(ctx.cfg, regs, dia);
+    var diarios = st.filter(function(x){ return x.f==='d'; });
+    var semanais = st.filter(function(x){ return x.f==='s'; });
+    var mensais = st.filter(function(x){ return x.f==='m'; });
+    var feitosDia = diarios.filter(function(x){ return x.rec; }).length;
+    var pend = semanais.concat(mensais).filter(function(x){ return !x.rec; }).length;
+    var h = '<div class="ct-bar"><button class="btn" id="cl-ant">‹</button><div class="cl-nav-mid"><div class="cl-nav-dia" style="font-size:20px;">' + fmtDateBR(dia) + (dia===hoje ? ' · hoje' : '') + '</div><div class="cl-nav-data">' + feitosDia + ' de ' + diarios.length + ' diários' + (pend ? ' · ' + pend + ' pendente(s) semanal/mensal' : '') + '</div></div><button class="btn" id="cl-prox"' + (dia>=hoje ? ' disabled' : '') + '>›</button></div>';
     if(!podeEditar) h += '<div class="cl-aviso" style="margin-bottom:10px;">Só dono e gerente alteram dias passados.</div>';
-    h += '<div class="cl-bar" style="margin-bottom:12px;"><div class="cl-bar-fill" style="width:' + (areas.length ? Math.round(feitosDia/areas.length*100) : 0) + '%"></div></div><div class="ct-limp">';
-    areas.forEach(function(a, i){
-      var r = regs.find(function(x){ return x.id===dia + '|' + i; });
-      h += '<label class="ct-lp' + (r ? ' feito' : '') + '"><input type="checkbox" data-cl-a="' + i + '"' + (r ? ' checked' : '') + (podeEditar ? '' : ' disabled') + '><span>' + escapeHtml(a) + (r ? '<small>' + escapeHtml(r.por||'') + '</small>' : '') + '</span></label>';
-    });
-    h += '</div>';
-    // resumo do mês
+    h += '<div class="cl-bar" style="margin-bottom:12px;"><div class="cl-bar-fill" style="width:' + (diarios.length ? Math.round(feitosDia/diarios.length*100) : 0) + '%"></div></div>';
+    function linha(x){
+      var r = x.rec;
+      var info = '';
+      if(r){ info = '<small>' + (x.f==='d' ? '' : 'feito em ' + fmtDateBR(r.data) + ' · ') + escapeHtml(r.por||'') + '</small>'; }
+      else if(x.f!=='d'){ info = '<small class="' + (x.atrasado ? 'ct-atr' : '') + '">' + (x.ultima ? 'última vez: ' + fmtDateBR(x.ultima) : 'sem registro ainda') + (x.atrasado ? ' · atrasado' : '') + '</small>'; }
+      return '<label class="ct-lp' + (r ? ' feito' : '') + (x.atrasado ? ' atrasado' : '') + '"><input type="checkbox" data-cl-a="' + x.i + '"' + (r ? ' checked' : '') + (podeEditar ? '' : ' disabled') + '><span>' + escapeHtml(x.nome) + info + '</span></label>';
+    }
+    function bloco(titulo, lista){
+      if(!lista.length) return '';
+      return '<div class="ct-t">' + titulo + '</div><div class="ct-limp">' + lista.map(linha).join('') + '</div>';
+    }
+    h += bloco('Todo dia', diarios);
+    h += bloco('Esta semana (uma vez, de segunda a domingo)', semanais);
+    h += bloco('Este mês (uma vez)', mensais);
     var nd = ctDiasDoMes(mes);
-    h += '<div class="ct-t">Resumo de ' + ctMesTxt(mes) + '</div><div class="ct-cal">';
+    h += '<div class="ct-t">Resumo de ' + ctMesTxt(mes) + ' · locais diários</div><div class="ct-cal">';
     for(var d=1; d<=nd; d++){
       var iso = mes + '-' + String(d).padStart(2,'0');
       if(iso>hoje){ h += '<span class="ct-cd fut">' + d + '</span>'; continue; }
-      var n = areas.filter(function(a, i){ return regs.find(function(r){ return r.id===iso + '|' + i; }); }).length;
-      var cls = n===areas.length ? 'ok' : (n>0 ? 'warn' : 'bad');
+      var n = diarios.filter(function(x){ return regs.find(function(r){ return r.id===iso + '|' + x.i; }); }).length;
+      var cls = n===diarios.length ? 'ok' : (n>0 ? 'warn' : 'bad');
       h += '<button class="ct-cd ' + cls + (iso===dia ? ' sel' : '') + '" data-cl-d="' + iso + '">' + d + '</button>';
     }
     h += '</div>';
     var conf = await ctConferencia('limpeza', mes, ctx.unit, ctx.admin, function(){ ctLimpeza(corpo, ctx); });
     h += conf.html;
-    if(ctx.admin) h += '<button class="btn" id="ct-cfg" style="margin-top:12px;"><i class="ti ti-settings"></i> Configurar locais de limpeza</button>';
+    if(ctx.admin) h += '<button class="btn" id="ct-cfg" style="margin-top:12px;"><i class="ti ti-settings"></i> Configurar locais e frequência</button>';
     corpo.innerHTML = h; conf.ligar(corpo);
     corpo.querySelector('#cl-ant').onclick = function(){ S.dia = clSomaDias(dia, -1); ctLimpeza(corpo, ctx); };
     corpo.querySelector('#cl-prox').onclick = function(){ S.dia = clSomaDias(dia, 1); ctLimpeza(corpo, ctx); };
     corpo.querySelectorAll('[data-cl-d]').forEach(function(b){ b.onclick = function(){ S.dia = b.getAttribute('data-cl-d'); ctLimpeza(corpo, ctx); }; });
     corpo.querySelectorAll('[data-cl-a]').forEach(function(cb){
       cb.onchange = async function(){
-        var i = +cb.getAttribute('data-cl-a'), id = dia + '|' + i;
+        var i = +cb.getAttribute('data-cl-a');
+        var x = st.find(function(y){ return y.i===i; });
         cb.disabled = true;
         try{
-          if(cb.checked) await ctSalvarItens(chave, [{id:id, data:dia, area:areas[i], por:ctQuem(), em:new Date().toISOString()}]);
-          else await ctRemover(chave, id);
+          if(cb.checked) await ctSalvarItens(chave, [{id:dia + '|' + i, data:dia, area:areas[i], por:ctQuem(), em:new Date().toISOString()}]);
+          else if(x && x.rec) await ctRemover('controles-limpeza-' + ctMes(x.rec.data) + '-' + ctx.unit, x.rec.id);
         }catch(e){ showToast('Não consegui salvar. Tente de novo.', 'error'); }
         var y = window.scrollY; await ctLimpeza(corpo, ctx); window.scrollTo(0, y);
       };
@@ -6428,7 +6472,7 @@
     var ov = document.createElement('div'); ov.className = 'form-modal-overlay';
     ov.innerHTML = '<div class="form-modal-box"><div class="cl-run-title">Configurar controles · ' + labelUnit(ctx.unit) + '</div>' +
       '<div class="form-field" style="margin-top:12px;"><label>Equipamentos (um por linha: nome | tipo). Tipos: gel, fre, est</label><textarea id="cf-eq" rows="9" class="grid-input wide" style="width:100%;">' + escapeHtml(cfg.equip.map(function(e){ return e.nome + ' | ' + e.tipo; }).join('\n')) + '</textarea><div class="cl-card-sub">gel = geladeira (até 4°C) · fre = freezer (−18 a −5°C) · est = estufa (acima de 60°C). Máximo de 9 equipamentos no papel; aqui não há limite.</div></div>' +
-      '<div class="form-field" style="margin-top:10px;"><label>Locais da limpeza (um por linha)</label><textarea id="cf-lp" rows="8" class="grid-input wide" style="width:100%;">' + escapeHtml(cfg.limpeza.join('\n')) + '</textarea></div>' +
+      '<div class="form-field" style="margin-top:10px;"><label>Locais da limpeza (um por linha: nome | diário, semanal ou mensal)</label><textarea id="cf-lp" rows="10" class="grid-input wide" style="width:100%;">' + escapeHtml(cfg.limpeza.map(function(n){ return n + ' | ' + CT_FREQ_TXT[ctFreq(cfg, n)]; }).join('\n')) + '</textarea></div>' +
       '<div class="form-field" style="margin-top:10px;"><label>Fritadeiras (uma por linha)</label><textarea id="cf-fr" rows="3" class="grid-input wide" style="width:100%;">' + escapeHtml(cfg.fritadeiras.join('\n')) + '</textarea></div>' +
       '<div class="form-field" style="margin-top:10px;"><label>Setores (um por linha)</label><textarea id="cf-st" rows="3" class="grid-input wide" style="width:100%;">' + escapeHtml(cfg.setores.join('\n')) + '</textarea></div>' +
       '<div class="cl-e-grid"><div class="form-field"><label>Recebimento: resfriado até (°C)</label><input type="number" step="0.1" id="cf-rr" class="grid-input wide" style="width:100%;" value="' + cfg.refResfriado + '"></div><div class="form-field"><label>Recebimento: congelado até (°C)</label><input type="number" step="0.1" id="cf-rc" class="grid-input wide" style="width:100%;" value="' + cfg.refCongelado + '"></div></div>' +
@@ -6445,7 +6489,13 @@
         var antigo = cfg.equip.find(function(e){ return e.nome===nome; });
         return {id: antigo ? antigo.id : ctId(), nome:nome, tipo:tipo};
       });
-      var novo = {equip:equip, limpeza:linhas('#cf-lp'), fritadeiras:linhas('#cf-fr'), setores:linhas('#cf-st'), refResfriado:ctNum(ov.querySelector('#cf-rr').value), refCongelado:ctNum(ov.querySelector('#cf-rc').value)};
+      var limpFreq = {}, limpNomes = [];
+      linhas('#cf-lp').forEach(function(l){
+        var p = l.split('|'); var nome = p[0].trim(); if(!nome || limpNomes.indexOf(nome)>-1) return;
+        var f = ((p[1]||'d').trim().toLowerCase().charAt(0)); if(f!=='s' && f!=='m') f = 'd';
+        limpNomes.push(nome); limpFreq[nome] = f;
+      });
+      var novo = {equip:equip, limpeza:limpNomes, limpezaFreq:limpFreq, fritadeiras:linhas('#cf-fr'), setores:linhas('#cf-st'), refResfriado:ctNum(ov.querySelector('#cf-rr').value), refCongelado:ctNum(ov.querySelector('#cf-rc').value)};
       if(!novo.equip.length || !novo.limpeza.length || !novo.fritadeiras.length){ showToast('Preencha equipamentos, locais da limpeza e fritadeiras.', 'error'); return; }
       if(novo.refResfriado===null) novo.refResfriado = 7; if(novo.refCongelado===null) novo.refCongelado = -12;
       if(!(await setData('controles-config-' + ctx.unit, novo))){ showToast('Não consegui salvar.', 'error'); return; }
@@ -6467,7 +6517,12 @@
     var eq = res[0].filter(function(r){ return r.data===hoje; });
     var turnos = {}; eq.forEach(function(r){ turnos[r.turno] = 1; });
     var foraPadrao = eq.filter(function(r){ var e = cfg.equip.find(function(x){ return x.id===r.equipId; }); return e && !ctEquipOk(e.tipo, r.temp); }).length;
-    var limp = cfg.limpeza.filter(function(a, i){ return res[1].find(function(r){ return r.id===hoje + '|' + i; }); }).length;
+    var regsLimp = await ctLerLimpeza(unit, hoje);
+    var stL = ctLimpStatus(cfg, regsLimp, hoje);
+    var dI = stL.filter(function(x){ return x.f==='d'; });
+    var limp = dI.filter(function(x){ return x.rec; }).length;
+    var limpPend = stL.filter(function(x){ return x.f!=='d' && !x.rec; }).length;
+    var limpAtraso = stL.filter(function(x){ return x.atrasado; }).length;
     var oleo = res[2].concat(res[3]);
     var maxDias = -1, semTroca = false;
     cfg.fritadeiras.forEach(function(f){
@@ -6475,7 +6530,7 @@
       if(!u){ semTroca = true; return; }
       var d = Math.round((new Date(hoje+'T12:00') - new Date(u.data+'T12:00'))/86400000); if(d>maxDias) maxDias = d;
     });
-    return {turnosEquip:Object.keys(turnos).length, foraPadrao:foraPadrao, limpFeitos:limp, limpTotal:cfg.limpeza.length, oleoDias:maxDias, oleoSem:semTroca};
+    return {turnosEquip:Object.keys(turnos).length, foraPadrao:foraPadrao, limpFeitos:limp, limpTotal:dI.length, limpPend:limpPend, limpAtraso:limpAtraso, oleoDias:maxDias, oleoSem:semTroca};
   }
 
   // ============ AVALIAÇÕES (supervisor avalia; dono/gerente acompanham) ============
