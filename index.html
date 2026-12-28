@@ -392,6 +392,26 @@
   .pr-ing td:nth-child(2){padding-left:18px;}
   .pr-nota{color:var(--muted); font-size:12.5px; margin-top:18px; padding-left:18px;} .pr-nota li{margin:4px 0;}
 
+  /* ---------- PAINEL DE CONTROLE ---------- */
+  .pn-hero{border-radius:16px; padding:16px 18px; margin-bottom:12px; color:#fff; border-bottom:4px solid rgba(0,0,0,.25);}
+  .pn-hero.ok{background:#2e7d32;} .pn-hero.warn{background:#C98A00;} .pn-hero.bad{background:#C8281E;}
+  .pn-hero-t{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:15px; letter-spacing:.08em; text-transform:uppercase; opacity:.9;}
+  .pn-hero-s{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:30px; text-transform:uppercase; line-height:1.05;}
+  .pn-un{margin-bottom:16px;}
+  .pn-un-t{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; letter-spacing:.06em; text-transform:uppercase; margin:6px 0 8px; display:flex; align-items:center; gap:8px;}
+  .pn-badge{background:var(--ember); color:#fff; border-radius:20px; font-size:12px; padding:2px 9px; font-family:'Inter',system-ui,sans-serif; letter-spacing:0;}
+  .pn-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)); gap:10px;}
+  .pn-card{display:flex; flex-direction:column; gap:3px; text-align:left; background:var(--card); border:1px solid var(--line); border-left:8px solid var(--steel); border-radius:12px; padding:12px 14px; color:var(--ink); box-shadow:var(--shadow-sm);}
+  .pn-card.ok{border-left-color:#2e7d32;} .pn-card.warn{border-left-color:#E6A100;} .pn-card.bad{border-left-color:#C8281E; background:#FFF5F3;} .pn-card.info{border-left-color:#4a7bd0;}
+  .pn-t{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted);}
+  .pn-v{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:28px; line-height:1;}
+  .pn-s{font-size:12.5px; color:var(--ink-2);}
+  .pn-ul{margin:6px 0 0; padding-left:16px; font-size:12px; color:var(--ink-2);} .pn-ul em{font-style:normal; font-weight:700; color:var(--ember-dark);}
+  .pn-lid{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:10px;}
+  .pn-lid-t{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px;}
+  .pn-lid-l{display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:14px;} .pn-lid-l:last-child{border-bottom:0;}
+  .pn-lid-l b.ok{color:#2e7d32;} .pn-lid-l b.bad{color:#C8281E;}
+
   .toast{position:fixed; bottom:calc(20px + env(safe-area-inset-bottom)); right:20px; z-index:10001; background:var(--ink); color:#fff; padding:12px 16px; border-radius:9px; font-size:13px; font-weight:500; box-shadow:var(--shadow-lg); opacity:0; transform:translateY(10px); transition:opacity .25s, transform .25s; z-index:9999; max-width:300px; line-height:1.4;}
   .toast.show{opacity:1; transform:translateY(0);}
   .toast.error{background:var(--ember-dark);}
@@ -1176,6 +1196,10 @@
     var clU2 = verU2 ? await clResumoHoje('unidade2') : null;
     var meuLocalDesp = (user.unit==='unidade2') ? 'boqueirao' : 'unidade1';
     var html = pageHead('Visão geral', ehDono ? 'Comparativo entre as duas unidades' : labelUnit(user.unit));
+    var painelUn = ehDono ? ['unidade1','unidade2'] : [user.unit || 'unidade1'];
+    var painelHtml = await pnPainel(painelUn);
+    painelUn.forEach(function(u){ painelHtml = painelHtml.replace('<div class="pn-un">', '<div class="pn-un" data-unit="' + u + '">'); });
+    html += painelHtml + '<div style="height:8px"></div>';
 
     html += '<div style="margin-bottom:18px;">';
     html += '<div style="font-family:\'Barlow Condensed\',sans-serif; font-weight:800; font-size:18px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px;">Atalhos</div>';
@@ -1213,6 +1237,7 @@
     html += '</div>';
 
     main.innerHTML = html;
+    pnLigar(main);
 
     main.querySelectorAll('[data-atalho]').forEach(function(btn){
       btn.onclick = function(){
@@ -5567,6 +5592,124 @@
       try{ await setData('producao-lote-feitos', []); }catch(e){}
       prLote(corpo);
     };
+  }
+
+  // ============ PAINEL DE CONTROLE (Visão geral) ============
+  // Indicadores para dono e gerente: o que foi feito ontem, o que está atrasado hoje, o que está pendente.
+  function pnCard(nivel, titulo, valor, sub, go, extra){
+    return '<button type="button" class="pn-card ' + nivel + '"' + (go ? ' data-pn-go="' + go + '"' : '') + '>' +
+      '<span class="pn-t">' + titulo + '</span><span class="pn-v">' + valor + '</span>' + (sub ? '<span class="pn-s">' + sub + '</span>' : '') + (extra || '') + '</button>';
+  }
+  async function pnPainelUnidade(unit){
+    var hoje = clHoje(), ontem = clSomaDias(hoje, -1);
+    var base = await clCarregarBase();
+    var mods = base.mods.filter(function(m){ return m.unit===unit; });
+    var agoraH = new Date().getHours() + new Date().getMinutes()/60;
+    var res = await Promise.all([
+      getDataFresh(clChaveExec(ontem, unit), []).catch(function(){ return []; }),
+      getDataFresh(clChaveExec(hoje, unit), []).catch(function(){ return []; }),
+      getData('desperdicio-registros', []),
+      getData('recebimentos-anexos', []),
+      getData('motoboys-entries', []),
+      getDataFresh('producao-turno-' + hoje + '-d', []).catch(function(){ return []; }),
+      getDataFresh('producao-turno-' + hoje + '-n', []).catch(function(){ return []; })
+    ]);
+    var execO = res[0], execH = res[1], desp = res[2], rec = res[3], moto = res[4], prD = res[5], prN = res[6];
+    var cards = [], atencao = 0;
+
+    // 1) Checklists de ontem
+    var modsO = mods.filter(function(m){ return clAcontece(m, ontem); });
+    var naoFeitosO = [], feitosO = 0, porLider = {};
+    modsO.forEach(function(m){
+      var r = execO.find(function(e){ return e.id===m.id; });
+      var s = clStatus(m, r, ontem);
+      var nome = m.responsavel || '—'; porLider[nome] = porLider[nome] || {f:0, t:0}; porLider[nome].t++;
+      if(s.k==='concluida'){ feitosO++; porLider[nome].f++; } else naoFeitosO.push({m:m, s:s});
+    });
+    if(modsO.length){
+      var nivel = naoFeitosO.length===0 ? 'ok' : (naoFeitosO.length<=2 ? 'warn' : 'bad');
+      if(nivel!=='ok') atencao++;
+      var lista = naoFeitosO.slice(0,5).map(function(x){ return '<li>' + escapeHtml(x.m.titulo) + ' <em>' + x.s.feitos + '/' + x.s.n + '</em></li>'; }).join('');
+      cards.push(pnCard(nivel, 'Checklists de ontem', feitosO + ' de ' + modsO.length, naoFeitosO.length ? 'Não concluídos:' : 'Todos concluídos', 'chk-ontem', lista ? '<ul class="pn-ul">' + lista + (naoFeitosO.length>5 ? '<li>e mais ' + (naoFeitosO.length-5) + '…</li>' : '') + '</ul>' : ''));
+    }
+    // 2) Checklists de hoje atrasados
+    var modsH = mods.filter(function(m){ return clAcontece(m, hoje); });
+    var atrasados = [], feitosH = 0;
+    modsH.forEach(function(m){
+      var r = execH.find(function(e){ return e.id===m.id; });
+      var s = clStatus(m, r, hoje);
+      if(s.k==='concluida') feitosH++;
+      else if(m.hora!=='' && m.hora!==undefined && (+m.hora) < agoraH) atrasados.push({m:m, s:s});
+    });
+    if(modsH.length){
+      var nv2 = atrasados.length===0 ? 'ok' : (atrasados.length<=2 ? 'warn' : 'bad');
+      if(nv2!=='ok') atencao++;
+      var l2 = atrasados.slice(0,5).map(function(x){ return '<li>' + escapeHtml(x.m.titulo) + ' · ' + clHoraTxt(x.m.hora) + ' <em>' + x.s.feitos + '/' + x.s.n + '</em></li>'; }).join('');
+      cards.push(pnCard(nv2, 'Checklists de hoje', feitosH + ' de ' + modsH.length, atrasados.length ? atrasados.length + ' atrasado(s):' : 'Nenhum atrasado', 'chk-hoje', l2 ? '<ul class="pn-ul">' + l2 + '</ul>' : ''));
+    }
+    // 3) Desperdício
+    var localId = unit==='unidade2' ? 'boqueirao' : 'unidade1';
+    var dLocal = desp.filter(function(r){ return dpLocalId(r)===localId; });
+    var dPend = dLocal.filter(function(r){ return r.status!=='lancado'; }).length;
+    var dOntem = dLocal.filter(function(r){ return r.data===ontem; }).length;
+    var dHoje = dLocal.filter(function(r){ return r.data===hoje; }).length;
+    var nvD = dPend>5 ? 'bad' : ((dPend>0 || dOntem===0) ? 'warn' : 'ok');
+    if(nvD!=='ok') atencao++;
+    cards.push(pnCard(nvD, 'Desperdício', dPend + ' pendente(s)', 'Ontem: ' + dOntem + ' registro(s)' + (dOntem===0 ? ' · ninguém registrou' : '') + ' · hoje: ' + dHoje, 'desperdicio-' + localId));
+    // 4) Recebimentos
+    var rPend = rec.filter(function(r){ return r.unit===unit && r.status!=='lancado'; });
+    var maisAntiga = rPend.reduce(function(a, r){ return (!a || r.data<a) ? r.data : a; }, null);
+    var diasAtraso = maisAntiga ? Math.round((new Date(hoje+'T12:00') - new Date(maisAntiga+'T12:00'))/86400000) : 0;
+    var nvR = rPend.length===0 ? 'ok' : (diasAtraso>=2 ? 'bad' : 'warn');
+    if(nvR!=='ok') atencao++;
+    cards.push(pnCard(nvR, 'Notas de recebimento', rPend.length + ' pendente(s)', rPend.length ? 'Mais antiga: ' + fmtDateBR(maisAntiga) + (diasAtraso>0 ? ' (' + diasAtraso + ' dia(s))' : '') : 'Tudo lançado', 'recebimentos-' + unit));
+    // 5) Motoboys de ontem
+    var mOntem = moto.filter(function(e){ return e.unit===unit && e.date===ontem; }).length;
+    var nvM = mOntem>0 ? 'ok' : 'warn';
+    if(nvM!=='ok') atencao++;
+    cards.push(pnCard(nvM, 'Motoboys de ontem', mOntem + ' lançamento(s)', mOntem ? 'Conferir com a Saipos' : 'Nenhum lançamento ontem', 'motoboys'));
+    // 6) Produção hoje (Tatuquara)
+    if(unit==='unidade1'){
+      var prN2 = prD.length + prN.length;
+      cards.push(pnCard(prN2>0 ? 'ok' : 'info', 'Produção de hoje', prN2 + ' insumo(s)', 'marcados como feitos (Dia + Noite)', 'producao'));
+    }
+    // líderes: ontem
+    var nomes = Object.keys(porLider);
+    var lid = '';
+    if(nomes.length){
+      lid = '<div class="pn-lid"><div class="pn-lid-t">Líderes · checklists de ontem</div>' + nomes.map(function(n){
+        var x = porLider[n], ok = x.f===x.t;
+        return '<div class="pn-lid-l"><span>' + escapeHtml(n) + '</span><b class="' + (ok ? 'ok' : 'bad') + '">' + x.f + '/' + x.t + '</b></div>';
+      }).join('') + '</div>';
+    }
+    return {html:'<div class="pn-grid">' + cards.join('') + '</div>' + lid, atencao:atencao};
+  }
+  async function pnPainel(unidades){
+    var out = '', totalAt = 0, blocos = '';
+    for(var i=0; i<unidades.length; i++){
+      var r;
+      try{ r = await pnPainelUnidade(unidades[i]); }catch(e){ r = {html:'<div class="empty">Não consegui carregar os indicadores.</div>', atencao:0}; }
+      totalAt += r.atencao;
+      blocos += '<div class="pn-un">' + (unidades.length>1 ? '<div class="pn-un-t">' + labelUnit(unidades[i]) + (r.atencao ? ' <span class="pn-badge">' + r.atencao + '</span>' : '') + '</div>' : '') + r.html + '</div>';
+    }
+    out += '<div class="pn-hero ' + (totalAt===0 ? 'ok' : (totalAt<=3 ? 'warn' : 'bad')) + '"><div class="pn-hero-t">Painel de controle</div><div class="pn-hero-s">' + (totalAt===0 ? 'Tudo em dia' : totalAt + ' ponto(s) de atenção') + '</div></div>';
+    return out + blocos;
+  }
+  function pnLigar(main){
+    main.querySelectorAll('[data-pn-go]').forEach(function(b){
+      b.onclick = function(){
+        var go = b.getAttribute('data-pn-go');
+        var un = b.closest('.pn-un');
+        var unit = (un && un.getAttribute('data-unit')) || (user.role==='dono' ? 'unidade1' : user.unit);
+        if(go==='chk-ontem' || go==='chk-hoje'){
+          window.__voltarMeuDia = false; window.__clUnit = unit; window.__clAba = 'dia';
+          window.__clDia = go==='chk-ontem' ? clSomaDias(clHoje(), -1) : clHoje(); window.__clMes = window.__clDia.slice(0,7);
+          currentPage = 'checklists'; renderApp(); window.scrollTo(0,0); return;
+        }
+        if(go==='motoboys' || go==='producao'){ window.__voltarMeuDia = false; currentPage = go; renderApp(); window.scrollTo(0,0); return; }
+        var tile = main.querySelector('[data-atalho="' + go + '"]'); if(tile) tile.click();
+      };
+    });
   }
 
   // ============ AVALIAÇÕES (supervisor avalia; dono/gerente acompanham) ============
