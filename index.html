@@ -412,6 +412,77 @@
   .pn-lid-l{display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:14px;} .pn-lid-l:last-child{border-bottom:0;}
   .pn-lid-l b.ok{color:#2e7d32;} .pn-lid-l b.bad{color:#C8281E;}
 
+  /* MOTOBOYS · LANÇAR TURNO */
+  .mb-bar{display:flex; align-items:stretch; gap:8px; margin-bottom:10px;}
+  .mb-nav{width:48px; border:1px solid var(--line); background:var(--card); border-radius:12px; font-size:26px; line-height:1; color:var(--ink-2); font-weight:700;}
+  .mb-nav:active{background:var(--paper);}
+  .mb-data{flex:1; position:relative; border:1px solid var(--line); background:var(--card); border-radius:12px; display:flex; align-items:center; justify-content:center; min-height:48px;}
+  .mb-data-txt{font-weight:700; font-size:15px; pointer-events:none;}
+  .mb-data input{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer;}
+  .mb-turnos{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+  .mb-turnos button{padding:13px; border-radius:12px; border:1px solid var(--line); background:var(--card); font-weight:700; font-size:15px; color:var(--ink-2);}
+  .mb-turnos button.active{background:var(--ember); border-color:var(--ember); color:#fff;}
+  .mb-sum{display:grid; grid-template-columns:repeat(3,1fr) 1.6fr; gap:6px; margin-bottom:12px;}
+  .mb-sum>div{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 6px; text-align:center;}
+  .mb-sum b{display:block; font-size:17px;} .mb-sum span{font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;}
+  .mb-sum .mb-sum-tot{background:var(--ember-soft); border-color:var(--ember);} .mb-sum .mb-sum-tot b{color:var(--ember-dark);}
+  .mb-lock{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; background:var(--warn-bg); border-color:var(--warn-txt); color:var(--warn-txt); font-size:13px; font-weight:600;}
+  .mb-card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px; box-shadow:var(--shadow-sm);}
+  .mb-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;}
+  .mb-nome{font-weight:800; font-size:17px;} .mb-sub{font-size:11.5px; color:var(--muted); margin-top:2px;}
+  .mb-tot{text-align:right;} .mb-tot-v{font-weight:800; font-size:18px; color:var(--ember-dark);} .mb-tot-l{font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;}
+  .mb-step{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px dashed var(--line);}
+  .mb-step-l{font-weight:700; font-size:14px;}
+  .mb-step-c{display:flex; align-items:center; gap:8px;}
+  .mb-sb{width:48px; height:48px; border-radius:12px; border:1px solid var(--line); background:var(--paper); font-size:26px; font-weight:700; color:var(--ink-2); line-height:1;}
+  .mb-sb.plus{background:var(--ember); border-color:var(--ember); color:#fff;}
+  .mb-sb:active{transform:scale(.95);} .mb-sb:disabled{opacity:.4;}
+  .mb-step-c input{width:64px; height:48px; text-align:center; font-size:22px; font-weight:800; border:1px solid var(--line); border-radius:12px; background:var(--card); -moz-appearance:textfield;}
+  .mb-step-c input::-webkit-outer-spin-button,.mb-step-c input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+  .mb-mais{border-top:1px dashed var(--line); padding-top:8px; margin-top:4px;}
+  .mb-mais summary{cursor:pointer; font-size:13px; font-weight:700; color:var(--ink-2); padding:6px 0; list-style:none;}
+  .mb-mais summary::-webkit-details-marker{display:none}
+  .mb-mais summary::before{content:'▸ '; color:var(--ember);} .mb-mais[open] summary::before{content:'▾ ';}
+  .mb-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;}
+  .mb-campo label{display:block; font-size:11.5px; color:var(--muted); margin-bottom:3px; font-weight:600;}
+  .mb-campo input{width:100%; height:44px; font-size:16px; border:1px solid var(--line); border-radius:10px; padding:0 10px; background:var(--card);}
+  .mb-fixo{height:44px; display:flex; align-items:center; font-weight:700;}
+  .mb-rem{margin-top:10px; width:100%; padding:10px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12.5px; font-weight:600;}
+  .mb-add{margin-bottom:12px;} .mb-add-t{font-weight:700; font-size:14px; margin-bottom:8px;} .mb-muted{font-size:12.5px; color:var(--muted);}
+  .mb-chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .mb-chip-add{padding:11px 14px; border-radius:999px; border:1px dashed var(--ember); background:var(--ember-soft); color:var(--ember-dark); font-weight:700; font-size:14px;}
+  .mb-fin{width:100%; padding:16px; border-radius:14px; border:none; background:var(--ink-2); color:#fff; font-weight:800; font-size:16px; margin-bottom:8px;}
+  .mb-ind{text-align:center; font-size:12px; color:var(--muted); min-height:18px; margin-bottom:6px;}
+  .mb-ind.ok{color:var(--ok-txt);} .mb-ind.bad{color:#B3261E; font-weight:700;}
+  @media (min-width:900px){ #mb-cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:12px;} #mb-cards .mb-card{margin-bottom:0;} }
+
+  /* MANUTENÇÃO */
+  .mt-novo{margin-bottom:12px; padding:0;} .mt-novo summary{cursor:pointer; padding:16px; font-weight:800; font-size:15px; color:var(--ember-dark); list-style:none;}
+  .mt-novo summary::-webkit-details-marker{display:none} .mt-form{padding:0 16px 16px;}
+  .mt-form textarea,.mt-form select,.mt-form input[type=text]{width:100%; font-size:16px;}
+  .mt-urg{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .mt-urg button{padding:12px 6px; border-radius:12px; border:1px solid var(--line); background:var(--card); font-weight:700; font-size:13.5px; color:var(--ink-2);}
+  .mt-urg button.active.mt-u-baixa{background:#E7EFE4; border-color:#3A6B3F; color:#2c5430;}
+  .mt-urg button.active.mt-u-media{background:#FFF0C9; border-color:#C99400; color:#7a5a00;}
+  .mt-urg button.active.mt-u-alta{background:#FBD9D0; border-color:#C4361F; color:#8A1B12;}
+  .mt-foto-btn{display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; border:1px dashed var(--ember); border-radius:12px; background:var(--ember-soft); color:var(--ember-dark); font-weight:700; cursor:pointer;}
+  .mt-prev{display:block; max-width:100%; max-height:220px; border-radius:12px; margin-top:8px;}
+  .mt-filtros{display:flex; gap:8px; margin-bottom:12px; overflow-x:auto;}
+  .mt-filtros button{padding:10px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-weight:700; font-size:13px; white-space:nowrap; color:var(--ink-2);}
+  .mt-filtros button.active{background:var(--ink-2); color:#fff; border-color:var(--ink-2);}
+  .mt-item{background:var(--card); border:1px solid var(--line); border-left:6px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px;}
+  .mt-item.mt-b-alta{border-left-color:#C4361F;} .mt-item.mt-b-media{border-left-color:#E0A800;} .mt-item.mt-b-baixa{border-left-color:#3A6B3F;}
+  .mt-item.done{opacity:.72;}
+  .mt-item-top{display:flex; justify-content:space-between; gap:10px; align-items:flex-start;}
+  .mt-titulo{font-weight:800; font-size:15.5px;}
+  .mt-badge{font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px; white-space:nowrap; background:var(--paper);}
+  .mt-s-aberto{background:#FBD9D0; color:#8A1B12;} .mt-s-andamento{background:#FFF0C9; color:#7a5a00;} .mt-s-resolvido{background:#E7EFE4; color:#2c5430;}
+  .mt-meta{font-size:12px; color:var(--muted); margin-top:4px;} .mt-urgtag{font-weight:800;}
+  .mt-urgtag.mt-u-alta{color:#C4361F;} .mt-urgtag.mt-u-media{color:#9a7000;} .mt-urgtag.mt-u-baixa{color:#3A6B3F;}
+  .mt-desc{margin-top:8px; font-size:14px;} .mt-obs{margin-top:8px; font-size:13px; background:var(--paper); padding:8px 10px; border-radius:8px;}
+  .mt-thumb{display:block; max-width:100%; max-height:200px; border-radius:10px; margin-top:8px;}
+  .mt-acoes{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;} .mt-acoes .btn{padding:10px 14px;}
+
   /* ---------- CONTROLES SANITÁRIOS ---------- */
   .cl-tabs{width:100%;} .cl-tabs button{padding:9px 11px !important; font-size:12.5px !important;}
   .cl-tabs{overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; -webkit-overflow-scrolling:touch;} .cl-tabs::-webkit-scrollbar{display:none;} .cl-tabs button{white-space:nowrap; flex-shrink:0;}
@@ -531,6 +602,7 @@
     {id:'conteudo', label:'Receitas & Processos', icon:'ti-book-2', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'regra-tres', label:'Regra de três', icon:'ti-calculator', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'controles', label:'Controles sanitários', icon:'ti-thermometer', roles:['dono','gerente','supervisor','equipe','caixa']},
+    {id:'manutencao', label:'Manutenção', icon:'ti-tool', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'producao', label:'Produção do dia', icon:'ti-chef-hat', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'producao-lote', label:'Produção em lote', icon:'ti-box-multiple', roles:['dono','gerente']},
     {id:'checklists', label:'Checklists', icon:'ti-checkbox', roles:['dono','gerente','supervisor','equipe','caixa']},
@@ -542,8 +614,8 @@
   ];
   var SUBTABS_REGISTRY = {
     motoboys: [
+      {id:'daily', label:'Lançar turno'},
       {id:'report', label:'Fechamento semanal'},
-      {id:'daily', label:'Conferir lançamento diário'},
       {id:'cadastro', label:'Motoboys cadastrados'}
     ],
     conteudo: [
@@ -1013,7 +1085,7 @@
   }
   function hasNavAccess(navItem){
     if(user.role==='dono') return true;
-    if(navItem.id==='meudia' || navItem.id==='checklists' || navItem.id==='producao' || navItem.id==='controles') return true;
+    if(navItem.id==='meudia' || navItem.id==='checklists' || navItem.id==='producao' || navItem.id==='controles' || navItem.id==='manutencao') return true;
     var cargo = cargoDoUsuario();
     if(cargo) return (cargo.navIds||[]).indexOf(navItem.id) !== -1;
     return effectiveRoles(navItem).indexOf(user.role) !== -1;
@@ -1146,6 +1218,7 @@
     else if(currentPage === 'checklists') await renderChecklists(main);
     else if(currentPage === 'producao') await renderProducao(main);
     else if(currentPage === 'controles') await renderControles(main);
+    else if(currentPage === 'manutencao') await renderManutencao(main);
     else if(currentPage === 'producao-lote') await renderProducaoLote(main);
     // else if(currentPage === 'area-colaborador') await renderAreaColaborador(main); // desativado a pedido
     // else if(currentPage === 'avaliacoes') await renderAvaliacoes(main); // desativado a pedido
@@ -1361,23 +1434,31 @@
     window.__mbUnit = viewUnit;
     var viewDate = window.__mbDate || todayISO();
     var viewTurno = turnoNorm(window.__mbTurno || 'dia');
-
     var weekday = weekdayIdForDate(viewDate);
-    var loaded = await Promise.all([
-      getData('motoboys-entries', []),
-      getRates(viewUnit),
-      getData('motoboy-schedule', []),
-      getData('motoboy-cadastro', []),
-      getData('motoboys-turno-status', {})
-    ]);
+
+    // Grava o que ainda está esperando antes de redesenhar a tela.
+    if(window.__mbFlush){ try{ await window.__mbFlush(); }catch(e){} }
+
+    var loaded;
+    try{
+      loaded = await Promise.all([
+        getDataFresh('motoboys-entries', []),
+        getRates(viewUnit),
+        getData('motoboy-schedule', []),
+        getData('motoboy-cadastro', []),
+        getDataFresh('motoboys-turno-status', {}),
+        getData('motoboys-turno-removidos', [])
+      ]);
+    }catch(e){
+      main.innerHTML = '<div class="card"><div class="empty">Não consegui ler os dados agora. Confira a internet e <a href="#" id="mb-retry">tente de novo</a>.</div></div>';
+      var rt = document.getElementById('mb-retry'); if(rt) rt.onclick = function(ev){ ev.preventDefault(); renderMotoboysDaily(main); };
+      return;
+    }
     var allEntries = loaded[0];
     var rates = loaded[1];
     var fullSchedule = loaded[2].filter(function(s){ return s.unit===viewUnit; });
-    var schedule = fullSchedule.filter(function(s){
-      return s.weekday===weekday && turnoNorm(s.turno)===viewTurno;
-    });
+    var schedule = fullSchedule.filter(function(s){ return s.weekday===weekday && turnoNorm(s.turno)===viewTurno; });
     var cadastro = loaded[3].filter(function(m){ return m.ativo!==false; });
-
     var statusAll = loaded[4];
     var statusKey = turnoStatusKey(viewUnit, viewDate, viewTurno);
     var statusKeysTodas = viewTurno==='dia' ? [statusKey, turnoStatusKey(viewUnit, viewDate, 'almoco'), turnoStatusKey(viewUnit, viewDate, 'tarde')] : [statusKey];
@@ -1386,17 +1467,17 @@
     var locked = !!(turnoStatus && turnoStatus.closed);
     var readOnly = locked && !isManagerRole;
 
-    // Auto-provisiona uma linha para cada motoboy escalado neste dia da semana + turno,
-    // menos quem foi explicitamente removido do lançamento de hoje (substituição)
-    var removidosHoje = (await getData('motoboys-turno-removidos', []))
+    var removidosHoje = loaded[5]
       .filter(function(r){ return r.unit===viewUnit && r.date===viewDate && turnoNorm(r.turno)===viewTurno; })
       .map(function(r){ return r.nome.trim().toLowerCase(); });
 
+    // Uma linha para cada motoboy da escala, menos quem foi removido hoje.
     var dirty = false;
     schedule.forEach(function(s){
-      if(removidosHoje.indexOf(s.nome.trim().toLowerCase())!==-1) return;
+      var nm = s.nome.trim().toLowerCase();
+      if(removidosHoje.indexOf(nm)!==-1) return;
       var exists = allEntries.some(function(e){
-        return e.unit===viewUnit && e.date===viewDate && turnoNorm(e.turno)===viewTurno && e.nome.trim().toLowerCase()===s.nome.trim().toLowerCase();
+        return e.unit===viewUnit && e.date===viewDate && turnoNorm(e.turno)===viewTurno && e.nome.trim().toLowerCase()===nm;
       });
       if(!exists){
         allEntries.push({id:'e'+Date.now()+Math.random().toString(16).slice(2), unit:viewUnit, date:viewDate, turno:viewTurno, nome:s.nome, origem:'fixo', dog:0, dell:0, rtDog:0, rtDell:0, produtos:0, dinheiro:0, gorjeta:0});
@@ -1407,100 +1488,200 @@
 
     var rows = allEntries.filter(function(e){ return e.unit===viewUnit && e.date===viewDate && turnoNorm(e.turno)===viewTurno; });
 
-    function readRow(tr){
-      function n(field){ return parseFloat(tr.querySelector('[data-field="'+field+'"]').value) || 0; }
-      return {
-        nome: tr.querySelector('[data-field="nome"]').value.trim(),
-        origem: tr.querySelector('[data-field="origem"]').value,
-        dog:n('dog'), dell:0, rtDog:n('rtDog'), rtDell:0,
-        produtos:n('produtos'), dinheiro:n('dinheiro'), gorjeta:n('gorjeta'),
-        diaria: (tr.querySelector('[data-field="diaria"]') ? n('diaria') : (tr.querySelector('.dia-cell') ? parseFloat(tr.querySelector('.dia-cell').getAttribute('data-dia-val')) : undefined))
-      };
+    function num(v){ var n = parseFloat(String(v).replace(',','.')); return isNaN(n) ? 0 : n; }
+    function dataCurta(iso){
+      var d = new Date(iso + 'T12:00:00');
+      return weekdayLabel(weekdayIdForDate(iso)) + ', ' + d.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'});
     }
 
-    var diariaAtual = rates.diaria[viewTurno];
-    var html = pageHead('Motoboys', weekdayLabel(weekday) + ' · ' + turnoLabel(viewTurno) + ' já vem da escala semanal');
+    var html = pageHead('Motoboys', 'Lançar turno · um cartão por motoboy');
 
     if(canPickUnit){
-      html += '<div class="unit-toggle" style="margin-bottom:14px; width:fit-content;">';
-      UNITS.forEach(function(u){
-        html += '<button data-unit="' + u.id + '" class="' + (viewUnit===u.id?'active':'') + '">' + u.label + '</button>';
-      });
+      html += '<div class="unit-toggle" style="margin-bottom:12px;">';
+      UNITS.forEach(function(u){ html += '<button data-unit="' + u.id + '" class="' + (viewUnit===u.id?'active':'') + '">' + u.label + '</button>'; });
       html += '</div>';
     }
 
-    html += '<div class="unit-toggle" style="margin-bottom:14px; width:fit-content;">';
-    TURNOS.forEach(function(t){
-      html += '<button data-turno="' + t.id + '" class="' + (viewTurno===t.id?'active':'') + '">' + t.label + '</button>';
-    });
-    html += '</div>';
+    html += '<div class="mb-bar">' +
+      '<button type="button" class="mb-nav" id="mb-prev" aria-label="Dia anterior">‹</button>' +
+      '<div class="mb-data"><div class="mb-data-txt">' + dataCurta(viewDate) + (viewDate===todayISO() ? ' · hoje' : '') + '</div>' +
+      '<input type="date" id="mb-date" value="' + viewDate + '" aria-label="Escolher data"></div>' +
+      '<button type="button" class="mb-nav" id="mb-next" aria-label="Próximo dia">›</button>' +
+      '</div>';
+
+    html += '<div class="mb-turnos">' +
+      '<button type="button" data-turno="dia" class="' + (viewTurno==='dia'?'active':'') + '"><i class="ti ti-sun" aria-hidden="true"></i> Dia</button>' +
+      '<button type="button" data-turno="noite" class="' + (viewTurno==='noite'?'active':'') + '"><i class="ti ti-moon" aria-hidden="true"></i> Noite</button>' +
+      '</div>';
+
+    html += '<div class="mb-sum" id="mb-sum"></div>';
 
     if(locked){
-      html += '<div class="card" style="margin-bottom:14px; background:var(--warn-bg); border-color:var(--warn-txt);">';
-      html += '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">';
-      html += '<div style="font-size:13px; color:var(--warn-txt); font-weight:600;"><i class="ti ti-lock" aria-hidden="true"></i> Lançamento finalizado por ' + escapeHtml(turnoStatus.closedBy) + ' em ' + fmtDateTime(turnoStatus.closedAt) + (isManagerRole ? ' · você pode editar por ser Dono/Gerente' : ' · somente Dono/Gerente podem editar agora') + '</div>';
-      if(isManagerRole){ html += '<button class="btn" id="mb-reopen">Reabrir para edição</button>'; }
-      html += '</div></div>';
+      html += '<div class="card mb-lock"><div><i class="ti ti-lock" aria-hidden="true"></i> Turno finalizado por ' + escapeHtml(turnoStatus.closedBy) + ' em ' + fmtDateTime(turnoStatus.closedAt) + '.</div>' +
+        (isManagerRole ? '<button class="btn" id="mb-reopen">Reabrir</button>' : '') + '</div>';
     }
 
-    html += '<div class="card">';
-    html += '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">';
-    html += '<div><div style="font-weight:600; font-size:14px;">' + labelUnit(viewUnit) + ' · ' + turnoLabel(viewTurno) + '</div>';
-    html += '<div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Entrega ' + money(rates.entrega[viewTurno]) + ' · retaxa ' + money(rates.retaxa[viewTurno]) + ' · diária ' + money(diariaAtual) + ' (todas as marcas)</div></div>';
-    html += '<div class="form-field" style="margin:0;"><label for="mb-date">Data</label><input type="date" id="mb-date" value="' + viewDate + '"></div>';
+    html += '<div id="mb-cards">';
+    rows.forEach(function(e){ html += cartaoHtml(e); });
     html += '</div>';
 
-    html += '<div style="overflow-x:auto; margin-top:14px;"><table class="table-hardgrid"><thead><tr>' +
-      '<th>Motoboy</th><th>Origem</th><th>Entregas</th><th>Retaxas</th><th>Produtos R$</th><th>Dinheiro R$</th><th>Gorjeta R$</th><th>Diária R$</th><th>Total a receber</th><th></th></tr></thead><tbody id="mb-tbody">';
-
-    rows.forEach(function(e){ html += motoboyRowHtml(e, money(calcTotal(e, rates)), readOnly, diariaDe(e, rates), rates.diaria[viewTurno], isManagerRole && !readOnly); });
-    html += '</tbody><tfoot><tr class="sheet-total"><td>Total do turno</td><td></td><td class="num-cell" id="mb-ft-ent"></td><td class="num-cell" id="mb-ft-rt"></td><td class="num-cell" id="mb-ft-prod"></td><td class="num-cell" id="mb-ft-din"></td><td class="num-cell" id="mb-ft-gor"></td><td class="num-cell" id="mb-ft-dia"></td><td class="num-cell" id="mb-ft-tot"></td><td></td></tr></tfoot></table></div>';
-
     if(rows.length===0){
-      html += '<div class="empty">Ninguém escalado para ' + weekdayLabel(weekday) + ' · ' + turnoLabel(viewTurno) + '.' +
-        (fullSchedule.length===0
-          ? ' Não há nenhuma escala cadastrada ainda nesta unidade — peça ao Dono/Gerente para montar em Motoboys → Escala semanal.'
-          : ' Essa unidade tem ' + fullSchedule.length + ' escalação(ões) cadastrada(s), mas nenhuma cai neste dia+turno. Confira o dia da semana e o turno certos com o Dono/Gerente.') +
-        '</div>';
+      html += '<div class="card"><div class="empty">Ninguém neste turno ainda.' +
+        (fullSchedule.length===0 ? ' Não há escala cadastrada nesta unidade (Motoboys → Escala).' : ' Ninguém está na escala de ' + weekdayLabel(weekday) + ' · ' + turnoLabel(viewTurno) + '. Adicione abaixo.') +
+        '</div></div>';
     }
 
     if(!readOnly){
-      html += '<div class="add-row-bar">';
+      var jaTem = rows.map(function(e){ return e.nome.trim().toLowerCase(); });
+      var livres = cadastro.filter(function(m){ return jaTem.indexOf(m.nome.trim().toLowerCase())===-1; });
+      html += '<div class="card mb-add"><div class="mb-add-t">Adicionar motoboy</div>';
       if(cadastro.length===0){
-        html += '<span style="font-size:12px; color:var(--muted);">Nenhum motoboy cadastrado ainda — peça ao Dono/Gerente para cadastrar em Motoboys → Motoboys cadastrados.</span>';
+        html += '<div class="mb-muted">Nenhum motoboy cadastrado. Cadastre em Motoboys → Motoboys cadastrados.</div>';
+      } else if(livres.length===0){
+        html += '<div class="mb-muted">Todos os motoboys cadastrados já estão neste turno.</div>';
       } else {
-        html += '<select class="grid-select" style="width:200px;" id="mb-new-nome"><option value="">Selecionar motoboy extra…</option>';
-        cadastro.forEach(function(m){ html += '<option value="' + escapeHtml(m.nome) + '">' + escapeHtml(m.nome) + '</option>'; });
-        html += '</select>';
-        html += '<button class="btn primary" id="mb-add-row">Adicionar linha</button>';
+        html += '<div class="mb-chips">' + livres.map(function(m){ return '<button type="button" class="mb-chip-add" data-add-nome="' + escapeHtml(m.nome) + '">+ ' + escapeHtml(m.nome) + '</button>'; }).join('') + '</div>';
       }
       html += '</div>';
-
-      html += '<div class="add-row-bar" style="justify-content:flex-end;">';
-      html += '<button class="btn" id="mb-finalize" style="border-color:var(--ember); color:var(--ember);"><i class="ti ti-lock" aria-hidden="true"></i> Finalizar lançamento</button>';
-      html += '</div>';
+      html += '<button type="button" class="mb-fin" id="mb-finalize"><i class="ti ti-lock" aria-hidden="true"></i> Finalizar turno</button>';
     }
-    html += '</div>';
+    html += '<div class="mb-ind" id="mb-ind"></div>';
 
     main.innerHTML = html;
 
+    function cartaoHtml(e){
+      var dis = readOnly ? ' disabled' : '';
+      var t = viewTurno;
+      var abre = (e.produtos||e.dinheiro||e.gorjeta) ? ' open' : '';
+      var diaria = diariaDe(e, rates);
+      return '<div class="mb-card" data-id="' + e.id + '">' +
+        '<div class="mb-top"><div><div class="mb-nome">' + escapeHtml(e.nome) + '</div>' +
+          '<div class="mb-sub">' + (e.origem==='geral' ? 'Extra' : 'Da escala') + '</div></div>' +
+          '<div class="mb-tot"><div class="mb-tot-v" data-tot>R$ 0,00</div><div class="mb-tot-l">a receber</div></div></div>' +
+        stepper('dog', 'Entregas', entregasDe(e), dis) +
+        stepper('rtDog', 'Retaxas', retaxasDe(e), dis) +
+        '<details class="mb-mais"' + abre + '><summary>Descontos e gorjeta</summary><div class="mb-grid">' +
+          campo('produtos', 'Produtos (desconto)', e.produtos, dis) +
+          campo('dinheiro', 'Dinheiro (desconto)', e.dinheiro, dis) +
+          campo('gorjeta', 'Gorjeta (soma)', e.gorjeta, dis) +
+          (isManagerRole && !readOnly ? campo('diaria', 'Diária', diaria, dis, rates.diaria[t]) : '<div class="mb-campo"><label>Diária</label><div class="mb-fixo">' + money(diaria) + '</div></div>') +
+        '</div></details>' +
+        (readOnly ? '' : '<button type="button" class="mb-rem" data-remove-mb-row="' + e.id + '">Não veio / saiu do turno</button>') +
+      '</div>';
+    }
+    function stepper(field, rotulo, valor, dis){
+      return '<div class="mb-step"><div class="mb-step-l">' + rotulo + '</div><div class="mb-step-c">' +
+        '<button type="button" class="mb-sb" data-step="' + field + '" data-d="-1"' + dis + ' aria-label="Menos">−</button>' +
+        '<input type="number" inputmode="numeric" min="0" step="1" data-field="' + field + '" value="' + valor + '"' + dis + '>' +
+        '<button type="button" class="mb-sb plus" data-step="' + field + '" data-d="1"' + dis + ' aria-label="Mais">+</button>' +
+        '</div></div>';
+    }
+    function campo(field, rotulo, valor, dis, padrao){
+      return '<div class="mb-campo"><label>' + rotulo + '</label><input type="number" inputmode="decimal" min="0" step="0.01" data-field="' + field + '"' +
+        (padrao!==undefined ? ' data-padrao="' + padrao + '"' : '') + ' value="' + (valor||0) + '"' + dis + '></div>';
+    }
+
+    function readCard(card){
+      function n(f){ var el = card.querySelector('[data-field="' + f + '"]'); return el ? num(el.value) : undefined; }
+      return {dog:n('dog')||0, rtDog:n('rtDog')||0, produtos:n('produtos')||0, dinheiro:n('dinheiro')||0, gorjeta:n('gorjeta')||0, diaria:n('diaria')};
+    }
+    function totalDe(card){
+      var v = readCard(card);
+      var e = {turno:viewTurno, dog:v.dog, dell:0, rtDog:v.rtDog, rtDell:0, produtos:v.produtos, dinheiro:v.dinheiro, gorjeta:v.gorjeta};
+      if(v.diaria!==undefined && Math.abs(v.diaria - rates.diaria[viewTurno]) > 0.004) e.diaria = v.diaria;
+      return {v:v, total:calcTotal(e, rates), diaria:diariaDe(e, rates)};
+    }
+    function atualizar(){
+      var ent=0, rt=0, tot=0, n=0;
+      main.querySelectorAll('.mb-card').forEach(function(card){
+        var r = totalDe(card);
+        card.querySelector('[data-tot]').textContent = money(r.total);
+        ent += r.v.dog; rt += r.v.rtDog; tot += r.total; n++;
+      });
+      document.getElementById('mb-sum').innerHTML =
+        '<div><b>' + n + '</b><span>motoboys</span></div><div><b>' + ent + '</b><span>entregas</span></div><div><b>' + rt + '</b><span>retaxas</span></div><div class="mb-sum-tot"><b>' + money(tot) + '</b><span>a pagar</span></div>';
+    }
+    atualizar();
+
+    // ---- salvar (junta as mudanças e grava depois de meio segundo) ----
+    var timers = {}, ultimo = {};
+    function indicar(txt, cls){ var el = document.getElementById('mb-ind'); if(el){ el.textContent = txt; el.className = 'mb-ind ' + (cls||''); } }
+    async function salvarCartao(id){
+      var card = main.querySelector('.mb-card[data-id="' + id + '"]');
+      if(!card) return;
+      var vals = readCard(card);
+      indicar('Salvando…');
+      try{
+        var all = await getDataFresh('motoboys-entries', []);
+        var idx = all.findIndex(function(x){ return x.id===id; });
+        if(idx===-1){ indicar('Lançamento não encontrado. Recarregue a tela.', 'bad'); return; }
+        var antes = {dog:entregasDe(all[idx]), rtDog:retaxasDe(all[idx]), produtos:all[idx].produtos||0, dinheiro:all[idx].dinheiro||0, gorjeta:all[idx].gorjeta||0};
+        var diariaAntes = diariaDe(all[idx], rates);
+        all[idx].dog = vals.dog; all[idx].dell = 0; all[idx].rtDog = vals.rtDog; all[idx].rtDell = 0;
+        all[idx].produtos = vals.produtos; all[idx].dinheiro = vals.dinheiro; all[idx].gorjeta = vals.gorjeta;
+        if(isManagerRole && vals.diaria!==undefined){
+          if(Math.abs(vals.diaria - rates.diaria[viewTurno]) < 0.005){ delete all[idx].diaria; } else { all[idx].diaria = vals.diaria; }
+        }
+        var ok = await setData('motoboys-entries', all);
+        if(!ok){ indicar('Não salvou. Confira a internet.', 'bad'); return; }
+        var mudou = [];
+        ['dog','rtDog','produtos','dinheiro','gorjeta'].forEach(function(f){ if(antes[f]!==vals[f]) mudou.push(f + ': ' + antes[f] + ' → ' + vals[f]); });
+        if(isManagerRole && vals.diaria!==undefined && Math.abs(diariaAntes - vals.diaria) > 0.004) mudou.push('diária: ' + money(diariaAntes) + ' → ' + money(vals.diaria));
+        if(mudou.length) logAudit(viewUnit, 'Editou lançamento de motoboy', all[idx].nome + ' · ' + turnoLabel(viewTurno) + ' · ' + viewDate + ' · ' + mudou.join(', '));
+        indicar('Salvo ✓', 'ok');
+      }catch(err){ console.error(err); indicar('Não salvou. Confira a internet.', 'bad'); }
+    }
+    function agendar(id){
+      indicar('Alterado…');
+      clearTimeout(timers[id]);
+      timers[id] = setTimeout(function(){ delete timers[id]; salvarCartao(id); }, 500);
+    }
+    window.__mbFlush = async function(){
+      var ids = Object.keys(timers);
+      ids.forEach(function(i){ clearTimeout(timers[i]); delete timers[i]; });
+      for(var k=0; k<ids.length; k++){ await salvarCartao(ids[k]); }
+    };
+
+    main.querySelectorAll('.mb-card').forEach(function(card){
+      var id = card.getAttribute('data-id');
+      card.querySelectorAll('[data-step]').forEach(function(b){
+        b.onclick = function(){
+          var inp = card.querySelector('[data-field="' + b.getAttribute('data-step') + '"]');
+          inp.value = Math.max(0, Math.round(num(inp.value) + parseInt(b.getAttribute('data-d'),10)));
+          atualizar(); agendar(id);
+        };
+      });
+      card.querySelectorAll('input[data-field]').forEach(function(inp){
+        inp.addEventListener('input', function(){
+          atualizar(); agendar(id);
+          var dp = inp.getAttribute('data-padrao');
+          if(dp!==null) inp.style.background = (Math.abs(num(inp.value) - num(dp)) > 0.004) ? 'rgba(230,170,20,.22)' : '';
+        });
+        inp.addEventListener('focus', function(){ try{ inp.select(); }catch(e){} });
+      });
+    });
+
+    // ---- navegação ----
     if(canPickUnit){
       main.querySelectorAll('.unit-toggle button[data-unit]').forEach(function(b){
         b.onclick = function(){ window.__mbUnit = b.getAttribute('data-unit'); renderMotoboysDaily(main); };
       });
     }
-    main.querySelectorAll('.unit-toggle button[data-turno]').forEach(function(b){
+    main.querySelectorAll('.mb-turnos button').forEach(function(b){
       b.onclick = function(){ window.__mbTurno = b.getAttribute('data-turno'); renderMotoboysDaily(main); };
     });
-    document.getElementById('mb-date').onchange = function(ev){
-      window.__mbDate = ev.target.value || todayISO();
-      renderMotoboysDaily(main);
-    };
+    function irDia(delta){
+      var d = new Date(viewDate + 'T12:00:00'); d.setDate(d.getDate()+delta);
+      window.__mbDate = isoDate(d); renderMotoboysDaily(main);
+    }
+    document.getElementById('mb-prev').onclick = function(){ irDia(-1); };
+    document.getElementById('mb-next').onclick = function(){ irDia(1); };
+    document.getElementById('mb-date').onchange = function(ev){ window.__mbDate = ev.target.value || todayISO(); renderMotoboysDaily(main); };
 
     var reopenBtn = document.getElementById('mb-reopen');
     if(reopenBtn){
       reopenBtn.onclick = async function(){
-        var all = await getData('motoboys-turno-status', {});
+        var all = await getDataFresh('motoboys-turno-status', {});
         statusKeysTodas.forEach(function(k){ delete all[k]; });
         var saved = await setData('motoboys-turno-status', all);
         if(saved){ logAudit(viewUnit, 'Reabriu lançamento de motoboys', turnoLabel(viewTurno) + ' · ' + viewDate); }
@@ -1511,82 +1692,30 @@
     var finalizeBtn = document.getElementById('mb-finalize');
     if(finalizeBtn){
       finalizeBtn.onclick = async function(){
-        if(!(await showConfirm('Finalizar o lançamento de ' + turnoLabel(viewTurno) + ' de ' + weekdayLabel(weekday) + '? Depois disso só Dono ou Gerente podem editar.', 'Finalizar'))) return;
-        var all = await getData('motoboys-turno-status', {});
+        if(!(await showConfirm('Finalizar o turno ' + turnoLabel(viewTurno) + ' de ' + weekdayLabel(weekday) + '? Depois disso só Dono ou Gerente podem editar.', 'Finalizar'))) return;
+        await window.__mbFlush();
+        var all = await getDataFresh('motoboys-turno-status', {});
         all[statusKey] = {closed:true, closedBy:labelRole(user.role), closedAt:new Date().toISOString()};
         var saved = await setData('motoboys-turno-status', all);
         if(!saved) return;
         logAudit(viewUnit, 'Finalizou lançamento de motoboys', turnoLabel(viewTurno) + ' · ' + viewDate);
-        finalizeBtn.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> Lançamento finalizado ✓';
-        finalizeBtn.disabled = true;
-        setTimeout(function(){ renderMotoboysDaily(main); }, 900);
+        showToast('Turno finalizado.', 'success');
+        renderMotoboysDaily(main);
       };
     }
-
-    function atualizarRodape(){
-      var t = {ent:0, rt:0, prod:0, din:0, gor:0, dia:0, tot:0};
-      main.querySelectorAll('#mb-tbody tr').forEach(function(tr){
-        var v = readRow(tr); v.turno = viewTurno;
-        t.ent += v.dog; t.rt += v.rtDog; t.prod += v.produtos; t.din += v.dinheiro; t.gor += v.gorjeta; t.dia += diariaDe(v, rates); t.tot += calcTotal(v, rates);
-      });
-      var set = function(id, txt){ var el = document.getElementById(id); if(el) el.textContent = txt; };
-      set('mb-ft-ent', t.ent); set('mb-ft-rt', t.rt); set('mb-ft-prod', money(t.prod)); set('mb-ft-din', money(t.din)); set('mb-ft-gor', money(t.gor)); set('mb-ft-dia', money(t.dia)); set('mb-ft-tot', money(t.tot));
-    }
-    atualizarRodape();
-
-    function wireRow(tr){
-      tr.querySelectorAll('input,select').forEach(function(inp){
-        inp.addEventListener('input', function(){
-          var vals = readRow(tr);
-          vals.turno = viewTurno;
-          tr.querySelector('.total-cell').textContent = money(calcTotal(vals, rates));
-          var diaIn = tr.querySelector('[data-field="diaria"]');
-          if(diaIn){ diaIn.style.background = (Math.abs(vals.diaria - rates.diaria[viewTurno]) > 0.004) ? 'rgba(230,170,20,.22)' : ''; }
-          atualizarRodape();
-        });
-        inp.addEventListener('change', async function(){
-          var vals = readRow(tr);
-          var id = tr.getAttribute('data-id');
-          var all = await getData('motoboys-entries', []);
-          var idx = all.findIndex(function(x){ return x.id===id; });
-          if(idx===-1) return;
-          var before = {dog:entregasDe(all[idx]), dell:0, rtDog:retaxasDe(all[idx]), rtDell:0, produtos:all[idx].produtos, dinheiro:all[idx].dinheiro, gorjeta:all[idx].gorjeta, nome:all[idx].nome};
-          all[idx].nome = vals.nome || all[idx].nome;
-          all[idx].origem = vals.origem;
-          all[idx].dog = vals.dog; all[idx].dell = 0;
-          all[idx].rtDog = vals.rtDog; all[idx].rtDell = 0;
-          all[idx].produtos = vals.produtos; all[idx].dinheiro = vals.dinheiro; all[idx].gorjeta = vals.gorjeta;
-          var diariaAntes = diariaDe(all[idx], rates);
-          if(isManagerRole && tr.querySelector('[data-field="diaria"]')){
-            if(Math.abs(vals.diaria - rates.diaria[viewTurno]) < 0.005){ delete all[idx].diaria; } else { all[idx].diaria = vals.diaria; }
-          }
-          var saved = await setData('motoboys-entries', all);
-          if(saved){
-            var changed = [];
-            ['dog','dell','rtDog','rtDell','produtos','dinheiro','gorjeta'].forEach(function(f){
-              if(before[f]!==vals[f]) changed.push(f + ': ' + before[f] + ' → ' + vals[f]);
-            });
-            if(isManagerRole && tr.querySelector('[data-field="diaria"]') && Math.abs(diariaAntes - vals.diaria) > 0.004){ changed.push('diária: ' + money(diariaAntes) + ' → ' + money(vals.diaria)); }
-            if(changed.length){
-              logAudit(viewUnit, 'Editou lançamento de motoboy', vals.nome + ' · ' + turnoLabel(viewTurno) + ' · ' + viewDate + ' · ' + changed.join(', '));
-            }
-          }
-        });
-      });
-    }
-    if(!readOnly){ main.querySelectorAll('#mb-tbody tr').forEach(wireRow); }
 
     main.querySelectorAll('[data-remove-mb-row]').forEach(function(btn){
       btn.onclick = async function(){
         var id = btn.getAttribute('data-remove-mb-row');
-        var all = await getData('motoboys-entries', []);
+        await window.__mbFlush();
+        var all = await getDataFresh('motoboys-entries', []);
         var target = all.find(function(x){ return x.id===id; });
         if(!target) return;
-        if(!(await showConfirm('Remover ' + target.nome + ' do lançamento de hoje? Use quando ele não veio e mandou outra pessoa no lugar.', 'Remover'))) return;
+        if(!(await showConfirm('Remover ' + target.nome + ' deste turno? Use quando ele não veio ou mandou outra pessoa no lugar.', 'Remover'))) return;
         all = all.filter(function(x){ return x.id!==id; });
         var saved = await setData('motoboys-entries', all);
         if(saved){
-          var removidos = await getData('motoboys-turno-removidos', []);
+          var removidos = await getDataFresh('motoboys-turno-removidos', []);
           removidos.push({unit:viewUnit, date:viewDate, turno:viewTurno, nome:target.nome});
           await setData('motoboys-turno-removidos', removidos);
           logAudit(viewUnit, 'Removeu motoboy do lançamento do dia', target.nome + ' · ' + turnoLabel(viewTurno) + ' · ' + viewDate);
@@ -1595,19 +1724,17 @@
       };
     });
 
-    var addBtn = document.getElementById('mb-add-row');
-    if(addBtn){
-      addBtn.onclick = async function(){
-        var nome = document.getElementById('mb-new-nome').value.trim();
-        if(!nome){ showToast('Selecione um motoboy cadastrado.', 'error'); return; }
-        var entry = {id:'e'+Date.now(), unit:viewUnit, date:viewDate, turno:viewTurno, nome:nome, origem:'geral', dog:0, dell:0, rtDog:0, rtDell:0, produtos:0, dinheiro:0, gorjeta:0};
-        var all = await getData('motoboys-entries', []);
-        all.push(entry);
+    main.querySelectorAll('[data-add-nome]').forEach(function(btn){
+      btn.onclick = async function(){
+        var nome = btn.getAttribute('data-add-nome');
+        await window.__mbFlush();
+        var all = await getDataFresh('motoboys-entries', []);
+        all.push({id:'e'+Date.now()+Math.random().toString(16).slice(2), unit:viewUnit, date:viewDate, turno:viewTurno, nome:nome, origem:'geral', dog:0, dell:0, rtDog:0, rtDell:0, produtos:0, dinheiro:0, gorjeta:0});
         var saved = await setData('motoboys-entries', all);
         if(saved){ logAudit(viewUnit, 'Adicionou motoboy extra ao lançamento', nome + ' · ' + turnoLabel(viewTurno) + ' · ' + viewDate); }
         renderMotoboysDaily(main);
       };
-    }
+    });
   }
 
 
@@ -5232,6 +5359,7 @@
     {id:'desperdicio', label:'Desperdício'},
     {id:'motoboys', label:'Motoboys'},
     {id:'controles', label:'Controles sanitários'},
+    {id:'manutencao', label:'Manutenção'},
     {id:'producao', label:'Produção do dia'},
     {id:'producao-lote', label:'Produção em lote'},
     {id:'conteudo', label:'Receitas e rendimento'},
@@ -5712,6 +5840,13 @@
       cards.push(pnCard(nvO, 'Óleo da fritadeira', cs.oleoSem ? 'sem registro' : cs.oleoDias + ' dia(s)', cs.oleoDias>=15 ? 'Vencido: trocar já' : (cs.oleoDias>=7 ? 'Hora de trocar (7 dias)' : (cs.oleoSem ? 'Registre a última troca' : 'Dentro do prazo')), 'controles'));
       cards.push(pnCard(cs.limpFeitos===cs.limpTotal ? 'ok' : (cs.limpFeitos>0 ? 'info' : 'info'), 'Limpeza de hoje', cs.limpFeitos + ' de ' + cs.limpTotal, 'locais limpos', 'controles'));
     }catch(e){}
+    // 8) Manutenção
+    try{
+      var mtR = await mtResumo(unit);
+      var nvM = mtR.urgentes>0 ? 'bad' : (mtR.abertos>0 ? 'warn' : 'ok');
+      if(nvM!=='ok') atencao++;
+      cards.push(pnCard(nvM, 'Manutenção', mtR.abertos + ' em aberto', mtR.urgentes ? mtR.urgentes + ' urgente(s)' : (mtR.abertos ? 'Nenhum urgente' : 'Nada pendente'), 'manutencao'));
+    }catch(e){}
     // líderes: ontem
     var nomes = Object.keys(porLider);
     var lid = '';
@@ -5745,8 +5880,180 @@
           window.__clDia = go==='chk-ontem' ? clSomaDias(clHoje(), -1) : clHoje(); window.__clMes = window.__clDia.slice(0,7);
           currentPage = 'checklists'; renderApp(); window.scrollTo(0,0); return;
         }
-        if(go==='motoboys' || go==='producao' || go==='controles'){ if(go==='controles') window.__ctUnit = unit; window.__voltarMeuDia = false; currentPage = go; renderApp(); window.scrollTo(0,0); return; }
+        if(go==='motoboys' || go==='producao' || go==='controles' || go==='manutencao'){ if(go==='controles') window.__ctUnit = unit; window.__voltarMeuDia = false; currentPage = go; renderApp(); window.scrollTo(0,0); return; }
         var tile = main.querySelector('[data-atalho="' + go + '"]'); if(tile) tile.click();
+      };
+    });
+  }
+
+  // ============ MANUTENÇÃO (pontos que precisam de conserto) ============
+  var MT_LOCAIS = ['Cozinha','Chapa / fogão','Fritadeira','Geladeira / freezer','Forno / estufa','Salão','Banheiro','Caixa / balcão','Expedição / delivery','Estoque','Fachada / externa','Outro'];
+  var MT_URG = [{id:'baixa', label:'Pode esperar'}, {id:'media', label:'Importante'}, {id:'alta', label:'Urgente'}];
+  var MT_ST = [{id:'aberto', label:'Aberto'}, {id:'andamento', label:'Em andamento'}, {id:'resolvido', label:'Resolvido'}];
+  function mtKey(unit){ return 'manutencao-' + unit; }
+  function mtUrgLabel(id){ var u = MT_URG.find(function(x){ return x.id===id; }); return u ? u.label : id; }
+  async function mtListar(unit){
+    try{ return await getDataFresh(mtKey(unit), []); }catch(e){ return await getData(mtKey(unit), []); }
+  }
+  async function mtResumo(unit){
+    var l = await getData(mtKey(unit), []);
+    var ab = l.filter(function(x){ return x.status!=='resolvido'; });
+    return {abertos:ab.length, urgentes:ab.filter(function(x){ return x.urgencia==='alta'; }).length, total:l.length};
+  }
+
+  async function renderManutencao(main){
+    var isAdminU = isAdmin();
+    var unit = user.role==='dono' ? (window.__mtUnit || 'unidade1') : user.unit;
+    window.__mtUnit = unit;
+    var filtro = window.__mtFiltro || 'abertos';
+    var lista;
+    try{ lista = await mtListar(unit); }
+    catch(e){ main.innerHTML = '<div class="card"><div class="empty">Não consegui ler agora. Confira a internet e abra a tela de novo.</div></div>'; return; }
+
+    var nAb = lista.filter(function(x){ return x.status==='aberto'; }).length;
+    var nAnd = lista.filter(function(x){ return x.status==='andamento'; }).length;
+    var nRes = lista.filter(function(x){ return x.status==='resolvido'; }).length;
+
+    var html = pageHead('Manutenção', 'Algo quebrado ou precisando de conserto? Registre aqui');
+    if(user.role==='dono'){
+      html += '<div class="unit-toggle" style="margin-bottom:12px;">' + UNITS.map(function(u){ return '<button data-unit="' + u.id + '" class="' + (unit===u.id?'active':'') + '">' + u.label + '</button>'; }).join('') + '</div>';
+    }
+
+    // formulário
+    var novoAberto = window.__mtNovo ? ' open' : '';
+    html += '<details class="card mt-novo" id="mt-novo"' + novoAberto + '><summary><i class="ti ti-plus" aria-hidden="true"></i> Registrar um problema</summary>' +
+      '<div class="mt-form">' +
+      '<div class="form-field"><label for="mt-titulo">O que precisa de manutenção?</label><input type="text" id="mt-titulo" placeholder="Ex.: chapa não esquenta direito" maxlength="120"></div>' +
+      '<div class="form-field"><label for="mt-local">Onde?</label><select id="mt-local">' + MT_LOCAIS.map(function(l){ return '<option>' + l + '</option>'; }).join('') + '</select></div>' +
+      '<div class="form-field"><label>Quão urgente?</label><div class="mt-urg" id="mt-urg">' +
+        MT_URG.map(function(u){ return '<button type="button" data-urg="' + u.id + '" class="mt-u-' + u.id + (u.id==='media'?' active':'') + '">' + u.label + '</button>'; }).join('') + '</div></div>' +
+      '<div class="form-field"><label for="mt-desc">Detalhes (opcional)</label><textarea id="mt-desc" rows="3" placeholder="Desde quando? O que acontece?"></textarea></div>' +
+      '<div class="form-field"><label>Foto (opcional)</label><label class="mt-foto-btn"><i class="ti ti-camera" aria-hidden="true"></i> <span id="mt-foto-txt">Tirar ou escolher foto</span><input type="file" id="mt-foto" accept="image/*" capture="environment" hidden></label><img id="mt-prev" class="mt-prev" alt="" hidden></div>' +
+      '<button type="button" class="mb-fin" id="mt-enviar" style="background:var(--ember);">Enviar</button>' +
+      '</div></details>';
+
+    html += '<div class="mt-filtros">' +
+      [['abertos','Abertos (' + (nAb+nAnd) + ')'],['resolvidos','Resolvidos (' + nRes + ')'],['todos','Todos']].map(function(f){ return '<button type="button" data-f="' + f[0] + '" class="' + (filtro===f[0]?'active':'') + '">' + f[1] + '</button>'; }).join('') + '</div>';
+
+    var ordemU = {alta:0, media:1, baixa:2};
+    var vis = lista.filter(function(x){
+      if(filtro==='abertos') return x.status!=='resolvido';
+      if(filtro==='resolvidos') return x.status==='resolvido';
+      return true;
+    }).sort(function(a,b){
+      if(filtro==='resolvidos') return (b.resolvidoEm||'').localeCompare(a.resolvidoEm||'');
+      var sa = a.status==='resolvido'?1:0, sb2 = b.status==='resolvido'?1:0;
+      if(sa!==sb2) return sa-sb2;
+      if(ordemU[a.urgencia]!==ordemU[b.urgencia]) return ordemU[a.urgencia]-ordemU[b.urgencia];
+      return (a.em||'').localeCompare(b.em||'');
+    });
+
+    if(vis.length===0){
+      html += '<div class="card"><div class="empty">' + (filtro==='resolvidos' ? 'Nada resolvido ainda.' : 'Nenhum ponto de manutenção em aberto. 👏') + '</div></div>';
+    }
+    vis.forEach(function(x){
+      var st = MT_ST.find(function(s){ return s.id===x.status; }) || MT_ST[0];
+      html += '<div class="mt-item mt-b-' + x.urgencia + (x.status==='resolvido'?' done':'') + '" data-id="' + x.id + '">' +
+        '<div class="mt-item-top"><div class="mt-titulo">' + escapeHtml(x.titulo) + '</div><span class="mt-badge mt-s-' + x.status + '">' + st.label + '</span></div>' +
+        '<div class="mt-meta"><span class="mt-urgtag mt-u-' + x.urgencia + '">' + mtUrgLabel(x.urgencia) + '</span> · ' + escapeHtml(x.local||'') + ' · ' + escapeHtml(x.por||'') + ' · ' + fmtDateTime(x.em) + '</div>' +
+        (x.desc ? '<div class="mt-desc">' + escapeHtml(x.desc) + '</div>' : '') +
+        (x.foto ? '<a href="' + escapeHtml(x.foto) + '" target="_blank" rel="noopener"><img class="mt-thumb" src="' + escapeHtml(x.foto) + '" alt="Foto do problema" loading="lazy"></a>' : '') +
+        (x.obs ? '<div class="mt-obs"><b>Andamento:</b> ' + escapeHtml(x.obs) + '</div>' : '') +
+        (x.status==='resolvido' ? '<div class="mt-meta">Resolvido por ' + escapeHtml(x.resolvidoPor||'') + ' em ' + fmtDateTime(x.resolvidoEm) + '</div>' : '') +
+        (isAdminU ? '<div class="mt-acoes">' +
+          (x.status==='aberto' ? '<button type="button" class="btn" data-mt-st="andamento">Em andamento</button>' : '') +
+          (x.status!=='resolvido' ? '<button type="button" class="btn primary" data-mt-st="resolvido">Resolvido</button>' : '<button type="button" class="btn" data-mt-st="aberto">Reabrir</button>') +
+          '<button type="button" class="btn" data-mt-obs>Anotar</button>' +
+          '<button type="button" class="btn" data-mt-del>Excluir</button></div>' : '') +
+        '</div>';
+    });
+
+    main.innerHTML = html;
+
+    if(user.role==='dono'){
+      main.querySelectorAll('.unit-toggle button[data-unit]').forEach(function(b){ b.onclick = function(){ window.__mtUnit = b.getAttribute('data-unit'); renderManutencao(main); }; });
+    }
+    main.querySelectorAll('.mt-filtros button').forEach(function(b){ b.onclick = function(){ window.__mtFiltro = b.getAttribute('data-f'); renderManutencao(main); }; });
+    var det = document.getElementById('mt-novo');
+    det.addEventListener('toggle', function(){ window.__mtNovo = det.open; });
+
+    var urg = 'media';
+    main.querySelectorAll('#mt-urg button').forEach(function(b){
+      b.onclick = function(){ urg = b.getAttribute('data-urg'); main.querySelectorAll('#mt-urg button').forEach(function(o){ o.classList.toggle('active', o===b); }); };
+    });
+    var fotoData = null;
+    document.getElementById('mt-foto').onchange = async function(ev){
+      var f = ev.target.files && ev.target.files[0]; if(!f) return;
+      try{
+        fotoData = await resizeImageFile(f, 1280);
+        var pv = document.getElementById('mt-prev'); pv.src = fotoData; pv.hidden = false;
+        document.getElementById('mt-foto-txt').textContent = 'Trocar foto';
+      }catch(e){ showToast('Não consegui ler essa foto.', 'error'); }
+    };
+    document.getElementById('mt-enviar').onclick = async function(){
+      var btn = this;
+      var titulo = document.getElementById('mt-titulo').value.trim();
+      if(!titulo){ showToast('Escreva o que precisa de manutenção.', 'error'); return; }
+      btn.disabled = true; btn.textContent = 'Enviando…';
+      try{
+        var id = 'mt' + Date.now() + Math.random().toString(16).slice(2,6);
+        var url = '';
+        if(fotoData){
+          try{
+            var blob = dataURLtoBlob(fotoData);
+            var caminho = 'manutencao/' + unit + '/' + id + '.jpg';
+            var up = await sb.storage.from(STORAGE_BUCKET_RECEBIMENTOS).upload(caminho, blob, {contentType:'image/jpeg', upsert:true});
+            if(up.error) throw up.error;
+            url = sb.storage.from(STORAGE_BUCKET_RECEBIMENTOS).getPublicUrl(caminho).data.publicUrl;
+          }catch(e){ console.error(e); showToast('A foto não subiu. Enviei sem foto.', 'error'); }
+        }
+        var all = await getDataFresh(mtKey(unit), []);
+        all.push({id:id, titulo:titulo, local:document.getElementById('mt-local').value, urgencia:urg, desc:document.getElementById('mt-desc').value.trim(), foto:url, por:user.nome, em:new Date().toISOString(), status:'aberto'});
+        var ok = await setData(mtKey(unit), all);
+        if(!ok){ btn.disabled = false; btn.textContent = 'Enviar'; return; }
+        logAudit(unit, 'Registrou ponto de manutenção', titulo + ' · ' + mtUrgLabel(urg));
+        showToast('Enviado. Obrigado!', 'success');
+        window.__mtNovo = false; window.__mtFiltro = 'abertos';
+        renderManutencao(main);
+      }catch(e){ console.error(e); showToast('Não foi possível enviar. Confira a internet.', 'error'); btn.disabled = false; btn.textContent = 'Enviar'; }
+    };
+
+    async function alterar(id, fn, acao){
+      var all = await getDataFresh(mtKey(unit), []);
+      var it = all.find(function(x){ return x.id===id; });
+      if(!it) return;
+      fn(it, all);
+      var ok = await setData(mtKey(unit), all);
+      if(ok && acao) logAudit(unit, acao, it.titulo);
+      renderManutencao(main);
+    }
+    main.querySelectorAll('.mt-item').forEach(function(card){
+      var id = card.getAttribute('data-id');
+      card.querySelectorAll('[data-mt-st]').forEach(function(b){
+        b.onclick = function(){
+          var st = b.getAttribute('data-mt-st');
+          alterar(id, function(it){
+            it.status = st;
+            if(st==='resolvido'){ it.resolvidoEm = new Date().toISOString(); it.resolvidoPor = user.nome; }
+            else { delete it.resolvidoEm; delete it.resolvidoPor; }
+          }, 'Manutenção: ' + (st==='resolvido'?'resolvido':st==='andamento'?'em andamento':'reaberto'));
+        };
+      });
+      var ob = card.querySelector('[data-mt-obs]');
+      if(ob) ob.onclick = function(){
+        var atual = (lista.find(function(x){ return x.id===id; })||{}).obs || '';
+        var txt = window.prompt('Anotação de andamento (ex.: técnico vem quinta):', atual);
+        if(txt===null) return;
+        alterar(id, function(it){ it.obs = txt.trim(); }, 'Manutenção: anotação');
+      };
+      var dl = card.querySelector('[data-mt-del]');
+      if(dl) dl.onclick = async function(){
+        if(!(await showConfirm('Excluir este ponto de manutenção? Não dá para desfazer.', 'Excluir'))) return;
+        var all = await getDataFresh(mtKey(unit), []);
+        all = all.filter(function(x){ return x.id!==id; });
+        var ok = await setData(mtKey(unit), all);
+        if(ok) logAudit(unit, 'Excluiu ponto de manutenção', id);
+        renderManutencao(main);
       };
     });
   }
@@ -7297,7 +7604,7 @@
       'motoboys-turno-status','motoboys-turno-removidos','caixa-fechamento','caixa-fechamento-status','conteudo','nav-permissions','avaliacoes',
       'colaboradores-avaliacao','insumos-cadastro','insumos-nomes','insumos-precos','checklist-status','audit-log','users-list',
       'pedidos-folga','atestados-colaborador','sugestoes-ideias','sugestoes-compras','whatsapp-contatos','cargos-personalizados','producao-diaria',
-      'producao-diaria-fixas','producao-diaria-removidos','bebidas-cadastro','bebidas-fechamentos','bebidas-fechamento-status','recebimentos-anexos','checklists-categorias','checklists-modelos','controles-config-unidade1','controles-config-unidade2','producao-lote-cfg','producao-lote-feitos','producao-turno-cfg','desperdicio-registros','itens-alochefia','colab-fichas','colab-docs-registros'];
+      'producao-diaria-fixas','producao-diaria-removidos','bebidas-cadastro','bebidas-fechamentos','bebidas-fechamento-status','recebimentos-anexos','checklists-categorias','checklists-modelos','manutencao-unidade1','manutencao-unidade2','controles-config-unidade1','controles-config-unidade2','producao-lote-cfg','producao-lote-feitos','producao-turno-cfg','desperdicio-registros','itens-alochefia','colab-fichas','colab-docs-registros'];
 
     document.getElementById('limpar-rendimentos').onclick = async function(){
       var todosItens = await getConteudo();
