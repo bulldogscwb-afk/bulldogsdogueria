@@ -424,16 +424,25 @@
 
   // ---------- storage helpers ----------
   var __cache = {};
+  var __base = {}; // cópia do que a tela leu por último (para saber o que ela mudou)
+  function snap(v){ try{ return JSON.stringify(v); }catch(e){ return null; } }
+  function ehListaComId(v){
+    return Array.isArray(v) && v.every(function(x){ return x && typeof x==='object' && !Array.isArray(x) && x.id!==undefined && x.id!==null; });
+  }
+  function lerLinha(key){
+    return sb.from('kv_store').select('value,updated_at').eq('key', key).maybeSingle();
+  }
   // Lê direto do banco (ignora a cópia da sessão). Se a leitura falhar, dá erro:
   // quem chama não grava por cima de dados que não conseguiu ler.
   async function getDataFresh(key, fallback){
     var lastErr = null;
     for(var attempt=0; attempt<3; attempt++){
       try{
-        var res = await sb.from('kv_store').select('value').eq('key', key).maybeSingle();
+        var res = await lerLinha(key);
         if(res.error) throw res.error;
         var val = (res.data && res.data.value !== undefined) ? res.data.value : fallback;
         __cache[key] = val;
+        __base[key] = snap(val);
         return JSON.parse(JSON.stringify(val));
       }catch(e){ lastErr = e; console.error('fresh read error', key, e); await sleep(500*(attempt+1)); }
     }
@@ -445,10 +454,11 @@
     }
     for(var attempt=0; attempt<2; attempt++){
       try{
-        var res = await sb.from('kv_store').select('value').eq('key', key).maybeSingle();
+        var res = await lerLinha(key);
         if(res.error) throw res.error;
         var val = (res.data && res.data.value !== undefined) ? res.data.value : fallback;
         __cache[key] = val;
+        __base[key] = snap(val);
         return JSON.parse(JSON.stringify(val));
       }catch(e){
         console.error('read error', key, e);
@@ -457,12 +467,65 @@
     }
     return fallback;
   }
+  // Descobre o que a tela mudou em relação ao que leu (por id do registro).
+  function diffLista(base, atual){
+    var mb = {}, ma = {}, ops = {add:[], mod:[], del:[]};
+    base.forEach(function(x){ mb[x.id] = x; });
+    atual.forEach(function(x){ ma[x.id] = x; });
+    atual.forEach(function(x){
+      if(!(x.id in mb)) ops.add.push(x);
+      else if(snap(x)!==snap(mb[x.id])) ops.mod.push(x);
+    });
+    base.forEach(function(x){ if(!(x.id in ma)) ops.del.push(x.id); });
+    return ops;
+  }
+  function aplicarOps(lista, ops){
+    var out = lista.slice();
+    function idx(id){ for(var i=0;i<out.length;i++){ if(out[i].id===id) return i; } return -1; }
+    ops.del.forEach(function(id){ var i = idx(id); if(i>-1) out.splice(i,1); });
+    ops.mod.forEach(function(x){ var i = idx(x.id); if(i>-1) out[i]=x; else out.push(x); });
+    ops.add.forEach(function(x){ var i = idx(x.id); if(i>-1) out[i]=x; else out.push(x); });
+    return out;
+  }
+  // Grava sem apagar o trabalho dos outros: lê a lista atual do banco, aplica só as
+  // mudanças desta tela e grava só se ninguém mexeu nesse meio tempo (senão tenta de novo).
+  async function gravarMesclando(key, value, baseVal){
+    var ops = diffLista(baseVal, value);
+    if(!ops.add.length && !ops.mod.length && !ops.del.length){ return {ok:true, value:value}; }
+    for(var t=0; t<6; t++){
+      var res = await lerLinha(key);
+      if(res.error) throw res.error;
+      var atualLista = (res.data && Array.isArray(res.data.value)) ? res.data.value : null;
+      if(res.data && !atualLista) return null; // formato inesperado: grava tudo como antes
+      var merged = aplicarOps(atualLista || [], ops);
+      var agora = new Date().toISOString();
+      if(!res.data){
+        var ins = await sb.from('kv_store').insert({key:key, value:merged, updated_at:agora});
+        if(!ins.error) return {ok:true, value:merged};
+        await sleep(150); continue; // alguém criou antes: tenta de novo
+      }
+      var up = await sb.from('kv_store').update({value:merged, updated_at:agora}).eq('key', key).eq('updated_at', res.data.updated_at).select('key');
+      if(up.error) throw up.error;
+      if(up.data && up.data.length) return {ok:true, value:merged};
+      await sleep(100 + Math.random()*200); // alguém gravou no meio: lê de novo e refaz
+    }
+    throw new Error('conflito de gravação');
+  }
   async function setData(key, value){
-    __cache[key] = value;
+    var baseStr = __base[key];
+    var usarMerge = ehListaComId(value) && typeof baseStr==='string';
+    var baseVal = null;
+    if(usarMerge){ try{ baseVal = JSON.parse(baseStr); }catch(e){ usarMerge = false; } }
+    if(usarMerge && !ehListaComId(baseVal)) usarMerge = false;
     for(var attempt=0; attempt<3; attempt++){
       try{
+        if(usarMerge){
+          var r = await gravarMesclando(key, value, baseVal);
+          if(r && r.ok){ __cache[key] = r.value; __base[key] = snap(r.value); return true; }
+        }
         var res = await sb.from('kv_store').upsert({key: key, value: value, updated_at: new Date().toISOString()});
         if(res.error) throw res.error;
+        __cache[key] = value; __base[key] = snap(value);
         return true;
       }catch(e){ console.error('storage error', key, e); }
       if(attempt<2) await sleep(500*(attempt+1));
@@ -470,6 +533,12 @@
     showToast('Não foi possível salvar sua última alteração. Verifique sua conexão e tente de novo.', 'error');
     return false;
   }
+  // Ao voltar para o app depois de um tempo, descarta as cópias antigas: a próxima leitura vem do banco.
+  var __oculto = 0;
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ __oculto = Date.now(); return; }
+    if(__oculto && Date.now()-__oculto > 45000){ __cache = {}; }
+  });
   function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 
   async function logAudit(unit, action, details){
@@ -2739,7 +2808,11 @@
       if(!file) return;
       try{
         pendingFoto = await resizeImageFile(file, 1400);
-        document.getElementById('rc-preview').innerHTML = '<img src="' + pendingFoto + '" style="max-width:200px; border-radius:8px;">';
+        var prev = document.getElementById('rc-preview');
+        prev.innerHTML = '<img id="rc-prev-img" src="' + pendingFoto + '" style="max-width:200px; border-radius:8px; display:block;"><div style="display:flex; gap:8px; margin-top:8px;"><button class="btn" id="rc-prev-esq" style="padding:5px 10px; font-size:12.5px;"><i class="ti ti-rotate-2" aria-hidden="true"></i> Girar à esquerda</button><button class="btn" id="rc-prev-dir" style="padding:5px 10px; font-size:12.5px;"><i class="ti ti-rotate-clockwise-2" aria-hidden="true"></i> Girar à direita</button></div>';
+        var girarPrev = async function(g){ try{ pendingFoto = await girarImagem(pendingFoto, g); document.getElementById('rc-prev-img').src = pendingFoto; }catch(e){ showToast('Não consegui girar a foto.', 'error'); } };
+        document.getElementById('rc-prev-esq').onclick = function(){ girarPrev(270); };
+        document.getElementById('rc-prev-dir').onclick = function(){ girarPrev(90); };
       }catch(err){
         showToast('Não consegui processar essa foto.', 'error');
       }
@@ -2806,10 +2879,42 @@
         if(!item) return;
         var overlay = document.createElement('div');
         overlay.className = 'form-modal-overlay';
-        overlay.innerHTML = '<div class="form-modal-box" style="max-width:600px; text-align:center;"><img src="' + item.foto + '" style="max-width:100%; border-radius:10px;"><div style="margin-top:14px;"><button class="btn" id="rc-close-lightbox">Fechar</button></div></div>';
+        var podeGirar = item.status!=='lancado';
+        var cur = item.foto, girou = false;
+        overlay.innerHTML = '<div class="form-modal-box" style="max-width:600px; text-align:center;"><img id="rc-lb-img" src="' + item.foto + '" style="max-width:100%; max-height:70vh; border-radius:10px;"><div style="margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">' +
+          (podeGirar ? '<button class="btn" id="rc-lb-esq"><i class="ti ti-rotate-2" aria-hidden="true"></i> Girar à esquerda</button><button class="btn" id="rc-lb-dir"><i class="ti ti-rotate-clockwise-2" aria-hidden="true"></i> Girar à direita</button><button class="btn primary" id="rc-lb-salvar" style="display:none;">Salvar giro</button>' : '') +
+          '<button class="btn" id="rc-close-lightbox">Fechar</button></div></div>';
         document.body.appendChild(overlay);
         document.getElementById('rc-close-lightbox').onclick = function(){ overlay.remove(); };
         overlay.onclick = function(ev){ if(ev.target===overlay) overlay.remove(); };
+        if(podeGirar){
+          var girarLb = async function(g){
+            try{
+              var base = girou ? cur : (item.foto + (item.foto.indexOf('?')>-1?'&':'?') + 'cb=' + Date.now());
+              cur = await girarImagem(base, g); girou = true;
+              document.getElementById('rc-lb-img').src = cur;
+              document.getElementById('rc-lb-salvar').style.display = '';
+            }catch(e){ showToast('Não consegui girar a foto.', 'error'); }
+          };
+          document.getElementById('rc-lb-esq').onclick = function(){ girarLb(270); };
+          document.getElementById('rc-lb-dir').onclick = function(){ girarLb(90); };
+          document.getElementById('rc-lb-salvar').onclick = async function(){
+            var b = document.getElementById('rc-lb-salvar');
+            b.disabled = true; b.textContent = 'Salvando… aguarde';
+            try{
+              var url = await uploadFotoRecebimento(cur, item.unit, item.id);
+              var allNow = await getDataFresh('recebimentos-anexos', []);
+              var alvo = allNow.find(function(x){ return x.id===item.id; });
+              if(alvo){ alvo.foto = url + '?v=' + Date.now(); var ok = await setData('recebimentos-anexos', allNow); if(!ok) throw new Error('falha ao salvar'); }
+              showToast('Foto girada e salva ✓');
+              overlay.remove();
+              renderRecebimentos(main);
+            }catch(e){
+              b.disabled = false; b.textContent = 'Salvar giro';
+              showToast('Não consegui salvar o giro. Tente de novo.', 'error');
+            }
+          };
+        }
       };
     });
 
@@ -2982,6 +3087,27 @@
     }catch(err){
       showToast('Não consegui abrir esse arquivo.', 'error');
     }
+  }
+
+  // Gira uma imagem (URL ou data URL) em 90 graus e devolve data URL JPEG.
+  function girarImagem(src, graus){
+    return new Promise(function(resolve, reject){
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function(){
+        var c = document.createElement('canvas');
+        var troca = (graus % 180) !== 0;
+        c.width = troca ? img.height : img.width;
+        c.height = troca ? img.width : img.height;
+        var x = c.getContext('2d');
+        x.translate(c.width/2, c.height/2);
+        x.rotate(graus * Math.PI / 180);
+        x.drawImage(img, -img.width/2, -img.height/2);
+        resolve(c.toDataURL('image/jpeg', 0.8));
+      };
+      img.onerror = function(){ reject(new Error('não consegui abrir a imagem')); };
+      img.src = src;
+    });
   }
 
   function resizeImageFile(file, maxDim){
