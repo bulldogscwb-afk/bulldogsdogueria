@@ -40,7 +40,7 @@
   input,select,textarea{font-family:inherit; font-size:13px;}
 
   /* ---------- LOGIN ---------- */
-  #view-login{min-height:640px; display:flex; align-items:center; justify-content:center; padding:40px 20px;}
+  #view-login{min-height:640px; display:flex; align-items:center; justify-content:center; padding:calc(40px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));}
   .login-card{width:100%; max-width:420px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:36px 32px; box-shadow:var(--shadow-lg);}
   .login-ticket{border-bottom:2px dashed var(--line); padding-bottom:18px; margin-bottom:22px;}
   .login-eyebrow{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ember); font-weight:600;}
@@ -119,25 +119,27 @@
   .form-field input,.form-field select{width:100%; padding:8px 9px; border:1px solid var(--line); border-radius:7px; background:var(--paper);}
 
   /* ---------- MOBILE NAV (barra superior + gaveta) ---------- */
+  html{background:var(--ink);} 
   .mobile-topbar{display:none;}
   .mobile-overlay{display:none;}
   @media (max-width:860px){
     .mobile-topbar{
       display:flex; align-items:center; gap:12px; background:var(--ink); color:#fff;
       padding:14px 16px; position:sticky; top:0; z-index:40;
+      padding-top:calc(14px + env(safe-area-inset-top)); padding-left:calc(16px + env(safe-area-inset-left)); padding-right:calc(16px + env(safe-area-inset-right));
     }
     .mobile-menu-btn{background:transparent; border:1px solid #4A453B; color:#fff; border-radius:8px; padding:7px 10px; font-size:18px; line-height:1;}
     .shell{position:relative;}
     .sidebar{
       position:fixed; top:0; left:0; height:100%; z-index:60;
       transform:translateX(-100%); transition:transform .22s ease; box-shadow:8px 0 24px rgba(0,0,0,.25);
-      width:240px;
+      width:240px; padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
     }
     .sidebar.mobile-open{transform:translateX(0);}
     .mobile-overlay.show{
       display:block; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:50;
     }
-    .main{padding:18px 14px;}
+    .main{padding:18px 14px; padding-bottom:calc(18px + env(safe-area-inset-bottom)); padding-left:calc(14px + env(safe-area-inset-left)); padding-right:calc(14px + env(safe-area-inset-right));}
     .page-title{font-size:18px;}
     table{font-size:12px;}
     th, td{padding:7px 8px;}
@@ -291,7 +293,7 @@
   // Cole aqui a URL e a chave "anon public" do seu projeto Supabase.
   // Onde encontrar: no painel do Supabase, vá em Project Settings > API.
   var SUPABASE_URL = 'https://tvhsuhtqkanaupelklwk.supabase.co';
-  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2aHN1aHRxa2FuYXVwZWxrbHdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI4NzEzNDAsImV4cCI6MjA5ODQ0NzM0MH0.wn95mXhYlquto910_TNn7_Do5RQlr5MgCQmEpaumcxo';
+  var SUPABASE_ANON_KEY = 'sb_publishable_zKr6Xf1IclGKYq5I13Ohbw_7eJdStO_';
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   // Nome do "bucket" (pasta) no Supabase Storage onde ficam as fotos de
   // recebimentos. Esse bucket precisa existir no painel do Supabase antes
