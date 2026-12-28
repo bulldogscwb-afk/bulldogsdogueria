@@ -333,6 +333,65 @@
     .btn{min-height:40px;}
     .grid-input,.grid-select,input[type=date],input[type=text],input[type=number],select,textarea{font-size:16px;}
   }
+  /* ---------- MEU DIA ---------- */
+  .md-hero{background:var(--ink); color:#fff; border-radius:16px; padding:18px 18px 16px; margin-bottom:14px; border-bottom:4px solid var(--ember);}
+  .md-hello{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:32px; text-transform:uppercase; line-height:1;}
+  .md-date{font-size:13px; color:#B9BEC2; margin-top:5px;}
+  .md-prog{margin-top:14px;} .md-prog-n{font-size:13.5px; font-weight:700; margin-bottom:2px;}
+  .md-como{max-width:320px; margin-bottom:12px;}
+  .md-bloco{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px; box-shadow:var(--shadow-sm);}
+  .md-bloco.ok{border-color:#9CCB98;}
+  .md-bloco-top{display:flex; justify-content:space-between; gap:10px; align-items:flex-start;}
+  .md-bloco-hora{font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.04em;}
+  .md-atraso{color:var(--ember-dark);}
+  .md-bloco-titulo{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:21px; text-transform:uppercase; line-height:1.1; margin-top:2px;}
+  .md-itens{margin-top:10px; display:flex; flex-direction:column; gap:8px;}
+  .md-item{border:1px solid var(--line); background:var(--paper); border-radius:12px; padding:11px 12px;}
+  .md-item.feito{background:#E9F5E7; border-color:#B7DBB3;}
+  .md-item-l{display:flex; gap:12px; align-items:flex-start; cursor:pointer;}
+  .md-item-l input{width:24px; height:24px; flex-shrink:0; margin-top:1px; accent-color:var(--ember);}
+  .md-item.feito .cl-item-txt > span:first-child{text-decoration:line-through; color:var(--muted);}
+  .cl-go{display:inline-flex; align-items:center; gap:6px; margin:9px 0 0 36px; background:var(--ember); color:#fff; border:none; border-radius:9px; padding:9px 14px; font-weight:700; font-size:13px;}
+  .cl-go:active{background:var(--ember-dark);}
+  .md-voltar{position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:8px; width:100%; background:var(--ink); color:#fff; border:none; border-bottom:3px solid var(--ember); border-radius:10px; padding:12px 14px; margin-bottom:12px; font-weight:700; font-size:14px; text-align:left;}
+  .cl-e-dest{width:100%; margin-top:6px;}
+
+  /* ---------- PRODUÇÃO ---------- */
+  .pr-ctl{display:flex; flex-direction:column; gap:12px; margin-bottom:14px;}
+  .pr-grp-b > span, .pr-nums label{display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:.04em;}
+  .pr-nums{display:flex; gap:12px; flex-wrap:wrap;}
+  .pr-ctl .unit-toggle{width:100%; justify-content:space-between;} .pr-ctl .unit-toggle button{padding:9px 8px; flex:1;}
+  .pr-nums{flex-wrap:wrap;} .pr-nums label{flex:1 1 90px;} .pr-nums input{width:100%;}
+  .pr-nums input{width:110px; display:block; padding:9px 10px; border:1px solid var(--line); border-radius:9px; background:var(--card); font-size:16px; font-weight:700;}
+  .pr-sum{display:flex; flex-wrap:wrap; gap:10px 26px; margin:6px 0 14px; font-size:13px; color:var(--muted);}
+  .pr-sum b{display:block; font-family:'Barlow Condensed',sans-serif; font-size:26px; color:var(--ink); line-height:1;}
+  .pr-cnt{font-weight:700; font-size:14px; margin-bottom:12px; display:flex; align-items:center; flex-wrap:wrap;}
+  .pr-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr)); gap:14px;}
+  .pr-card{padding:14px 14px 6px;}
+  .pr-card h2{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:22px; text-transform:uppercase; margin:0 0 4px;}
+  .pr-card table{width:100%; border-collapse:collapse;}
+  .pr-card th{font-size:11.5px; text-transform:uppercase; color:var(--muted); text-align:right; padding:6px 4px; border-bottom:2px solid var(--ink);}
+  .pr-card th:nth-child(2){text-align:left;}
+  .pr-card td{padding:9px 4px; border-bottom:1px solid var(--line); vertical-align:top; font-size:14px;}
+  .pr-q{text-align:right; white-space:nowrap; font-weight:700; font-variant-numeric:tabular-nums;}
+  .pr-q.big{font-family:'Barlow Condensed',sans-serif; font-size:24px;}
+  .pr-q .u{font-size:12px; font-weight:500; color:var(--muted);}
+  .pr-card .x{display:block; font-size:12px; font-weight:500; color:var(--muted); font-family:'Inter',system-ui,sans-serif; white-space:normal;}
+  .pr-c{width:40px; text-align:center;}
+  .pr-ok{appearance:none; -webkit-appearance:none; width:28px; height:28px; border-radius:50%; border:2px solid var(--ink); background:var(--card); margin:0; display:inline-grid; place-content:center; cursor:pointer;}
+  .pr-ok:checked{background:#2e7d32; border-color:#2e7d32;}
+  .pr-ok:checked::after{content:''; width:7px; height:13px; border:solid #fff; border-width:0 3px 3px 0; transform:translateY(-2px) rotate(45deg);}
+  .pr-card tr.feito td:not(.pr-c){opacity:.45;} .pr-card tr.feito td:nth-child(2){text-decoration:line-through;}
+  .pr-grp td{font-weight:700; border-bottom:0 !important; padding-bottom:2px !important;}
+  .pr-sub{padding-left:18px !important;}
+  .pr-warn{color:var(--ember-dark); font-weight:700; font-size:13px; margin:6px 0 10px;}
+  .pr-nm{all:unset; cursor:pointer; font-weight:700; font-size:15px;}
+  .pr-dur{display:flex !important; align-items:center; gap:6px; margin-top:4px;}
+  .pr-dur input{width:62px; padding:6px; border:1px solid var(--line); border-radius:8px; font-size:16px; font-weight:700; background:var(--paper);}
+  .pr-ing td{font-size:13px !important; color:var(--muted); border-bottom:0 !important; padding-top:2px !important; padding-bottom:2px !important;}
+  .pr-ing td:nth-child(2){padding-left:18px;}
+  .pr-nota{color:var(--muted); font-size:12.5px; margin-top:18px; padding-left:18px;} .pr-nota li{margin:4px 0;}
+
   .toast{position:fixed; bottom:calc(20px + env(safe-area-inset-bottom)); right:20px; z-index:10001; background:var(--ink); color:#fff; padding:12px 16px; border-radius:9px; font-size:13px; font-weight:500; box-shadow:var(--shadow-lg); opacity:0; transform:translateY(10px); transition:opacity .25s, transform .25s; z-index:9999; max-width:300px; line-height:1.4;}
   .toast.show{opacity:1; transform:translateY(0);}
   .toast.error{background:var(--ember-dark);}
@@ -419,6 +478,7 @@
     {id:'caixa', label:'Caixa'}
   ];
   var NAV = [
+    {id:'meudia', label:'Meu dia', icon:'ti-sun', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'dashboard', label:'Visão geral', icon:'ti-chart-bar', roles:['dono','gerente']},
     {id:'motoboys', label:'Motoboys', icon:'ti-motorbike', roles:['dono','gerente','supervisor','caixa']},
     // {id:'fechamento', label:'Fechamento de caixa', icon:'ti-cash', roles:['dono','gerente','caixa']}, // desativado a pedido (26/10/2026) — os dados continuam salvos; reative removendo o comentário
@@ -429,6 +489,7 @@
     {id:'documentos', label:'Documentos', icon:'ti-folder', roles:['dono','gerente']},
     {id:'conteudo', label:'Receitas & Processos', icon:'ti-book-2', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'regra-tres', label:'Regra de três', icon:'ti-calculator', roles:['dono','gerente','supervisor','equipe','caixa']},
+    {id:'producao', label:'Produção', icon:'ti-chef-hat', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'checklists', label:'Checklists', icon:'ti-checkbox', roles:['dono','gerente','supervisor','equipe','caixa']},
     // {id:'area-colaborador', label:'Área do Colaborador', icon:'ti-user-heart', roles:['dono','gerente','supervisor','equipe','caixa']}, // desativado a pedido — reative removendo o comentário
     // {id:'avaliacoes', label:'Avaliações', icon:'ti-star', roles:['dono','gerente','supervisor']}, // desativado a pedido — reative removendo o comentário
@@ -909,6 +970,7 @@
   }
   function hasNavAccess(navItem){
     if(user.role==='dono') return true;
+    if(navItem.id==='meudia' || navItem.id==='checklists' || navItem.id==='producao') return true;
     var cargo = cargoDoUsuario();
     if(cargo) return (cargo.navIds||[]).indexOf(navItem.id) !== -1;
     return effectiveRoles(navItem).indexOf(user.role) !== -1;
@@ -923,7 +985,8 @@
     document.getElementById('view-app').style.display = 'block';
     await loadNavPermissions();
     var firstAllowed = NAV.find(function(n){ return hasNavAccess(n); });
-    currentPage = firstAllowed ? firstAllowed.id : NAV[0].id;
+    currentPage = (user.role==='dono' && firstAllowed) ? 'dashboard' : 'meudia';
+    window.__voltarMeuDia = false;
     renderApp();
     setupMobileNav();
     setupTableScroll();
@@ -980,13 +1043,13 @@
       var b = document.createElement('button');
       b.className = 'navitem' + (currentPage===n.id ? ' active' : '');
       b.innerHTML = '<i class="ti ' + n.icon + '" aria-hidden="true"></i><span>' + n.label + '</span>';
-      b.onclick = function(){ currentPage = n.id; renderApp(); };
+      b.onclick = function(){ window.__voltarMeuDia = false; currentPage = n.id; renderApp(); };
       navWrap.appendChild(b);
     });
 
     // barra inferior (celular): 4 atalhos + Menu
     var acessiveis = NAV.filter(hasNavAccess);
-    var prefer = ['dashboard','checklists','recebimentos','desperdicio','conteudo','motoboys'];
+    var prefer = ['meudia','dashboard','checklists','recebimentos','desperdicio','conteudo','motoboys'];
     var fav = [];
     prefer.forEach(function(id){ var n = acessiveis.find(function(x){ return x.id===id; }); if(n && fav.length<4) fav.push(n); });
     acessiveis.forEach(function(n){ if(fav.length<4 && fav.indexOf(n)<0) fav.push(n); });
@@ -998,7 +1061,7 @@
         b.className = 'bn-item' + (currentPage===n.id ? ' active' : '');
         var curto = n.label.replace('Receitas & Processos','Receitas').replace('Visão geral','Início');
         b.innerHTML = '<i class="ti ' + n.icon + '" aria-hidden="true"></i><span>' + curto + '</span>';
-        b.onclick = function(){ currentPage = n.id; renderApp(); window.scrollTo(0,0); };
+        b.onclick = function(){ window.__voltarMeuDia = false; currentPage = n.id; renderApp(); window.scrollTo(0,0); };
         bn.appendChild(b);
       });
       var mb = document.createElement('button');
@@ -1026,7 +1089,8 @@
       currentPage = fallback ? fallback.id : currentPage;
     }
     main.innerHTML = '<div class="empty">Carregando…</div>';
-    if(currentPage === 'dashboard') await renderDashboard(main);
+    if(currentPage === 'meudia') await renderMeuDia(main);
+    else if(currentPage === 'dashboard') await renderDashboard(main);
     else if(currentPage === 'motoboys') await renderMotoboys(main);
     else if(currentPage === 'fechamento') await renderFechamento(main);
     else if(currentPage === 'bebidas') await renderBebidas(main);
@@ -1037,11 +1101,17 @@
     else if(currentPage === 'conteudo') await renderConteudo(main);
     else if(currentPage === 'regra-tres') await renderRegraTres(main);
     else if(currentPage === 'checklists') await renderChecklists(main);
+    else if(currentPage === 'producao') await renderProducao(main);
     // else if(currentPage === 'area-colaborador') await renderAreaColaborador(main); // desativado a pedido
     // else if(currentPage === 'avaliacoes') await renderAvaliacoes(main); // desativado a pedido
     else if(currentPage === 'auditoria') await renderAuditoria(main);
     else if(currentPage === 'config') await renderConfig(main);
     else if(currentPage === 'usuarios') await renderUsuarios(main);
+    if(window.__voltarMeuDia && currentPage!=='meudia'){
+      var vb = document.createElement('button'); vb.className = 'md-voltar'; vb.innerHTML = '<span aria-hidden="true">←</span> Voltar ao Meu dia';
+      vb.onclick = function(){ window.__voltarMeuDia = false; currentPage = 'meudia'; renderApp(); window.scrollTo(0,0); };
+      main.insertBefore(vb, main.firstChild);
+    }
   }
 
   // ============ DASHBOARD ============
@@ -4899,7 +4969,7 @@
         var f = rec.itens[it.id];
         h += '<label class="cl-item' + (f ? ' feito' : '') + '"><input type="checkbox" data-cl-item="' + it.id + '"' + (f ? ' checked' : '') + (podeEditar ? '' : ' disabled') + '>' +
           '<span class="cl-item-txt"><span>' + escapeHtml(it.titulo) + '</span>' + (it.instrucao ? '<small class="cl-instr"><i class="ti ti-info-circle" aria-hidden="true"></i> ' + escapeHtml(it.instrucao) + '</small>' : '') +
-          (f ? '<small class="cl-quem">' + escapeHtml(f.por||'') + ' · ' + new Date(f.em).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + '</small>' : '') + '</span></label>';
+          (f ? '<small class="cl-quem">' + escapeHtml(f.por||'') + ' · ' + new Date(f.em).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + '</small>' : '') + '</span></label>' + (podeEditar ? clBtnDestino(it) : '');
       });
       h += '</div>';
       h += '<div class="form-field" style="margin-top:12px;"><label for="cl-obs">Observação</label><textarea id="cl-obs" rows="2" class="grid-input wide" style="width:100%;"' + (podeEditar ? '' : ' disabled') + '>' + escapeHtml(rec.obs||'') + '</textarea></div>';
@@ -4908,6 +4978,7 @@
       h += '</div>';
       overlay.innerHTML = h;
 
+      clLigarDestinos(overlay);
       overlay.querySelectorAll('[data-cl-item]').forEach(function(cb){
         cb.onchange = async function(){
           var id = cb.getAttribute('data-cl-item');
@@ -5019,7 +5090,7 @@
       h += '<div class="field-label">Itens do checklist</div><div id="cl-e-itens">';
       m.itens.forEach(function(it, i){
         h += '<div class="cl-e-item"><div class="cl-e-item-top"><span class="cl-e-n">' + (i+1) + '</span><input class="grid-input wide" style="flex:1; min-width:0;" data-cl-it-t="' + i + '" value="' + escapeHtml(it.titulo) + '" placeholder="O que precisa ser feito"><button class="btn" data-cl-it-up="' + i + '" aria-label="Subir"' + (i===0 ? ' disabled' : '') + '>↑</button><button class="btn" data-cl-it-dn="' + i + '" aria-label="Descer"' + (i===m.itens.length-1 ? ' disabled' : '') + '>↓</button><button class="btn" data-cl-it-rm="' + i + '" aria-label="Remover">✕</button></div>' +
-          '<input class="grid-input wide" style="width:100%; margin-top:6px;" data-cl-it-i="' + i + '" value="' + escapeHtml(it.instrucao||'') + '" placeholder="Instrução (opcional)"></div>';
+          '<input class="grid-input wide" style="width:100%; margin-top:6px;" data-cl-it-i="' + i + '" value="' + escapeHtml(it.instrucao||'') + '" placeholder="Instrução (opcional)">' + '<select class="grid-select cl-e-dest" data-cl-it-d="' + i + '"><option value="__auto"' + (it.destino===undefined ? ' selected' : '') + '>Botão de tela: automático' + (clSugerirDestino(it) ? ' (' + clSugerirDestino(it) + ')' : '') + '</option><option value=""' + (it.destino==='' ? ' selected' : '') + '>Botão de tela: nenhum</option>' + CL_DESTINOS.map(function(d){ return '<option value="' + d.id + '"' + (it.destino===d.id ? ' selected' : '') + '>Abrir ' + d.label + '</option>'; }).join('') + '</select></div>';
       });
       h += '</div><button class="btn" id="cl-e-add" style="margin-top:8px;"><i class="ti ti-plus"></i> Adicionar item</button>';
       h += '<label class="cl-ativo"><input type="checkbox" id="cl-e-ativo"' + (m.ativo!==false ? ' checked' : '') + '> Checklist ativo</label>';
@@ -5037,6 +5108,7 @@
       m.ativo = overlay.querySelector('#cl-e-ativo').checked;
       overlay.querySelectorAll('[data-cl-it-t]').forEach(function(x){ m.itens[+x.getAttribute('data-cl-it-t')].titulo = x.value; });
       overlay.querySelectorAll('[data-cl-it-i]').forEach(function(x){ m.itens[+x.getAttribute('data-cl-it-i')].instrucao = x.value; });
+      overlay.querySelectorAll('[data-cl-it-d]').forEach(function(x){ var it = m.itens[+x.getAttribute('data-cl-it-d')]; if(x.value==='__auto') delete it.destino; else it.destino = x.value; });
     }
     function ligar(){
       overlay.querySelector('#cl-e-rec').onchange = function(ev){ ler(); m.recorrencia.tipo = ev.target.value; if(m.recorrencia.tipo==='semanal' && !m.recorrencia.dias.length) m.recorrencia.dias = [1]; desenhar(); };
@@ -5101,6 +5173,400 @@
     }
     overlay.onclick = function(ev){ if(ev.target===overlay) overlay.remove(); };
     desenhar();
+  }
+
+  // ============ MEU DIA ============
+  // Tela inicial do líder: checklists dele hoje, com botão direto para a tela do app.
+  var CL_DESTINOS = [
+    {id:'recebimentos', label:'Recebimentos'},
+    {id:'desperdicio', label:'Desperdício'},
+    {id:'motoboys', label:'Motoboys'},
+    {id:'producao', label:'Produção (quantidades)'},
+    {id:'conteudo', label:'Receitas e rendimento'},
+    {id:'colab-fichas', label:'Documentos · Colaboradores'},
+    {id:'checklists', label:'Checklists'}
+  ];
+  // Sugestão automática pelo texto do item (o dono pode trocar no editor).
+  function clSugerirDestino(it){
+    var t = clNorm((it.titulo||'') + ' ' + (it.instrucao||''));
+    if(/desperd/.test(t)) return 'desperdicio';
+    if(/checklist de ontem|chek por turno/.test(t)) return 'checklists';
+    if(/motoboy/.test(t)) return 'motoboys';
+    if(/cronograma de producao/.test(t)) return 'producao';
+    if(/aplicativo central|app central/.test(t)) return 'conteudo';
+    if(/notas? recebidas?|recebi as mercadorias/.test(t)) return 'recebimentos';
+    if(/atestado/.test(t)) return 'colab-fichas';
+    return '';
+  }
+  function clDestinoDe(it){
+    var d = (it.destino===undefined) ? clSugerirDestino(it) : it.destino;
+    if(!d) return null;
+    var nav = NAV.find(function(n){ return n.id===d; });
+    if(!nav || !hasNavAccess(nav)) return null;
+    var def = CL_DESTINOS.find(function(x){ return x.id===d; });
+    return {id:d, label:def ? def.label : nav.label};
+  }
+  function clBtnDestino(it){
+    var d = clDestinoDe(it);
+    if(!d) return '';
+    return '<button type="button" class="cl-go" data-cl-go="' + d.id + '">Abrir ' + escapeHtml(d.label) + ' <span aria-hidden="true">→</span></button>';
+  }
+  function clIrPara(destino){
+    window.__voltarMeuDia = true;
+    if(destino==='checklists'){ window.__clAba = 'dia'; window.__clDia = clSomaDias(clHoje(), -1); window.__clMes = window.__clDia.slice(0,7); }
+    currentPage = destino; renderApp(); window.scrollTo(0,0);
+  }
+  function clLigarDestinos(root){
+    root.querySelectorAll('[data-cl-go]').forEach(function(b){
+      b.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); var ov = b.closest('.form-modal-overlay'); if(ov) ov.remove(); clIrPara(b.getAttribute('data-cl-go')); };
+    });
+  }
+
+  // grava um item marcado/desmarcado (leitura nova do banco, junta por id)
+  async function clGravarItem(unit, dia, m, itemId, marcado){
+    var chave = clChaveExec(dia, unit);
+    var all = await getDataFresh(chave, []);
+    var rec = all.find(function(e){ return e.id===m.id; });
+    if(!rec){ rec = {id:m.id, itens:{}, obs:''}; all.push(rec); }
+    if(!rec.itens) rec.itens = {};
+    var quem = user.nome || labelRole(user.role);
+    if(marcado) rec.itens[itemId] = {por:quem, em:new Date().toISOString()}; else delete rec.itens[itemId];
+    var st = clStatus(m, rec, dia);
+    if(st.k==='concluida' && !rec.finalizadoEm){ rec.finalizadoPor = quem; rec.finalizadoEm = new Date().toISOString(); }
+    if(st.k!=='concluida' && rec.finalizadoEm && dia===clHoje()){ delete rec.finalizadoPor; delete rec.finalizadoEm; }
+    var ok = await setData(chave, all);
+    if(!ok) throw new Error('falha ao salvar');
+    return rec;
+  }
+
+  function clSaudacao(){ var h = new Date().getHours(); return h<12 ? 'Bom dia' : (h<18 ? 'Boa tarde' : 'Boa noite'); }
+
+  async function renderMeuDia(main){
+    var admin = isAdmin();
+    var canPickUnit = user.role==='dono';
+    var unit = canPickUnit ? (window.__clUnit || 'unidade1') : (user.unit || 'unidade1');
+    var hoje = clHoje();
+    var base;
+    try{ base = await clCarregarBase(); }
+    catch(e){ main.innerHTML = pageHead('Meu dia', '') + '<div class="empty">Não consegui carregar. Verifique a internet e tente de novo.</div>'; return; }
+    var mods = base.mods.filter(function(m){ return m.unit===unit && clAcontece(m, hoje); });
+
+    // quem está sendo visto: o próprio usuário; dono e gerente podem ver como outro responsável
+    var resps = []; mods.forEach(function(m){ if(m.responsavel && resps.indexOf(m.responsavel)<0) resps.push(m.responsavel); });
+    var meus = mods.filter(clEhMeu);
+    var verComo = window.__mdComo || '';
+    if(admin && verComo){ meus = mods.filter(function(m){ return m.responsavel===verComo; }); }
+    var nomeMostrado = (admin && verComo) ? verComo : (user.nome || '');
+
+    var execs = await getDataFresh(clChaveExec(hoje, unit), []).catch(function(){ return getData(clChaveExec(hoje, unit), []); });
+    var agoraH = new Date().getHours() + new Date().getMinutes()/60;
+    var primeiroNome = String(nomeMostrado).trim().split(/\s+/)[0] || '';
+    primeiroNome = primeiroNome.charAt(0).toUpperCase() + primeiroNome.slice(1).toLowerCase();
+
+    var html = '<div class="md-hero"><div class="md-hello">' + clSaudacao() + (primeiroNome ? ', ' + escapeHtml(primeiroNome) : '') + '</div><div class="md-date">' +
+      ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'][new Date().getDay()] + ' · ' + fmtDateBR(hoje) + ' · ' + labelUnit(unit) + '</div>';
+
+    var totItens = 0, feitosItens = 0;
+    var linhas = meus.map(function(m){
+      var rec = execs.find(function(e){ return e.id===m.id; });
+      var s = clStatus(m, rec, hoje);
+      totItens += s.n; feitosItens += s.feitos;
+      var atrasado = s.k!=='concluida' && m.hora!=='' && m.hora!==undefined && (+m.hora) < agoraH;
+      return {m:m, rec:rec, s:s, atrasado:atrasado};
+    }).sort(function(a,b){ return (+a.m.hora||0) - (+b.m.hora||0); });
+
+    if(linhas.length){
+      var pct = totItens ? Math.round(feitosItens/totItens*100) : 0;
+      html += '<div class="md-prog"><div class="md-prog-n">' + feitosItens + ' de ' + totItens + ' tarefas feitas</div><div class="cl-bar" style="background:rgba(255,255,255,.18); border-color:transparent;"><div class="cl-bar-fill" style="width:' + pct + '%"></div></div></div>';
+    }
+    html += '</div>';
+
+    if(canPickUnit){
+      html += '<div class="unit-toggle" style="margin-bottom:12px; width:fit-content;">';
+      UNITS.forEach(function(u){ html += '<button data-md-unit="' + u.id + '" class="' + (unit===u.id?'active':'') + '">' + u.label + '</button>'; });
+      html += '</div>';
+    }
+    if(admin && resps.length){
+      html += '<div class="form-field md-como"><label for="md-como">Ver o dia de</label><select id="md-como" class="grid-select"><option value="">Eu mesmo</option>' +
+        resps.map(function(r){ return '<option value="' + escapeHtml(r) + '"' + (r===verComo ? ' selected' : '') + '>' + escapeHtml(r) + '</option>'; }).join('') + '</select></div>';
+    }
+
+    if(!linhas.length){
+      html += '<div class="empty">Nenhum checklist seu para hoje.' + (admin ? ' Escolha outro responsável acima ou veja todos em Checklists.' : ' Se isso estiver errado, avise o gerente: o nome do seu usuário precisa ser igual ao do responsável no checklist.') + '</div>';
+      html += '<button class="btn" id="md-todos" style="margin-top:12px;">Ver todos os checklists do dia</button>';
+    }
+
+    linhas.forEach(function(L){
+      var m = L.m, s = L.s;
+      html += '<section class="md-bloco' + (s.k==='concluida' ? ' ok' : '') + '">' +
+        '<div class="md-bloco-top"><div><div class="md-bloco-hora">' + (clHoraTxt(m.hora) || '—') + (L.atrasado ? ' · <span class="md-atraso">atrasado</span>' : '') + '</div><div class="md-bloco-titulo">' + escapeHtml(m.titulo) + '</div></div>' + clBadge(s.k) + '</div>' +
+        (m.descricao ? '<div class="cl-card-sub">' + escapeHtml(m.descricao) + '</div>' : '') +
+        '<div class="md-itens">';
+      m.itens.forEach(function(it){
+        var f = L.rec && L.rec.itens && L.rec.itens[it.id];
+        html += '<div class="md-item' + (f ? ' feito' : '') + '"><label class="md-item-l"><input type="checkbox" data-md-item="' + m.id + '|' + it.id + '"' + (f ? ' checked' : '') + '>' +
+          '<span class="cl-item-txt"><span>' + escapeHtml(it.titulo) + '</span>' + (it.instrucao ? '<small class="cl-instr">' + escapeHtml(it.instrucao) + '</small>' : '') +
+          (f ? '<small class="cl-quem">' + escapeHtml(f.por||'') + ' · ' + new Date(f.em).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + '</small>' : '') + '</span></label>' + clBtnDestino(it) + '</div>';
+      });
+      html += '</div></section>';
+    });
+
+    main.innerHTML = html;
+
+    main.querySelectorAll('[data-md-unit]').forEach(function(b){ b.onclick = function(){ window.__clUnit = b.getAttribute('data-md-unit'); window.__mdComo = ''; renderMeuDia(main); }; });
+    var sel = main.querySelector('#md-como'); if(sel) sel.onchange = function(){ window.__mdComo = sel.value; renderMeuDia(main); };
+    var td = main.querySelector('#md-todos'); if(td) td.onclick = function(){ window.__clAba='dia'; window.__clDia = hoje; window.__clMes = hoje.slice(0,7); currentPage='checklists'; renderApp(); };
+    clLigarDestinos(main);
+    main.querySelectorAll('[data-md-item]').forEach(function(cb){
+      cb.onchange = async function(){
+        var p = cb.getAttribute('data-md-item').split('|');
+        var m = base.mods.find(function(x){ return x.id===p[0]; });
+        cb.disabled = true;
+        try{ await clGravarItem(unit, hoje, m, p[1], cb.checked); }
+        catch(e){ showToast('Não consegui salvar. Tente de novo.', 'error'); }
+        var y = window.scrollY; await renderMeuDia(main); window.scrollTo(0, y);
+      };
+    });
+  }
+
+  var PR_LOTE = [{"n": "Geleia de cebola", "g": "Molhos e conservas", "kd": 0.493, "rend": 0.635, "ing": [["Cebola", 0.6, "kg"], ["Açúcar mascavo", 0.2, "kg"], ["Manteiga", 0.015, "kg"], ["Vinagre de maçã", 0.025, "L"], ["Limão", 0.025, "L"], ["Sal", 0.006, "kg"]], "obs": "", "val": "refrigerado até 14 dias", "mx": 14}, {"n": "Picles", "g": "Molhos e conservas", "kd": 0.611, "rend": 0.272, "ing": [["Pepino japonês em rodelas finas", 0.5, "kg"], ["Vinagre branco", 0.15, "L"], ["Shoyu", 0.1, "L"], ["Água", 0.1, "L"], ["Açúcar", 0.08, "kg"], ["Sal", 0.005, "kg"]], "obs": "", "val": "refrigerado até 21 dias", "mx": 21}, {"n": "Molho strogonoff (base)", "g": "Molhos e conservas", "kd": 3.1057, "rend": 1.0, "ing": [["Molho de tomate produção", 0.25, "kg"], ["Cebola limpa produção", 0.25, "kg"], ["Água", 0.35, "L"], ["Ketchup galão", 0.061, "kg"], ["Mostarda", 0.044, "kg"], ["Farinha de trigo", 0.03, "kg"], ["Cheiro verde desidratado", 0.01, "kg"], ["Óleo de soja", 0.03, "un"]], "obs": "Só a base. O frango e o creme de leite entram na montagem do dia.", "val": "congelado 7 dias", "mx": 7}, {"n": "Molho de tomate", "g": "Molhos e conservas", "kd": 1.0813, "rend": 10.576, "ing": [["Tomate in natura", 12.004, "kg"], ["Óleo de oliva", 0.222, "kg"], ["Alho triturado", 0.222, "kg"], ["Manjericão", 0.166, "kg"], ["Pimenta do reino", 0.111, "kg"], ["Sal", 0.055, "kg"]], "obs": "Vai no molho strogonoff.", "val": "refrigerado 5 dias / congelado 30 dias", "mx": 15}, {"n": "Frango desfiado (dog)", "g": "Proteínas", "kd": 1.3724, "rend": 0.485, "ing": [["Frango cozido", 0.45, "kg", 2.2247, "frango cru"], ["Pega marido", 0.03, "kg"], ["Sal", 0.005, "kg"]], "obs": "", "val": "", "mx": 15}, {"n": "Costela desfiada", "g": "Proteínas", "kd": 0.9006, "rend": 0.84, "ing": [["Costela sem osso", 1.0, "kg"], ["Água", 0.6, "L"], ["Óleo de soja", 0.04, "kg"], ["Sal", 0.02, "kg"], ["Alho em pó", 0.01, "kg"], ["Fumaça em pó", 0.008, "kg"], ["Pimenta do reino", 0.004, "kg"]], "obs": "", "val": "", "mx": 15}, {"n": "Carne de panela", "g": "Proteínas", "kd": 1.0095, "rend": 4.55, "ing": [["Músculo bovino", 5, "kg"], ["Molho de tomate produção", 0.75, "kg"], ["Cebola picada", 0.5, "kg"], ["Óleo", 0.15, "L"], ["Sal", 0.06, "kg"], ["Páprica defumada", 0.04, "kg"], ["Cheiro-verde desidratado", 0.02, "kg"], ["Pimenta do reino", 0.015, "kg"]], "obs": "", "val": "refrigerado 3 dias / congelado 7 dias", "mx": 7}, {"n": "Frango chapeado temperado", "g": "Proteínas", "kd": 8.2558, "rend": 5.235, "ing": [["Frango em cubos cru", 5, "kg"], ["Sal", 0.06, "kg"], ["Páprica defumada", 0.05, "kg"], ["Colorau", 0.038, "kg"], ["Pimenta do reino", 0.015, "kg"], ["Alho em pó", 0.01, "kg"], ["Água", 0.1, "L"]], "obs": "Vai no frango grelhado, no teriyaki, no strogonoff e no frango empanado.", "val": "refrigerado 5 dias / congelado 30 dias", "mx": 15, "parts": [["grelhado e teriyaki (marmitas, saladas e complemento)", 4.0143], ["strogonoff da Dell", 4.2415]]}, {"n": "Frango empanado", "g": "Proteínas", "kd": 4.3995, "rend": 5.12, "ing": [["Frango chapeado (já está na conta do frango chapeado)", 5, "kg"], ["Trigo", 1.5, "kg"], ["Amido", 0.5, "kg"], ["Leite", 2, "L"], ["Água", 2, "L"]], "obs": "Usa o frango chapeado como base.", "val": "", "mx": 15}];
+  var PR_TURNO = [
+["Dog","Vina","vina",[58,51,50.3,49.3,53.3,61.5,0],[275.9,198,208.8,259,396.3,408.5,383.7]],
+["Dog","Pão de dog","pao-d",[49,42.3,43.7,39.8,44.5,51.2,0],[232.7,166.2,172,219.5,321.5,341.2,330.8]],
+["Dog","Maionese do dog","kg",[2.43,2.03,2.16,1.98,2.21,2.52,0],[11.29,8.01,8.36,10.52,15.69,16.62,15.97]],
+["Dog","Tomate limpo","kg",[2.13,1.7,1.88,1.67,1.93,2.18,0],[9.78,6.85,7.22,9.13,13.56,14.47,13.84]],
+["Dog","Milho","kg",[0.9,0.78,0.82,0.75,0.86,0.99,0],[4.37,3.07,3.22,4.07,5.98,6.45,6.16]],
+["Dog","Cebola limpa","kg",[0.69,0.53,0.62,0.53,0.62,0.72,0],[3.16,2.2,2.28,2.83,4.19,4.51,4.43]],
+["Dog","Ketchup (galão)","kg",[0.97,0.82,0.86,0.79,0.87,1,0],[4.47,3.16,3.29,4.16,6.16,6.6,6.33]],
+["Dog","Batata palha","kg",[0.97,0.82,0.86,0.78,0.87,1.01,0],[4.52,3.2,3.35,4.22,6.3,6.64,6.42]],
+["Dog","Bacon em cubos frito","fb",[0.65,0.5,0.51,0.48,0.56,0.67,0],[3.27,1.99,2.06,2.71,4.15,4.02,4.12]],
+["Dog","Queijos cremosos","kg",[0.55,0.4,0.53,0.46,0.47,0.49,0],[3.22,1.98,2.16,2.98,4.41,4.04,4.08]],
+["Dog","Frango desfiado","kg",[0.13,0.12,0.12,0.13,0.15,0.23,0],[1.37,0.72,0.76,1.11,1.66,1.73,1.39]],
+["Dog","Calabresa frita","fc",[0.01,0.06,0.02,0.04,0.04,0.07,0],[0.25,0.24,0.23,0.44,0.31,0.44,0.42]],
+["Dog","Costela desfiada","kg",[0.13,0.06,0.19,0.13,0.08,0.11,0],[0.68,0.56,0.53,0.99,1.07,0.8,0.97]],
+["Dog","Linguiça blumenau (produção)","kg",[0,0,0,0,0,0,0],[0.1,0,0,0,0,0,0.2]],
+["Burger","Pão brioche","pao-b",[11.2,12.2,10.8,12.3,14.8,18.8,0],[46.2,33.2,31.7,45.7,74.7,77.5,62.8]],
+["Burger","Blend porcionado (bolinha 75 g)","un",[22.8,24.3,22,25.2,29.7,37.8,0],[94,67,64.2,92.2,151.5,156.5,126.3]],
+["Burger","Maionese Constantin's","kg",[0.73,0.79,0.7,0.8,0.96,1.22,0],[3,2.16,2.06,2.97,4.85,5.04,4.08]],
+["Burger","Bacon fatiado frito","fb",[0.12,0.1,0.1,0.13,0.14,0.17,0],[0.54,0.32,0.3,0.42,0.76,0.63,0.58]],
+["Burger","Tomate limpo","kg",[0.17,0.18,0.2,0.27,0.27,0.29,0],[0.99,0.64,0.49,0.8,1.35,1.35,1.09]],
+["Burger","Cebola limpa","kg",[0.06,0.08,0.09,0.1,0.12,0.13,0],[0.41,0.26,0.22,0.4,0.59,0.65,0.51]],
+["Burger","Alface","kg",[0.12,0.11,0.12,0.17,0.17,0.19,0],[0.63,0.4,0.33,0.51,0.87,0.84,0.7]],
+["Burger","Picles","kg",[0.09,0.1,0.11,0.13,0.15,0.16,0],[0.48,0.31,0.26,0.44,0.75,0.7,0.6]],
+["Burger","Geleia de cebola","kg",[0.1,0.08,0.09,0.12,0.14,0.14,0],[0.38,0.27,0.2,0.3,0.67,0.49,0.48]],
+["Burger","Bacon em cubos frito (Spicy)","fb",[0.02,0.04,0.02,0.03,0.05,0.05,0],[0.18,0.11,0.14,0.14,0.23,0.28,0.22]],
+["Burger","Cream cheese (Spicy)","kg",[0.03,0.06,0.03,0.04,0.07,0.07,0],[0.25,0.15,0.2,0.19,0.33,0.39,0.31]],
+["Batatas","Bacon em cubos frito","fb",[0.21,0.19,0.23,0.21,0.22,0.39,0],[1.11,1,1.05,1.05,1.79,2.21,1.81]],
+["Batatas","Cheddar cremoso","kg",[0.21,0.19,0.23,0.21,0.22,0.39,0],[1.11,1,1.05,1.05,1.79,2.21,1.81]],
+["Batatas","Frango empanado — Spicy Chicken (200 g por porção)","emp",[0,0,0,0,0,0,0],[0.2,0.2,0.2,0.2,0.6,0.25,0.3]],
+["Dell'iris","Arroz pronto","kg",[7.15,5.65,5.91,6.56,9.28,10.26,0],[5.55,4.66,4.33,4.83,4.79,3.43,5.14]],
+["Dell'iris","Feijão (já vem pronto, só esquentar)","kg",[4.65,3.52,3.67,3.41,5.55,5.42,0],[3.45,2.95,2.91,2.73,2.83,2.28,3.02]],
+["Dell'iris","Strogonoff","kg",[3.76,3.2,3.4,4.84,6.04,7.2,0],[3.24,2.6,2.08,3.28,2.96,1.76,3.08]],
+["Dell'iris","Frango em cubos temperado (cru)","kg",[3.3,2.23,1.87,2.03,2.73,3.4,0],[2.07,1.87,1.33,1.57,2.17,1.63,1.9]],
+["Dell'iris","Frango empanado (200 g por porção)","emp",[2.73,2.27,3.2,2.33,4.57,3.27,0],[1.67,1.67,2.13,1.7,1.2,0.63,1.48]],
+["Dell'iris","Carne de panela com caldo","kg",[0.62,0.46,0.29,0.38,0.58,0.62,0],[0.57,0.37,0.44,0.47,0.66,0.71,0.91]],
+["Dell'iris","Purê","kg",[1.02,0.66,0.84,0.94,1.05,1.22,0],[1.07,0.78,0.65,0.72,1.26,0.97,1.15]],
+["Dell'iris","Salada","salada",[2.05,1.15,1.33,1.35,1.93,1.65,0],[1.03,1.22,0.95,1,1.28,1,1.13]],
+["Dell'iris","Batata palha (strogonoff)","kg",[0.47,0.4,0.42,0.59,0.7,0.9,0],[0.4,0.32,0.26,0.41,0.36,0.21,0.39]],
+["Dell'iris","Mussarela (parmegiana)","kg",[0.07,0.03,0.05,0,0.14,0.08,0],[0.07,0.05,0.1,0,0.07,0.02,0.1]]
+];
+  // Constantin's (Burger) só abre à noite: o que saía no Dia soma na Noite
+  PR_TURNO.forEach(function(r){ if(r[0]==='Burger'){ for(var i=0;i<7;i++){ r[4][i] += r[3][i]; r[3][i] = 0; } } });
+  var PR_FR = 2.016/2.377;            // frango empanado: parte de frango
+  var PR_REND = {fb:3.71/4.95, fc:305/332}; // bacon 75%, calabresa 92%
+  var PR_RAW = {'Arroz pronto':[['arroz cru',0.5/1.44,'kg']], 'Purê':[['batata in natura',1.368/1.112,'kg']]};
+  var PR_SAL = ['Beterraba','Cenoura','Repolho','Tomate','Alface'];
+  var PR_SEMANA = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  var PR_ESTACOES = ['Dog','Burger','Batatas',"Dell'iris"];
+
+  // ============ PRODUÇÃO (líder de produção) ============
+  // Aba 1: quantidade por dia e turno (base: vendas da Saipos, Tatuquara).
+  // Aba 2: produção em lote (quanto produzir de cada item para durar N dias).
+  function prKg(x){ return x<=0 ? '—' : (Math.ceil(x*10)/10).toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}); }
+  function prUn(x){ return x<=0 ? '—' : Math.ceil(x).toLocaleString('pt-BR'); }
+  function prF2(x){ return x.toLocaleString('pt-BR', {maximumFractionDigits: x<1 ? 3 : (x<10 ? 2 : 1)}); }
+  function prQuem(){ return user.nome || labelRole(user.role); }
+  function prHora(){ return new Date().toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}); }
+
+  async function renderProducao(main){
+    var aba = window.__prAba || 'turno';
+    var html = pageHead('Produção', 'Quanto produzir, por dia e por lote · base Tatuquara');
+    if(user.role!=='dono' && user.unit==='unidade2'){
+      main.innerHTML = html + '<div class="empty">Esta tela usa as vendas do Tatuquara. Para o Boqueirão ainda não existe.</div>'; return;
+    }
+    html += '<div class="cl-tabs"><button data-pr-aba="turno" class="' + (aba==='turno'?'active':'') + '">Quantidade por dia</button><button data-pr-aba="lote" class="' + (aba==='lote'?'active':'') + '">Produção em lote</button></div>';
+    html += '<div id="pr-corpo"><div class="empty">Carregando…</div></div>';
+    main.innerHTML = html;
+    main.querySelectorAll('[data-pr-aba]').forEach(function(b){ b.onclick = function(){ window.__prAba = b.getAttribute('data-pr-aba'); renderProducao(main); }; });
+    var corpo = main.querySelector('#pr-corpo');
+    try{ if(aba==='turno') await prTurno(corpo); else await prLote(corpo); }
+    catch(e){ corpo.innerHTML = '<div class="empty">Não consegui carregar. Verifique a internet e tente de novo.</div>'; }
+  }
+
+  // ---------- Quantidade por dia e turno ----------
+  async function prTurno(corpo){
+    var cfg = await getData('producao-turno-cfg', {}); if(Array.isArray(cfg)) cfg = {};
+    var hojeIdx = (new Date().getDay()+6)%7;
+    var S = window.__prT || (window.__prT = {day:hojeIdx, tur:(new Date().getHours()<14 ? 'd' : 'n'), est:'Todas'});
+    var mg = (cfg.mg!==undefined ? cfg.mg : 10), pd = cfg.pd||'', pb = cfg.pb||'';
+    var m = 1 + Math.max(0, +mg||0)/100;
+    var t = S.tur==='d' ? 3 : 4, TN = {d:'Dia', n:'Noite'};
+    var hoje = clHoje();
+    var podeMarcar = (S.day===hojeIdx);
+    var chave = 'producao-turno-' + hoje + '-' + S.tur;
+    var feitos = podeMarcar ? await getDataFresh(chave, []).catch(function(){ return []; }) : [];
+    function feito(k){ return feitos.find(function(x){ return x.id===k; }); }
+    var quando = S.tur==='d' ? 'na abertura (08h)' : 'antes das 18h';
+
+    function cel(tipo, x, nome){
+      var v = x*m;
+      if(tipo==='emp') return '<td class="pr-q">' + prKg(v) + '<span class="u"> kg</span>' + (v>0 ? '<span class="x">' + prKg(v*PR_FR) + ' frango + ' + prKg(v*(1-PR_FR)) + ' panko</span>' : '') + '</td>';
+      if(PR_REND[tipo]) return '<td class="pr-q">' + prKg(v) + '<span class="u"> kg</span>' + (v>0 ? '<span class="x">fritar ' + prKg(v/PR_REND[tipo]) + ' kg cru</span>' : '') + '</td>';
+      if(tipo==='kg' || tipo==='salada'){
+        var raw = (v>0 && PR_RAW[nome]) ? PR_RAW[nome].map(function(r){ return '<span class="x">cru: ' + prKg(v*r[1]) + ' ' + r[2] + ' ' + r[0] + '</span>'; }).join('') : '';
+        return '<td class="pr-q">' + prKg(v) + '<span class="u"> kg</span>' + raw + '</td>';
+      }
+      if(tipo==='vina'){ var n = Math.ceil(v); return '<td class="pr-q">' + prUn(v) + '<span class="u"> un</span>' + (n ? '<span class="x">' + prKg(n*0.05) + ' kg</span>' : '') + '</td>'; }
+      if(tipo==='pao-d' || tipo==='pao-b'){ var p = +(tipo==='pao-d' ? pd : pb); var nn = Math.ceil(v); return '<td class="pr-q">' + prUn(v) + '<span class="u"> un</span>' + (nn ? '<span class="x">' + (p>0 ? Math.ceil(nn/p) + ' pct' : '— pct') + '</span>' : '') + '</td>'; }
+      return '<td class="pr-q">' + prUn(v) + '<span class="u"> un</span></td>';
+    }
+    function chk(k, rotulo){
+      var kk = PR_SEMANA[S.day] + '|' + S.tur + '|' + k;
+      if(!podeMarcar) return '<td class="pr-c"></td>';
+      var f = feito(kk);
+      return '<td class="pr-c"><input type="checkbox" class="pr-ok" data-pr-k="' + escapeHtml(kk) + '" aria-label="Feito: ' + escapeHtml(rotulo) + '"' + (f ? ' checked' : '') + '></td>';
+    }
+    function trClasse(k){ return (podeMarcar && feito(PR_SEMANA[S.day] + '|' + S.tur + '|' + k)) ? ' class="feito"' : ''; }
+    function linhas(r){
+      var e = r[0], nome = r[1], tipo = r[2], a = r[t][S.day];
+      if(tipo==='salada'){
+        return '<tr class="pr-grp"><td></td><td colspan="2">Salada da marmita (20 g de cada por salada)</td></tr>' +
+          PR_SAL.map(function(s){ var k = e + '|' + s; return '<tr' + trClasse(k) + '>' + chk(k, s) + '<td class="pr-sub">' + escapeHtml(s) + '</td>' + cel('kg', a*0.2, s) + '</tr>'; }).join('');
+      }
+      var k2 = e + '|' + nome;
+      return '<tr' + trClasse(k2) + '>' + chk(k2, nome) + '<td>' + escapeHtml(nome) + '</td>' + cel(tipo, a, nome) + '</tr>';
+    }
+
+    var html = '';
+    html += '<div class="pr-ctl">' +
+      '<div class="pr-grp-b"><span>Turno</span><div class="unit-toggle"><button data-pr-t="d" class="' + (S.tur==='d'?'active':'') + '">Dia</button><button data-pr-t="n" class="' + (S.tur==='n'?'active':'') + '">Noite</button></div></div>' +
+      '<div class="pr-grp-b"><span>Dia da semana</span><div class="unit-toggle">' + PR_SEMANA.map(function(w, i){ return '<button data-pr-d="' + i + '" class="' + (S.day===i?'active':'') + '">' + w + '</button>'; }).join('') + '</div></div>' +
+      '<div class="pr-grp-b"><span>Estação</span><div class="unit-toggle">' + ['Todas'].concat(PR_ESTACOES).map(function(e){ return '<button data-pr-e="' + escapeHtml(e) + '" class="' + (S.est===e?'active':'') + '">' + escapeHtml(e) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="pr-nums"><label>Margem de erro (%)<input type="number" id="pr-mg" min="0" max="100" step="1" value="' + escapeHtml(mg) + '"></label>' +
+      '<label>Pão de dog: un por pacote<input type="number" id="pr-pd" min="1" step="1" value="' + escapeHtml(pd) + '"></label>' +
+      '<label>Pão brioche: un por pacote<input type="number" id="pr-pb" min="1" step="1" value="' + escapeHtml(pb) + '"></label></div></div>';
+
+    var sumKg = PR_TURNO.filter(function(r){ return (S.est==='Todas' || r[0]===S.est) && (r[2]==='kg' || r[2]==='salada' || r[2]==='emp' || PR_REND[r[2]]); }).reduce(function(s, r){ return s + r[t][S.day]; }, 0) * m;
+    html += '<div class="pr-sum"><div><b>' + PR_SEMANA[S.day] + ' · ' + TN[S.tur] + '</b>deixar pronto ' + quando + '</div><div><b>' + prKg(sumKg) + ' kg</b>produção do turno</div><div><b>+' + Math.max(0, +mg||0) + '%</b>margem de erro</div></div>';
+    if(!podeMarcar) html += '<div class="cl-aviso" style="margin-bottom:12px;">Você está vendo outro dia da semana. Só dá para marcar "feito" no dia de hoje (' + PR_SEMANA[hojeIdx] + ').</div>';
+
+    var head = '<thead><tr><th class="pr-c"></th><th>Insumo</th><th>Quantidade</th></tr></thead>';
+    var cards = '';
+    if(S.est==='Todas'){
+      var fr = [['Bacon em cubos (todas as estações)', PR_TURNO.filter(function(r){ return /cubos frito/.test(r[1]); }), 'fb'], ['Bacon fatiado (burger)', PR_TURNO.filter(function(r){ return r[1]==='Bacon fatiado frito'; }), 'fb'], ['Calabresa', PR_TURNO.filter(function(r){ return r[1]==='Calabresa frita'; }), 'fc']]
+        .map(function(x){ return [x[0], x[1].reduce(function(s, r){ return s + r[t][S.day]; }, 0)*m/PR_REND[x[2]], x[2]]; }).filter(function(x){ return x[1]>0; });
+      if(fr.length) cards += '<section class="card pr-card"><h2>Fritura: peso cru para fritar</h2><table>' + head + '<tbody>' + fr.map(function(x){ var k = 'Fritura|' + x[0]; return '<tr' + trClasse(k) + '>' + chk(k, x[0]) + '<td>' + escapeHtml(x[0]) + '<span class="x">rende ' + Math.round(PR_REND[x[2]]*100) + '%</span></td><td class="pr-q">' + prKg(x[1]) + '<span class="u"> kg cru</span></td></tr>'; }).join('') + '</tbody></table></section>';
+    }
+    (S.est==='Todas' ? PR_ESTACOES : [S.est]).forEach(function(e){
+      var R = PR_TURNO.filter(function(r){ return r[0]===e; });
+      var aviso = '';
+      if(S.tur==='d' && e==='Burger') aviso = 'Constantin\'s abre só à noite. No turno Dia não há produção do burger.';
+      else if(S.tur==='d' && S.day===6) aviso = 'Domingo não tem turno Dia. Veja o turno Noite.';
+      if(aviso && R.every(function(r){ return !r[t][S.day]; })){ cards += '<section class="card pr-card"><h2>' + escapeHtml(e) + '</h2><p class="pr-warn">' + aviso + '</p></section>'; return; }
+      cards += '<section class="card pr-card"><h2>' + escapeHtml(e) + '</h2>' + (aviso ? '<p class="pr-warn">' + aviso + '</p>' : '') + '<table>' + head + '<tbody>' + R.map(linhas).join('') + '</tbody></table></section>';
+    });
+    html += (podeMarcar ? '<div class="pr-cnt" id="pr-cnt"></div>' : '') + '<div class="pr-grid">' + cards + '</div>';
+    html += '<ul class="pr-nota"><li>Base: média das últimas 6 semanas de vendas da Saipos (27/10 a 07/12/2026), por dia da semana e por turno. A margem de erro soma em cima da média.</li><li>Gramaturas das fichas técnicas do Alô Chefia. Peso de produto pronto, menos onde diz "cru". Vina = 50 g.</li><li>Bacon rende 75% e calabresa 92% depois de fritos. Domingo não tem turno Dia. Constantin\'s só abre à noite.</li></ul>';
+    corpo.innerHTML = html;
+
+    function contar(){
+      var all = corpo.querySelectorAll('input.pr-ok'); var n = 0; all.forEach(function(c){ if(c.checked) n++; });
+      var el = corpo.querySelector('#pr-cnt'); if(el) el.textContent = n + ' de ' + all.length + ' insumos prontos';
+    }
+    contar();
+    async function salvarCfg(){ var c = await getDataFresh('producao-turno-cfg', {}).catch(function(){ return {}; }); if(Array.isArray(c)) c = {}; c.mg = corpo.querySelector('#pr-mg').value; c.pd = corpo.querySelector('#pr-pd').value; c.pb = corpo.querySelector('#pr-pb').value; await setData('producao-turno-cfg', c); }
+    corpo.querySelectorAll('[data-pr-t]').forEach(function(b){ b.onclick = function(){ S.tur = b.getAttribute('data-pr-t'); prTurno(corpo); }; });
+    corpo.querySelectorAll('[data-pr-d]').forEach(function(b){ b.onclick = function(){ S.day = +b.getAttribute('data-pr-d'); prTurno(corpo); }; });
+    corpo.querySelectorAll('[data-pr-e]').forEach(function(b){ b.onclick = function(){ S.est = b.getAttribute('data-pr-e'); prTurno(corpo); }; });
+    ['pr-mg','pr-pd','pr-pb'].forEach(function(id){ corpo.querySelector('#' + id).onchange = async function(){ try{ await salvarCfg(); }catch(e){ showToast('Não consegui salvar.', 'error'); } prTurno(corpo); }; });
+    corpo.querySelectorAll('input.pr-ok').forEach(function(cb){
+      cb.onchange = async function(){
+        var k = cb.getAttribute('data-pr-k');
+        var tr = cb.closest('tr'); if(tr) tr.classList.toggle('feito', cb.checked); contar();
+        try{
+          var all = await getDataFresh(chave, []);
+          if(cb.checked){ if(!all.find(function(x){ return x.id===k; })) all.push({id:k, por:prQuem(), em:prHora()}); }
+          else all = all.filter(function(x){ return x.id!==k; });
+          if(!(await setData(chave, all))) throw new Error('x');
+          feitos = all;
+        }catch(e){ cb.checked = !cb.checked; if(tr) tr.classList.toggle('feito', cb.checked); contar(); showToast('Não consegui salvar. Tente de novo.', 'error'); }
+      };
+    });
+  }
+
+  // ---------- Produção em lote ----------
+  async function prLote(corpo){
+    var cfg = await getDataFresh('producao-lote-cfg', {}).catch(function(){ return getData('producao-lote-cfg', {}); }); if(Array.isArray(cfg)) cfg = {};
+    var feitos = await getDataFresh('producao-lote-feitos', []).catch(function(){ return []; });
+    var dg = +cfg.dg || 15, mg = (cfg.mg!==undefined ? +cfg.mg : 10), dias = cfg.dias || {};
+    var m = 1 + Math.max(0, mg)/100;
+    var aberto = window.__prAberto || (window.__prAberto = {});
+    function D(p){ var v = +dias[p.n]; if(v>0) return v; return Math.min(dg, p.mx||99); }
+    function rec(p, extra){ return Math.max(1, Math.ceil((p.kd*D(p)*m + (extra||0))/p.rend - 1e-9)); }
+    var E = PR_LOTE.find(function(x){ return x.n==='Frango empanado'; });
+    var empKg = E ? rec(E)*E.ing[0][1] : 0;
+    function chaveF(n){ return n.normalize('NFD').replace(/[^\w]+/g,'_').toLowerCase(); }
+
+    var html = '<div class="pr-ctl"><div class="pr-nums"><label>Dias para produzir<input type="number" id="pl-dg" min="1" max="60" step="1" value="' + dg + '"></label><label>Margem de erro (%)<input type="number" id="pl-mg" min="0" max="100" step="1" value="' + mg + '"></label></div></div>';
+    var nFeitos = PR_LOTE.filter(function(p){ return feitos.find(function(f){ return f.id===chaveF(p.n); }); }).length;
+    html += '<div class="pr-cnt">Feito: ' + nFeitos + ' de ' + PR_LOTE.length + ' <button class="btn" id="pl-limpar" style="margin-left:10px;">Novo lote: limpar</button></div><div class="pr-grid">';
+    var grupos = []; PR_LOTE.forEach(function(p){ if(grupos.indexOf(p.g)<0) grupos.push(p.g); });
+    grupos.forEach(function(g){
+      html += '<section class="card pr-card"><h2>' + escapeHtml(g) + '</h2><table><thead><tr><th class="pr-c"></th><th>Item</th><th>Fazer</th></tr></thead><tbody>';
+      PR_LOTE.filter(function(p){ return p.g===g; }).forEach(function(p){
+        var d = D(p), extra = p.n==='Frango chapeado temperado' ? empKg : 0, r = rec(p, extra);
+        var f = feitos.find(function(x){ return x.id===chaveF(p.n); }), op = !!aberto[p.n];
+        html += '<tr' + (f ? ' class="feito"' : '') + '><td class="pr-c"><input type="checkbox" class="pr-ok" data-pl-k="' + escapeHtml(p.n) + '" aria-label="Feito: ' + escapeHtml(p.n) + '"' + (f ? ' checked' : '') + '></td>' +
+          '<td><button type="button" class="pr-nm" data-pl-o="' + escapeHtml(p.n) + '">' + escapeHtml(p.n) + ' <span aria-hidden="true">' + (op ? '▴' : '▾') + '</span></button>' + (p.obs ? '<span class="x">' + escapeHtml(p.obs) + '</span>' : '') +
+          '<label class="x pr-dur">para durar <input type="number" class="pl-dd" min="1" max="60" step="1" data-pl-n="' + escapeHtml(p.n) + '" value="' + d + '"> dias</label>' + (p.val ? '<span class="x">' + escapeHtml(p.val) + '</span>' : '') +
+          (f ? '<span class="x">feito ' + escapeHtml(f.em||'') + (f.por ? ' · ' + escapeHtml(f.por) : '') + '</span>' : '') + '</td>' +
+          '<td class="pr-q big">' + prKg(r*p.rend) + '<span class="u"> kg</span>' +
+          (p.parts ? p.parts.map(function(pp){ return '<span class="x">' + prKg(pp[1]*d*m) + ' kg para ' + escapeHtml(pp[0]) + '</span>'; }).join('') : '') +
+          (extra ? '<span class="x">' + prKg(extra) + ' kg para o empanado</span>' : '') + '<span class="x">' + r + ' receita' + (r>1 ? 's' : '') + '</span></td></tr>';
+        if(op){
+          p.ing.forEach(function(i){
+            var q = i[1]*r, un = i[2]==='un', val = Math.round(q*(un?10:1000))/(un?10:1000);
+            html += '<tr class="pr-ing"><td></td><td>' + escapeHtml(i[0]) + (i[3] ? '<span class="x">cru: ' + prKg(q*i[3]) + ' ' + i[2] + ' de ' + escapeHtml(i[4]) + '</span>' : '') + '</td><td class="pr-q">' + prF2(val) + ' ' + i[2] + '</td></tr>';
+          });
+        }
+      });
+      html += '</tbody></table></section>';
+    });
+    html += '</div><ul class="pr-nota"><li>Base: vendas das últimas 6 semanas e receitas da Central de Gestão.</li><li>"Dias para produzir" vale para todos os itens. Para um item durar outro número de dias, mude o campo "para durar" do item. Os itens já respeitam o limite de validade: geleia 14 dias; carne de panela e molho strogonoff 7 dias (congelados).</li><li>Maionese, bacon, arroz, purê e legumes são do dia: veja "Quantidade por dia".</li></ul>';
+    corpo.innerHTML = html;
+
+    async function salvarCfg(novo){ var c = await getDataFresh('producao-lote-cfg', {}).catch(function(){ return {}; }); if(Array.isArray(c)) c = {}; Object.keys(novo).forEach(function(k){ c[k] = novo[k]; }); if(!(await setData('producao-lote-cfg', c))) throw new Error('x'); }
+    corpo.querySelector('#pl-dg').onchange = async function(ev){ try{ await salvarCfg({dg:+ev.target.value||15}); }catch(e){ showToast('Não consegui salvar.', 'error'); } prLote(corpo); };
+    corpo.querySelector('#pl-mg').onchange = async function(ev){ try{ await salvarCfg({mg:+ev.target.value||0}); }catch(e){ showToast('Não consegui salvar.', 'error'); } prLote(corpo); };
+    corpo.querySelectorAll('.pl-dd').forEach(function(inp){ inp.onchange = async function(){ var d2 = Object.assign({}, dias); var v = +inp.value; if(v>0) d2[inp.getAttribute('data-pl-n')] = v; else delete d2[inp.getAttribute('data-pl-n')]; try{ await salvarCfg({dias:d2}); }catch(e){ showToast('Não consegui salvar.', 'error'); } prLote(corpo); }; });
+    corpo.querySelectorAll('[data-pl-o]').forEach(function(b){ b.onclick = function(){ var n = b.getAttribute('data-pl-o'); if(aberto[n]) delete aberto[n]; else aberto[n] = 1; prLote(corpo); }; });
+    corpo.querySelectorAll('input[data-pl-k]').forEach(function(cb){
+      cb.onchange = async function(){
+        var id = chaveF(cb.getAttribute('data-pl-k'));
+        try{
+          var all = await getDataFresh('producao-lote-feitos', []);
+          if(cb.checked){ if(!all.find(function(x){ return x.id===id; })) all.push({id:id, por:prQuem(), em:prHora()}); }
+          else all = all.filter(function(x){ return x.id!==id; });
+          if(!(await setData('producao-lote-feitos', all))) throw new Error('x');
+        }catch(e){ showToast('Não consegui salvar. Tente de novo.', 'error'); }
+        prLote(corpo);
+      };
+    });
+    corpo.querySelector('#pl-limpar').onclick = async function(){
+      if(!(await showConfirm('Limpar todas as marcações de "feito" para começar um novo lote?', 'Limpar'))) return;
+      try{ await setData('producao-lote-feitos', []); }catch(e){}
+      prLote(corpo);
+    };
   }
 
   // ============ AVALIAÇÕES (supervisor avalia; dono/gerente acompanham) ============
@@ -6252,7 +6718,7 @@
       'motoboys-turno-status','motoboys-turno-removidos','caixa-fechamento','caixa-fechamento-status','conteudo','nav-permissions','avaliacoes',
       'colaboradores-avaliacao','insumos-cadastro','insumos-nomes','insumos-precos','checklist-status','audit-log','users-list',
       'pedidos-folga','atestados-colaborador','sugestoes-ideias','sugestoes-compras','whatsapp-contatos','cargos-personalizados','producao-diaria',
-      'producao-diaria-fixas','producao-diaria-removidos','bebidas-cadastro','bebidas-fechamentos','bebidas-fechamento-status','recebimentos-anexos','checklists-categorias','checklists-modelos','desperdicio-registros','itens-alochefia','colab-fichas','colab-docs-registros'];
+      'producao-diaria-fixas','producao-diaria-removidos','bebidas-cadastro','bebidas-fechamentos','bebidas-fechamento-status','recebimentos-anexos','checklists-categorias','checklists-modelos','producao-lote-cfg','producao-lote-feitos','producao-turno-cfg','desperdicio-registros','itens-alochefia','colab-fichas','colab-docs-registros'];
 
     document.getElementById('limpar-rendimentos').onclick = async function(){
       var todosItens = await getConteudo();
