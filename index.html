@@ -530,6 +530,9 @@
   .es-en-head,.es-en{display:grid; grid-template-columns:1fr 84px 84px; gap:8px; align-items:center; padding:6px 0;} .es-en-head{font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase;} .es-en input{height:44px; font-size:16px; text-align:right; border:1px solid var(--line); border-radius:10px; padding:0 8px; width:100%; background:#fff;}
   .es-tab{width:100%; border-collapse:collapse; font-size:12.5px;} .es-tab th{text-align:left; padding:8px; background:var(--paper); font-size:11px; text-transform:uppercase; color:var(--muted);} .es-tab td{padding:8px; border-top:1px solid var(--line); white-space:nowrap;} .es-tab tr.es-neg td{background:#FDECEA;}
   .es-ins{display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:6px; cursor:pointer;} .es-ins.off{opacity:.55;} .es-ins-d{font-size:12px; color:var(--muted); text-align:right; white-space:nowrap;} .es-ins-d b{color:var(--ink-2); font-size:13.5px;}
+  .es-ln{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-top:8px;} .es-ln-top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;} .es-x{width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:#fff; font-size:20px; line-height:1; color:#B3261E;}
+  .es-ln-g{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;} .es-ln-g label{font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase;} .es-ln-g input,.es-ln-g select{display:block; width:100%; height:44px; margin-top:3px; font-size:16px; border:1px solid var(--line); border-radius:10px; padding:0 8px; background:#fff; color:var(--ink-2); text-transform:none; font-weight:600;}
+  .es-sug{display:block; width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:6px; font-weight:700; font-size:14.5px;} .es-sug small{display:block; font-weight:500; font-size:11.5px; color:var(--muted);}
 </style>
 </head>
 <body>
@@ -6138,71 +6141,95 @@
   async function esEntradasTela(ctx){
     var u = ctx.u, corpo = ctx.corpo, ins = esAtivos(ctx.ins);
     if(!ins.length){ corpo.innerHTML = '<div class="card"><div class="empty">Importe os insumos primeiro (aba Insumos).</div></div>'; return; }
-    var forns = {}; ins.forEach(function(i){ forns[i.forn||'Sem fornecedor'] = 1; });
+    var mI = {}; ctx.ins.forEach(function(i){ mI[i.id] = i; });
+    var forns = {}; ins.forEach(function(i){ if(i.forn) forns[i.forn] = 1; });
     var listaF = Object.keys(forns).sort();
-    var S = window.__esE || (window.__esE = {forn:'', data:clHoje()});
+    var S = window.__esE || (window.__esE = {data:clHoje(), linhas:[]});
+    if(!S.linhas) S.linhas = [];
     var h = '<div class="card"><div class="es-t">Lançar entrada de mercadoria</div>' +
-      '<div class="cl-e-grid"><div class="form-field"><label>Data da nota</label><input type="date" id="en-data" value="' + S.data + '" max="' + clHoje() + '"></div>' +
-      '<div class="form-field"><label>Fornecedor</label><select id="en-forn"><option value="">Escolha…</option>' + listaF.map(function(f){ return '<option' + (S.forn===f?' selected':'') + '>' + escapeHtml(f) + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="form-field"><label>Data da entrada</label><input type="date" id="en-data" value="' + S.data + '" max="' + clHoje() + '"></div>' +
+      '<div class="form-field"><label>Adicionar item</label><input type="search" id="en-busca" placeholder="Digite o nome do insumo" autocomplete="off"></div><div id="en-sug"></div>' +
+      '<div class="form-field"><label>Ou adicionar todos os itens de um fornecedor</label><select id="en-addf"><option value="">Escolha o fornecedor…</option>' + listaF.map(function(f){ return '<option>' + escapeHtml(f) + '</option>'; }).join('') + '</select></div>' +
       '<div id="en-itens"></div></div>';
-    // recentes
     var hoje = clHoje(), de = clSomaDias(hoje, -30);
     var rec = (await esEntradas(u, de, hoje)).sort(function(a,b){ return (b.data+(b.em||'')).localeCompare(a.data+(a.em||'')); });
-    var mI = {}; ctx.ins.forEach(function(i){ mI[i.id] = i; });
     h += '<div class="es-t" style="margin:16px 0 8px;">Entradas dos últimos 30 dias (' + rec.length + ')</div>';
     if(!rec.length) h += '<div class="card"><div class="empty">Nenhuma entrada lançada ainda.</div></div>';
     else {
-      h += '<div class="card" style="padding:0;"><div class="table-scroll"><table class="es-tab"><thead><tr><th>Data</th><th>Insumo</th><th>Qtd</th><th>Preço</th><th>Forn.</th>' + (ctx.admin?'<th></th>':'') + '</tr></thead><tbody>';
+      h += '<div class="card" style="padding:0;"><div class="table-scroll"><table class="es-tab"><thead><tr><th>Data</th><th>Insumo</th><th>Qtd</th><th>Preço</th><th>Forn.</th><th>Local</th>' + (ctx.admin?'<th></th>':'') + '</tr></thead><tbody>';
       rec.slice(0, 150).forEach(function(e){
         var i = mI[e.insumoId];
-        h += '<tr><td>' + fmtDateBR(e.data) + '</td><td>' + escapeHtml(i?i.nome:'(removido)') + '</td><td>' + esFmt(e.qtd) + ' ' + escapeHtml(i?i.un:'') + '</td><td>' + esMoney(e.preco) + '</td><td>' + escapeHtml(e.forn||'') + '</td>' + (ctx.admin ? '<td><button class="btn" data-del-en="' + e.id + '" data-mes="' + e.data.slice(0,7) + '">×</button></td>' : '') + '</tr>';
+        h += '<tr><td>' + fmtDateBR(e.data) + '</td><td>' + escapeHtml(i?i.nome:'(removido)') + '</td><td>' + esFmt(e.qtd) + ' ' + escapeHtml(i?i.un:'') + '</td><td>' + esMoney(e.preco) + '</td><td>' + escapeHtml(e.forn||'') + '</td><td>' + escapeHtml(e.local||'') + '</td>' + (ctx.admin ? '<td><button class="btn" data-del-en="' + e.id + '" data-mes="' + e.data.slice(0,7) + '">×</button></td>' : '') + '</tr>';
       });
       h += '</tbody></table></div></div>';
     }
     corpo.innerHTML = h;
     var itens = corpo.querySelector('#en-itens');
-    function linhas(){
-      var f = corpo.querySelector('#en-forn').value; S.forn = f;
-      if(!f){ itens.innerHTML = '<div class="es-s">Escolha o fornecedor para ver os itens dele.</div>'; return; }
-      var meus = ins.filter(function(i){ return (i.forn||'Sem fornecedor')===f; }).sort(function(a,b){ return a.nome.localeCompare(b.nome); });
-      var h = '<div class="es-en-head"><span>Insumo</span><span>Qtd</span><span>Preço un.</span></div>';
-      meus.forEach(function(i){
-        h += '<div class="es-en" data-id="' + i.id + '"><div class="es-nome">' + escapeHtml(i.nome) + '<small>' + escapeHtml(i.un) + '</small></div><input type="text" inputmode="decimal" class="en-q" placeholder="0"><input type="text" inputmode="decimal" class="en-p" value="' + (i.preco ? String(Math.round(i.preco*10000)/10000).replace('.', ',') : '') + '"></div>';
+    function opts(lista, atual, vazio){ return (vazio ? '<option value="">' + vazio + '</option>' : '') + lista.map(function(x){ return '<option' + (x===atual?' selected':'') + '>' + escapeHtml(x) + '</option>'; }).join(''); }
+    function lerLinhas(){
+      itens.querySelectorAll('.es-ln').forEach(function(r){
+        var l = S.linhas[+r.getAttribute('data-k')]; if(!l) return;
+        l.qtd = r.querySelector('.en-q').value; l.preco = r.querySelector('.en-p').value; l.forn = r.querySelector('.en-f').value; l.local = r.querySelector('.en-l').value;
       });
-      h += '<div class="form-field" style="margin-top:10px;"><label>Outro insumo desse fornecedor (não listado)</label><select id="en-outro"><option value="">Adicionar…</option>' + ins.filter(function(i){ return (i.forn||'Sem fornecedor')!==f; }).sort(function(a,b){ return a.nome.localeCompare(b.nome); }).map(function(i){ return '<option value="' + i.id + '">' + escapeHtml(i.nome) + '</option>'; }).join('') + '</select></div>';
-      h += '<button class="mb-fin" id="en-salvar" style="background:var(--ember); margin-top:10px;">Salvar entrada</button>';
-      itens.innerHTML = h;
-      itens.querySelector('#en-outro').onchange = function(){
-        var id = this.value; if(!id) return; var i = ins.find(function(x){ return x.id===id; });
-        var row = document.createElement('div'); row.className = 'es-en'; row.setAttribute('data-id', i.id);
-        row.innerHTML = '<div class="es-nome">' + escapeHtml(i.nome) + '<small>' + escapeHtml(i.un) + '</small></div><input type="text" inputmode="decimal" class="en-q" placeholder="0"><input type="text" inputmode="decimal" class="en-p" value="' + (i.preco ? String(Math.round(i.preco*10000)/10000).replace('.', ',') : '') + '">';
-        itens.querySelector('.es-en-head').insertAdjacentElement('afterend', row); this.value = ''; row.querySelector('.en-q').focus();
-      };
-      itens.querySelector('#en-salvar').onclick = async function(){
-        var data = corpo.querySelector('#en-data').value; S.data = data;
-        if(!data){ showToast('Escolha a data.', 'error'); return; }
-        var novos = [], precoNovo = {};
-        itens.querySelectorAll('.es-en').forEach(function(r){
-          var q = esNum(r.querySelector('.en-q').value); if(q===null || q<=0) return;
-          var p = esNum(r.querySelector('.en-p').value); var id = r.getAttribute('data-id');
-          novos.push({id:'en' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), data:data, insumoId:id, qtd:q, preco:(p===null?0:p), forn:f, por:ctQuem(), em:new Date().toISOString()});
-          if(p!==null && p>0) precoNovo[id] = p;
-        });
-        if(!novos.length){ showToast('Digite a quantidade de pelo menos um item.', 'error'); return; }
-        this.disabled = true;
-        try{
-          await ctSalvarItens(esK('entradas', u, data.slice(0,7)), novos);
-          var mudou = ctx.ins.filter(function(i){ return precoNovo[i.id]!==undefined && Math.abs((i.preco||0) - precoNovo[i.id]) > 0.00001; }).map(function(i){ var c = JSON.parse(JSON.stringify(i)); c.preco = precoNovo[i.id]; return c; });
-          if(mudou.length) await ctSalvarItens(esK('insumos', u), mudou);
-          logAudit(u, 'Lançou entrada de estoque', f + ' · ' + novos.length + ' item(ns) · ' + data);
-          showToast('Entrada salva (' + novos.length + ' itens).', 'success');
-        }catch(e){ showToast('Não consegui salvar. Tente de novo.', 'error'); this.disabled = false; return; }
-        renderEstoque(ctx.main);
-      };
     }
-    corpo.querySelector('#en-forn').onchange = linhas;
+    function add(id){
+      if(S.linhas.some(function(l){ return l.id===id; })) return;
+      var i = mI[id]; S.linhas.push({id:id, qtd:'', preco: i.preco ? String(Math.round(i.preco*10000)/10000).replace('.', ',') : '', forn:i.forn||'', local:i.local||ctx.cfg.locais[0]});
+    }
+    function desenhar(){
+      if(!S.linhas.length){ itens.innerHTML = '<div class="es-s" style="margin-top:8px;">Nenhum item na entrada ainda. Busque um item ou escolha um fornecedor.</div>'; return; }
+      var h = '';
+      S.linhas.forEach(function(l, k){
+        var i = mI[l.id]; if(!i) return;
+        h += '<div class="es-ln" data-k="' + k + '"><div class="es-ln-top"><div class="es-nome">' + escapeHtml(i.nome) + '<small>' + escapeHtml(i.un) + '</small></div><button type="button" class="es-x" data-rm="' + k + '">×</button></div>' +
+          '<div class="es-ln-g"><label>Qtd<input type="text" inputmode="decimal" class="en-q" value="' + escapeHtml(l.qtd) + '" placeholder="0"></label><label>Preço un.<input type="text" inputmode="decimal" class="en-p" value="' + escapeHtml(l.preco) + '"></label></div>' +
+          '<div class="es-ln-g"><label>Fornecedor<select class="en-f">' + opts(listaF, l.forn, 'Sem fornecedor') + '</select></label><label>Local<select class="en-l">' + opts(ctx.cfg.locais, l.local) + '</select></label></div></div>';
+      });
+      h += '<button class="mb-fin" id="en-salvar" style="background:var(--ember); margin-top:10px;">Salvar entrada (' + S.linhas.length + ' itens)</button><button class="btn" id="en-limpar" style="margin-top:8px; width:100%;">Limpar lista</button>';
+      itens.innerHTML = h;
+      itens.querySelectorAll('[data-rm]').forEach(function(b){ b.onclick = function(){ lerLinhas(); S.linhas.splice(+b.getAttribute('data-rm'), 1); desenhar(); }; });
+      itens.querySelector('#en-limpar').onclick = function(){ S.linhas = []; desenhar(); };
+      itens.querySelector('#en-salvar').onclick = salvar;
+    }
+    async function salvar(){
+      lerLinhas();
+      var data = corpo.querySelector('#en-data').value; S.data = data;
+      if(!data){ showToast('Escolha a data.', 'error'); return; }
+      var novos = [], precoNovo = {};
+      S.linhas.forEach(function(l){
+        var q = esNum(l.qtd); if(q===null || q<=0) return;
+        var p = esNum(l.preco);
+        novos.push({id:'en' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), data:data, insumoId:l.id, qtd:q, preco:(p===null?0:p), forn:l.forn||'', local:l.local||'', por:ctQuem(), em:new Date().toISOString()});
+        if(p!==null && p>0) precoNovo[l.id] = p;
+      });
+      if(!novos.length){ showToast('Digite a quantidade de pelo menos um item.', 'error'); return; }
+      var btn = itens.querySelector('#en-salvar'); btn.disabled = true;
+      try{
+        await ctSalvarItens(esK('entradas', u, data.slice(0,7)), novos);
+        var mudou = ctx.ins.filter(function(i){ return precoNovo[i.id]!==undefined && Math.abs((i.preco||0) - precoNovo[i.id]) > 0.00001; }).map(function(i){ var c = JSON.parse(JSON.stringify(i)); c.preco = precoNovo[i.id]; return c; });
+        if(mudou.length) await ctSalvarItens(esK('insumos', u), mudou);
+        var fs = {}; novos.forEach(function(n){ fs[n.forn||'sem fornecedor'] = 1; });
+        logAudit(u, 'Lançou entrada de estoque', novos.length + ' item(ns) · ' + Object.keys(fs).join(', ') + ' · ' + data);
+        showToast('Entrada salva (' + novos.length + ' itens).', 'success');
+        S.linhas = [];
+      }catch(e){ showToast('Não consegui salvar. Tente de novo.', 'error'); btn.disabled = false; return; }
+      renderEstoque(ctx.main);
+    }
+    var busca = corpo.querySelector('#en-busca'), sug = corpo.querySelector('#en-sug');
+    busca.oninput = function(){
+      var q = clNorm(busca.value);
+      if(q.length<2){ sug.innerHTML = ''; return; }
+      var r = ins.filter(function(i){ return clNorm(i.nome).indexOf(q)>-1; }).slice(0, 8);
+      sug.innerHTML = r.map(function(i){ return '<button type="button" class="es-sug" data-add="' + i.id + '">' + escapeHtml(i.nome) + '<small>' + escapeHtml(i.forn||'sem fornecedor') + ' · ' + escapeHtml(i.un) + '</small></button>'; }).join('') || '<div class="es-s">Nada encontrado.</div>';
+      sug.querySelectorAll('[data-add]').forEach(function(b){ b.onclick = function(){ lerLinhas(); add(b.getAttribute('data-add')); busca.value = ''; sug.innerHTML = ''; desenhar(); var qs = itens.querySelectorAll('.en-q'); if(qs.length) qs[qs.length-1].focus(); }; });
+    };
+    corpo.querySelector('#en-addf').onchange = function(){
+      var f = this.value; if(!f) return; lerLinhas();
+      ins.filter(function(i){ return i.forn===f; }).sort(function(a,b){ return a.nome.localeCompare(b.nome); }).forEach(function(i){ add(i.id); });
+      this.value = ''; desenhar();
+    };
     corpo.querySelector('#en-data').onchange = function(){ S.data = this.value; };
-    linhas();
+    desenhar();
     corpo.querySelectorAll('[data-del-en]').forEach(function(b){
       b.onclick = async function(){
         if(!(await showConfirm('Excluir esta entrada?', 'Excluir'))) return;
