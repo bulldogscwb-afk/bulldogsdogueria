@@ -516,6 +516,20 @@
   .form-modal-overlay{position:fixed; inset:0; background:rgba(22,21,20,0.55); z-index:9500; padding:24px 16px; overflow-y:auto;}
   .form-modal-box{background:var(--card); border-radius:var(--radius); padding:26px; max-width:640px; width:100%; margin:0 auto; box-shadow:var(--shadow-lg);}
   .form-modal-close{position:sticky; top:0; display:flex; justify-content:flex-end; margin-bottom:-8px;}
+  /* ESTOQUE */
+  .es-t{font-weight:800; font-size:16px; margin-bottom:6px;} .es-s{font-size:13px; color:var(--muted);}
+  .es-cab{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;} .es-prog{font-size:15px;} .es-prog b{font-size:22px; color:var(--ember-dark);}
+  .es-filtros{display:flex; flex-direction:column; gap:8px; margin-bottom:12px;} .es-filtros input[type=search],.es-filtros select{width:100%; height:46px; font-size:16px; border:1px solid var(--line); border-radius:12px; padding:0 12px; background:var(--card);}
+  .es-chips{display:flex; gap:8px; overflow-x:auto; padding-bottom:2px;} .es-chips button{padding:10px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-weight:700; font-size:13px; white-space:nowrap; color:var(--ink-2);} .es-chips button.active{background:var(--ink-2); color:#fff; border-color:var(--ink-2);}
+  .es-so{display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600;} .es-so input{width:20px; height:20px; accent-color:var(--ember);}
+  .es-cat{font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:14px 2px 6px;}
+  .es-row{display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:6px;} .es-row.ok{background:#E9F5E7; border-color:#B7DBB3;}
+  .es-nome{font-weight:700; font-size:14.5px;} .es-nome small,.es-ins small{display:block; font-weight:500; font-size:11.5px; color:var(--muted); margin-top:2px;}
+  .es-in{display:flex; align-items:center; gap:6px; flex-shrink:0;} .es-in input{width:92px; height:46px; text-align:right; font-size:18px; font-weight:800; border:1px solid var(--line); border-radius:10px; padding:0 10px; background:#fff;} .es-in span{font-size:12px; color:var(--muted); width:30px;}
+  .es-ind{text-align:center; font-size:12px; color:var(--ok-txt); min-height:18px; margin-top:8px;}
+  .es-en-head,.es-en{display:grid; grid-template-columns:1fr 84px 84px; gap:8px; align-items:center; padding:6px 0;} .es-en-head{font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase;} .es-en input{height:44px; font-size:16px; text-align:right; border:1px solid var(--line); border-radius:10px; padding:0 8px; width:100%; background:#fff;}
+  .es-tab{width:100%; border-collapse:collapse; font-size:12.5px;} .es-tab th{text-align:left; padding:8px; background:var(--paper); font-size:11px; text-transform:uppercase; color:var(--muted);} .es-tab td{padding:8px; border-top:1px solid var(--line); white-space:nowrap;} .es-tab tr.es-neg td{background:#FDECEA;}
+  .es-ins{display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:6px; cursor:pointer;} .es-ins.off{opacity:.55;} .es-ins-d{font-size:12px; color:var(--muted); text-align:right; white-space:nowrap;} .es-ins-d b{color:var(--ink-2); font-size:13.5px;}
 </style>
 </head>
 <body>
@@ -603,6 +617,7 @@
     {id:'regra-tres', label:'Regra de três', icon:'ti-calculator', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'controles', label:'Controles sanitários', icon:'ti-thermometer', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'manutencao', label:'Manutenção', icon:'ti-tool', roles:['dono','gerente','supervisor','equipe','caixa']},
+    {id:'estoque', label:'Estoque', icon:'ti-packages', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'producao', label:'Produção do dia', icon:'ti-chef-hat', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'producao-lote', label:'Produção em lote', icon:'ti-box-multiple', roles:['dono','gerente']},
     {id:'checklists', label:'Checklists', icon:'ti-checkbox', roles:['dono','gerente','supervisor','equipe','caixa']},
@@ -1085,7 +1100,7 @@
   }
   function hasNavAccess(navItem){
     if(user.role==='dono') return true;
-    if(navItem.id==='meudia' || navItem.id==='checklists' || navItem.id==='producao' || navItem.id==='controles' || navItem.id==='manutencao') return true;
+    if(navItem.id==='meudia' || navItem.id==='checklists' || navItem.id==='producao' || navItem.id==='controles' || navItem.id==='manutencao' || navItem.id==='estoque') return true;
     var cargo = cargoDoUsuario();
     if(cargo) return (cargo.navIds||[]).indexOf(navItem.id) !== -1;
     return effectiveRoles(navItem).indexOf(user.role) !== -1;
@@ -1219,6 +1234,7 @@
     else if(currentPage === 'producao') await renderProducao(main);
     else if(currentPage === 'controles') await renderControles(main);
     else if(currentPage === 'manutencao') await renderManutencao(main);
+    else if(currentPage === 'estoque') await renderEstoque(main);
     else if(currentPage === 'producao-lote') await renderProducaoLote(main);
     // else if(currentPage === 'area-colaborador') await renderAreaColaborador(main); // desativado a pedido
     // else if(currentPage === 'avaliacoes') await renderAvaliacoes(main); // desativado a pedido
@@ -5872,6 +5888,15 @@
       if(nvM!=='ok') atencao++;
       cards.push(pnCard(nvM, 'Manutenção', mtR.abertos + ' em aberto', mtR.urgentes ? mtR.urgentes + ' urgente(s)' : (mtR.abertos ? 'Nenhum urgente' : 'Nada pendente'), 'manutencao'));
     }catch(e){}
+    // 9) Estoque
+    try{
+      var esR = await esResumo(unit);
+      if(esR){
+        var nvE = esR.dias===null ? 'warn' : (esR.dias>9 ? 'bad' : (esR.dias>7 ? 'warn' : 'ok'));
+        if(nvE!=='ok') atencao++;
+        cards.push(pnCard(nvE, 'Estoque', esR.dias===null ? 'Sem contagem' : 'Contagem há ' + esR.dias + ' dia(s)', esR.ultima ? 'Última: ' + fmtDateBR(esR.ultima) : 'Faça a primeira contagem', 'estoque'));
+      }
+    }catch(e){}
     // líderes: ontem
     var nomes = Object.keys(porLider);
     var lid = '';
@@ -5905,10 +5930,432 @@
           window.__clDia = go==='chk-ontem' ? clSomaDias(clHoje(), -1) : clHoje(); window.__clMes = window.__clDia.slice(0,7);
           currentPage = 'checklists'; renderApp(); window.scrollTo(0,0); return;
         }
-        if(go==='motoboys' || go==='producao' || go==='controles' || go==='manutencao'){ if(go==='controles') window.__ctUnit = unit; window.__voltarMeuDia = false; currentPage = go; renderApp(); window.scrollTo(0,0); return; }
+        if(go==='motoboys' || go==='producao' || go==='controles' || go==='manutencao' || go==='estoque'){ if(go==='controles') window.__ctUnit = unit; window.__voltarMeuDia = false; currentPage = go; renderApp(); window.scrollTo(0,0); return; }
         var tile = main.querySelector('[data-atalho="' + go + '"]'); if(tile) tile.click();
       };
     });
+  }
+
+  // ============ ESTOQUE (insumos, contagem, entradas e saídas) ============
+  // Chaves por unidade: estoque-insumos-<u>, estoque-config-<u>, estoque-contagens-<u>,
+  // estoque-cont-<u>-<data> (itens contados), estoque-entradas-<u>-<AAAA-MM>.
+  var ES_UN = ['kg','un','L','cx','pct','rolo','pote','galão'];
+  var ES_LOCAIS_PADRAO = ['Estoque seco','Câmara fria','Freezer','Bebidas','Embalagens','Limpeza'];
+  var ES_SEED = [{"id":"im000","nome":"Cenoura in natura","un":"kg","cat":"Hortifruti","forn":"Genesio","preco":2.99,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":23.69},{"id":"im001","nome":"Dell'iris saladas","un":"un","cat":"Outros","forn":"","preco":0.5691,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im002","nome":"Cenoura produção","un":"kg","cat":"Produção","forn":"","preco":4.1153,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0},{"id":"im003","nome":"Pão dog","un":"un","cat":"Pão","forn":"Adenir","preco":0.7813,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":2609.0},{"id":"im004","nome":"Strogonoff dell produção","un":"kg","cat":"Produção","forn":"","preco":15.6627,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":13.07},{"id":"im005","nome":"Repolho produção","un":"kg","cat":"Produção","forn":"","preco":2.1587,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0},{"id":"im006","nome":"Refugo chapa","un":"kg","cat":"Mercearia","forn":"","preco":0,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":false,"base":0},{"id":"im007","nome":"Mussarela ralada","un":"kg","cat":"Laticínios","forn":"Sol de Minas","preco":38.9,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":1.09},{"id":"im008","nome":"Molho de tomate produção","un":"kg","cat":"Produção","forn":"","preco":4.9758,"min":0.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":1.31},{"id":"im009","nome":"Mix de salada","un":"kg","cat":"Produção","forn":"","preco":4.6718,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0},{"id":"im010","nome":"Maionese dog produção","un":"kg","cat":"Produção","forn":"","preco":10.3018,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":6.85},{"id":"im011","nome":"Feijão produção","un":"kg","cat":"Produção","forn":"","preco":3.0857,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":13.05},{"id":"im012","nome":"Costela desfiada","un":"kg","cat":"Proteínas","forn":"","preco":39.631,"min":0.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":17.86},{"id":"im013","nome":"Cebola limpa produção","un":"kg","cat":"Produção","forn":"","preco":3.8447,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":4.19},{"id":"im014","nome":"Carne moida burger","un":"kg","cat":"Proteínas","forn":"Boi Gordo","preco":22.9,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":48.45},{"id":"im015","nome":"Bacon fatiado","un":"kg","cat":"Proteínas","forn":"Bem Mais","preco":32.2185,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":14.92},{"id":"im016","nome":"Dell'iris arroz e feijão","un":"un","cat":"Outros","forn":"","preco":0.7737,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im017","nome":"Arroz produção","un":"kg","cat":"Produção","forn":"","preco":1.7502,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0},{"id":"im018","nome":"Alface produção","un":"kg","cat":"Produção","forn":"","preco":5.3743,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0},{"id":"im019","nome":"Coca lata 350ml","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":3.42,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":108.0},{"id":"im020","nome":"Dog simples","un":"un","cat":"Outros","forn":"","preco":3.1666,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im021","nome":"Tomate in natura","un":"kg","cat":"Hortifruti","forn":"Genesio","preco":2.62,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":296.87},{"id":"im022","nome":"Milho","un":"kg","cat":"Mercearia","forn":"Sol de Minas","preco":10.9804,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":33.22},{"id":"im023","nome":"Beterraba produção","un":"kg","cat":"Produção","forn":"","preco":4.4772,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0.2},{"id":"im024","nome":"Batata crinkle","un":"kg","cat":"Mercearia","forn":"Bem Mais","preco":13.495,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":177.91},{"id":"im025","nome":"Dog bacon/cheese","un":"un","cat":"Outros","forn":"","preco":4.7513,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im026","nome":"Alface in natura","un":"kg","cat":"Hortifruti","forn":"Genesio","preco":3.94,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":30.33},{"id":"im027","nome":"Coca lata zero","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":3.42,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":53.0},{"id":"im028","nome":"Eisenbahn long 355ml","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":4.72,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":27.0},{"id":"im029","nome":"Fanta laranja 2l","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":8.52,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":24.0},{"id":"im030","nome":"Coca 2l","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":10.49,"min":36.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":97.0},{"id":"im031","nome":"Coca 600ml","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":4.23,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":356.0},{"id":"im032","nome":"Coca zero 600ml","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":4.23,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":78.0},{"id":"im033","nome":"Coca 200ml pet","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":1.7,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":109.0},{"id":"im034","nome":"Suco delvalle uva","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":3.19,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":36.0},{"id":"im035","nome":"Coca zero 200ml pet","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":1.7,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":84.0},{"id":"im036","nome":"Fanta laranja 350ml","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":3.03,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":26.0},{"id":"im037","nome":"Agua com gás","un":"un","cat":"Bebidas","forn":"","preco":1.72,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":27.0},{"id":"im038","nome":"Coca retornavel 1l","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":4.43,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":48.0},{"id":"im039","nome":"Del valle pessego","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":3.19,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":37.0},{"id":"im040","nome":"Sol long 330ml","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":5.03,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":30.0},{"id":"im041","nome":"Fanta uva 350ml","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":3.03,"min":1.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":31.0},{"id":"im042","nome":"Fanta guarana 350ml","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":2.97,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":25.0},{"id":"im043","nome":"Agua","un":"un","cat":"Bebidas","forn":"","preco":1.53,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":49.0},{"id":"im044","nome":"Coca zero 2l","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":10.49,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":29.0},{"id":"im045","nome":"Monster mango loco","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":8.26,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":59.0},{"id":"im046","nome":"Monster tradicional","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":8.26,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":48.0},{"id":"im047","nome":"Sprite lata","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":3.03,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":25.0},{"id":"im048","nome":"Creme de leite","un":"kg","cat":"Molhos","forn":"Bem Mais","preco":16.99,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":14.64},{"id":"im049","nome":"Dog strogonoff","un":"un","cat":"Outros","forn":"","preco":6.7095,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im050","nome":"Strogonoff dog produção","un":"kg","cat":"Produção","forn":"","preco":35.4289,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0},{"id":"im051","nome":"Dell strogonoff de frango 2 compartimentos","un":"un","cat":"Outros","forn":"","preco":7.1191,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im052","nome":"Dell carne de panela com pure 2 compartimentos","un":"un","cat":"Outros","forn":"","preco":9.772,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im053","nome":"Pure de batata produção","un":"kg","cat":"Produção","forn":"","preco":5.3581,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":3.19},{"id":"im054","nome":"Onion rings","un":"kg","cat":"Mercearia","forn":"Bem Mais","preco":7.89,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":13.98},{"id":"im055","nome":"Dog nachos","un":"un","cat":"Outros","forn":"","preco":5.9121,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im056","nome":"Dog doritos","un":"un","cat":"Outros","forn":"","preco":4.9539,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im057","nome":"Dog cheese","un":"un","cat":"Outros","forn":"","preco":3.7931,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im058","nome":"Dog especial","un":"un","cat":"Outros","forn":"","preco":6.9386,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im059","nome":"Dog frango/bacon/cheese","un":"un","cat":"Outros","forn":"","preco":6.0451,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im060","nome":"Dog frango/bacon","un":"un","cat":"Outros","forn":"","preco":5.4186,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im061","nome":"Dog frango/cheese","un":"un","cat":"Outros","forn":"","preco":5.0868,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im062","nome":"Dog frango","un":"un","cat":"Outros","forn":"","preco":4.4603,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im063","nome":"Dog bacon","un":"un","cat":"Outros","forn":"","preco":4.1248,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im064","nome":"Burger bandido","un":"un","cat":"Outros","forn":"","preco":9.1247,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im065","nome":"Burger criminoso","un":"un","cat":"Outros","forn":"","preco":8.9963,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im066","nome":"Barbecue","un":"kg","cat":"Molhos","forn":"Bem Mais","preco":6.3583,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":12.43},{"id":"im067","nome":"Cheddar club do molho polenghi","un":"kg","cat":"Laticínios","forn":"Bem Mais","preco":30.26,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":10.17},{"id":"im068","nome":"Farinha panko","un":"kg","cat":"Mercearia","forn":"Bem Mais","preco":14.99,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":10.6},{"id":"im069","nome":"Queijo cheddar fatiado","un":"un","cat":"Laticínios","forn":"Bem Mais","preco":80.33,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":11.13},{"id":"im070","nome":"Burger spicy bacon","un":"un","cat":"Outros","forn":"","preco":10.252,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im071","nome":"Burger quarteirola","un":"un","cat":"Outros","forn":"","preco":7.7987,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im072","nome":"Burger chesse salad","un":"un","cat":"Outros","forn":"","preco":7.7871,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im073","nome":"Burger pão carne queijo","un":"un","cat":"Outros","forn":"","preco":7.2304,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im074","nome":"Frango cru","un":"kg","cat":"Proteínas","forn":"Bem Mais","preco":16.99,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":20.0},{"id":"im075","nome":"Ketchup sache","un":"un","cat":"Molhos","forn":"Bem Mais","preco":0.111,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":2394.0},{"id":"im076","nome":"Ketchup galao","un":"kg","cat":"Molhos","forn":"Bem Mais","preco":6.7472,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":63.23},{"id":"im077","nome":"Molho strogonoff dell produção","un":"kg","cat":"Produção","forn":"","preco":5.0617,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":23.95},{"id":"im078","nome":"Requeijão 1kg alcremo","un":"kg","cat":"Laticínios","forn":"Bem Mais","preco":16.9,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":26.81},{"id":"im079","nome":"Cheddar alcremo c.amido","un":"kg","cat":"Laticínios","forn":"Bem Mais","preco":17.9,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":19.86},{"id":"im080","nome":"Bisnaga chocolate preto","un":"kg","cat":"Mercearia","forn":"Nobre Frios","preco":26.9,"min":1.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":3.7},{"id":"im081","nome":"Bisnaga chocolate branco","un":"kg","cat":"Mercearia","forn":"Nobre Frios","preco":25.9,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":5.59},{"id":"im082","nome":"Lacre","un":"rolo","cat":"Embalagens","forn":"João Maspan","preco":50.0,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":8.0},{"id":"im083","nome":"Caixa 2 bandejas","un":"un","cat":"Embalagens","forn":"João Maspan","preco":2.6,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":579.08},{"id":"im084","nome":"Caixa 3 bandejas","un":"un","cat":"Embalagens","forn":"João Maspan","preco":2.8,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":202.14},{"id":"im085","nome":"Bacon cubos","un":"kg","cat":"Proteínas","forn":"Nobre Frios","preco":20.52,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":96.75},{"id":"im086","nome":"Bacon produção","un":"kg","cat":"Produção","forn":"","preco":27.3784,"min":0.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0},{"id":"im087","nome":"Doritos","un":"kg","cat":"Mercearia","forn":"Sol de Minas","preco":58.0415,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":8.54},{"id":"im088","nome":"Sal","un":"kg","cat":"Temperos","forn":"Sol de Minas","preco":1.7,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":7.06},{"id":"im089","nome":"Maionese constantin's produção","un":"kg","cat":"Produção","forn":"","preco":13.4423,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":2.26},{"id":"im090","nome":"Frango desfiado dog produção","un":"kg","cat":"Produção","forn":"","preco":36.9646,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":10.55},{"id":"im091","nome":"Dell parmegiana de frango 2 compartimentos","un":"un","cat":"Outros","forn":"","preco":11.4178,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im092","nome":"Dell iscas de frango apimentadas 2 compartimentos","un":"un","cat":"Outros","forn":"","preco":10.2987,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im093","nome":"Dell iscas de frango 2 compartimentos","un":"un","cat":"Outros","forn":"","preco":9.4137,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im094","nome":"Dell frango grelhado teriaky 2 compartimentos","un":"un","cat":"Outros","forn":"","preco":7.4006,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im095","nome":"Dell frango grelhado 2 compartimentos","un":"un","cat":"Outros","forn":"","preco":6.9662,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im096","nome":"Geleia de cebola produção","un":"kg","cat":"Produção","forn":"","preco":9.9261,"min":0.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":5.95},{"id":"im097","nome":"Picles produção","un":"kg","cat":"Produção","forn":"","preco":13.7348,"min":0.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":8.45},{"id":"im098","nome":"Chicken produção","un":"kg","cat":"Produção","forn":"","preco":20.1664,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":3.17},{"id":"im099","nome":"Frango chapeado produção","un":"kg","cat":"Produção","forn":"","preco":17.9623,"min":0.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":34.32},{"id":"im100","nome":"Carne de panela produção","un":"kg","cat":"Produção","forn":"","preco":37.2968,"min":0.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":27.47},{"id":"im101","nome":"Gordura vegetal","un":"kg","cat":"Mercearia","forn":"Sol de Minas","preco":11.3103,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":38.3},{"id":"im102","nome":"Creamcheese","un":"kg","cat":"Laticínios","forn":"Sol de Minas","preco":27.2569,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":18.01},{"id":"im103","nome":"Arroz","un":"kg","cat":"Mercearia","forn":"Mercado","preco":4.19,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":45.0},{"id":"im104","nome":"Oleo de soja","un":"un","cat":"Mercearia","forn":"Mercado","preco":7.49,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":38.0},{"id":"im105","nome":"Feijão in natura","un":"kg","cat":"Mercearia","forn":"Mercado","preco":7.99,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":36.0},{"id":"im106","nome":"Frango em cubos cru","un":"kg","cat":"Proteínas","forn":"","preco":17.98,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":54.29},{"id":"im107","nome":"Salsicha perdigao","un":"kg","cat":"Proteínas","forn":"Sol de Minas","preco":8.98,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":226.44},{"id":"im108","nome":"Pão brioche","un":"un","cat":"Pão","forn":"Tintin","preco":1.41,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":404.0},{"id":"im109","nome":"Tomate limpo produção","un":"kg","cat":"Produção","forn":"","preco":2.8446,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":1.96},{"id":"im110","nome":"Limão in natura","un":"kg","cat":"Hortifruti","forn":"Genesio","preco":3.7,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":24.6},{"id":"im111","nome":"Beterraba in natura","un":"kg","cat":"Hortifruti","forn":"Genesio","preco":2.5,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":26.85},{"id":"im112","nome":"Repolho verde in natura","un":"kg","cat":"Hortifruti","forn":"Genesio","preco":1.22,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":30.29},{"id":"im113","nome":"Alho triturado","un":"kg","cat":"Mercearia","forn":"","preco":25.0,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":3.12},{"id":"im114","nome":"Cebola in natura","un":"kg","cat":"Hortifruti","forn":"Genesio","preco":3.08,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":107.27},{"id":"im115","nome":"Batata in natura","un":"kg","cat":"Hortifruti","forn":"Genesio","preco":2.4,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":37.7},{"id":"im116","nome":"Calabresa crua","un":"kg","cat":"Proteínas","forn":"Nobre Frios","preco":21.99,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":13.93},{"id":"im117","nome":"Isopor p","un":"un","cat":"Embalagens","forn":"Superjoia","preco":0.2,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":119.38},{"id":"im118","nome":"Batata crinkle indiviual","un":"un","cat":"Mercearia","forn":"","preco":2.0843,"min":1.0,"local":"Freezer","tipo":"compra","ativo":true,"base":0},{"id":"im119","nome":"Isopor g","un":"un","cat":"Embalagens","forn":"Superjoia","preco":0.585,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":129.21},{"id":"im120","nome":"Batata crinkle pra compartilhar","un":"un","cat":"Mercearia","forn":"","preco":4.0485,"min":1.0,"local":"Freezer","tipo":"compra","ativo":true,"base":0},{"id":"im121","nome":"Duplo","un":"un","cat":"Outros","forn":"","preco":2.7085,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im122","nome":"Farinha de trigo","un":"kg","cat":"Mercearia","forn":"","preco":3.19,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0.99},{"id":"im123","nome":"Cacau em pó","un":"kg","cat":"Mercearia","forn":"","preco":30.0,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im124","nome":"Cheiro verde desidratado","un":"kg","cat":"Temperos","forn":"Mercado","preco":33.8,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im125","nome":"Louro","un":"kg","cat":"Temperos","forn":"","preco":65.0,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0.05},{"id":"im126","nome":"Orange pepper","un":"kg","cat":"Temperos","forn":"","preco":49.0,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0.64},{"id":"im127","nome":"Caixa branca dell","un":"un","cat":"Embalagens","forn":"João Maspan","preco":0.5,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":false,"base":0},{"id":"im128","nome":"Paçoca 15g","un":"un","cat":"Mercearia","forn":"Mercado","preco":0.27,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":44.0},{"id":"im129","nome":"Tampa copo 440ml","un":"un","cat":"Embalagens","forn":"","preco":0.49,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":138.0},{"id":"im130","nome":"Chopp vinho","un":"kg","cat":"Bebidas","forn":"","preco":14.0,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":19.65},{"id":"im131","nome":"Chopp pilsen","un":"kg","cat":"Bebidas","forn":"","preco":12.0,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":20.8},{"id":"im132","nome":"Base milkshake","un":"kg","cat":"Mercearia","forn":"Demarchi","preco":30.6,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im133","nome":"Copo 440ml","un":"un","cat":"Embalagens","forn":"Taborda","preco":0.27,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":183.0},{"id":"im134","nome":"Cobertura morango","un":"kg","cat":"Mercearia","forn":"","preco":21.4615,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0.79},{"id":"im135","nome":"Cobertura chocolate","un":"kg","cat":"Mercearia","forn":"","preco":49.96,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im136","nome":"Morango congelado","un":"kg","cat":"Mercearia","forn":"","preco":17.9,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":0},{"id":"im137","nome":"Açucar","un":"kg","cat":"Mercearia","forn":"Mercado","preco":3.99,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":4.97},{"id":"im138","nome":"Colorau","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":77.4,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":6.78},{"id":"im139","nome":"Ovomaltine","un":"kg","cat":"Mercearia","forn":"","preco":16.33,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im140","nome":"Granulado brigadeiro","un":"kg","cat":"Mercearia","forn":"","preco":99.75,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im141","nome":"Leite condensado 395g","un":"kg","cat":"Laticínios","forn":"Bem Mais","preco":16.0,"min":0.395,"local":"Câmara fria","tipo":"compra","ativo":true,"base":0},{"id":"im142","nome":"Batata palha","un":"kg","cat":"Mercearia","forn":"Batata Estrelinha","preco":16.0,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":31.18},{"id":"im143","nome":"Açucar mascavo","un":"kg","cat":"Mercearia","forn":"Mercado","preco":16.58,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0.74},{"id":"im144","nome":"Vinagre de maçã","un":"kg","cat":"Mercearia","forn":"","preco":13.32,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0.3},{"id":"im145","nome":"Cominho","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":10.6,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im146","nome":"Manjericão","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":5.83,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":1.74},{"id":"im147","nome":"Gergelim","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":15.75,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":1.77},{"id":"im148","nome":"Paprica defumada","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":14.9,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":9.45},{"id":"im149","nome":"Lemon pepper","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":17.3,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":1.6},{"id":"im150","nome":"Pimenta calabresa","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":13.9,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im151","nome":"Pimenta do reino","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":11.2,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":7.86},{"id":"im152","nome":"Pega marido","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":31.6,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":9.66},{"id":"im153","nome":"Fumaça em pó","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":25.0,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":8.79},{"id":"im154","nome":"Cebola em pó","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":17.7,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":6.61},{"id":"im155","nome":"Alho em pó","un":"kg","cat":"Temperos","forn":"Taina Alimentos","preco":17.8,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":6.43},{"id":"im156","nome":"Suspiro","un":"kg","cat":"Embalagens","forn":"Sol de Minas","preco":42.13,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0.05},{"id":"im157","nome":"Leite em pó","un":"kg","cat":"Laticínios","forn":"","preco":0.0,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":0},{"id":"im158","nome":"Óleo de oliva","un":"kg","cat":"Mercearia","forn":"Sol de Minas","preco":59.995,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im159","nome":"Vinagre de alcool","un":"kg","cat":"Mercearia","forn":"Mercado","preco":3.87,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im160","nome":"Cebola crispy","un":"kg","cat":"Mercearia","forn":"Sol de Minas","preco":69.9,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0.07},{"id":"im161","nome":"Champion","un":"kg","cat":"Mercearia","forn":"Nobre Frios","preco":26.99,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im162","nome":"Isopor m","un":"un","cat":"Embalagens","forn":"Superjoia","preco":0.29,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":177.67},{"id":"im163","nome":"Caixa parmedio","un":"un","cat":"Embalagens","forn":"","preco":2.97,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":497.0},{"id":"im164","nome":"Kraft dell iris","un":"un","cat":"Embalagens","forn":"João Maspan","preco":0.8,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":148.0},{"id":"im165","nome":"Caixa box","un":"un","cat":"Embalagens","forn":"João Maspan","preco":1.7,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im166","nome":"Kit garfo e faca","un":"un","cat":"Embalagens","forn":"","preco":0.71,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":19.0},{"id":"im167","nome":"Pote de molho","un":"un","cat":"Embalagens","forn":"Mercado Livre","preco":0.14,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":2000.0},{"id":"im168","nome":"Papel cesto","un":"un","cat":"Embalagens","forn":"João Maspan","preco":0.06,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im169","nome":"Papel bandeja","un":"un","cat":"Embalagens","forn":"João Maspan","preco":0.07,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":8207.0},{"id":"im170","nome":"Caixa add dell","un":"un","cat":"Embalagens","forn":"João Maspan","preco":1.6,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":171.45},{"id":"im171","nome":"Acoplado","un":"un","cat":"Embalagens","forn":"João Maspan","preco":0.31,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":3624.52},{"id":"im172","nome":"Cartucho","un":"un","cat":"Embalagens","forn":"","preco":0.185,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":9587.18},{"id":"im173","nome":"Kraft","un":"un","cat":"Embalagens","forn":"João Maspan","preco":0.47,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":11962.5},{"id":"im174","nome":"Isca de patinho","un":"kg","cat":"Proteínas","forn":"Boi Gordo","preco":33.23,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":0},{"id":"im175","nome":"Musculo bovino","un":"kg","cat":"Proteínas","forn":"Boi Gordo","preco":32.71,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":0},{"id":"im176","nome":"Shoyou","un":"kg","cat":"Mercearia","forn":"Bem Mais","preco":8.6742,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im177","nome":"Coca ks","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":2.56,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":12.0},{"id":"im178","nome":"Fanta lar ks","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":2.4,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":18.0},{"id":"im179","nome":"Coca zero ks","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":2.56,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":18.0},{"id":"im180","nome":"Geleia de morango produção","un":"kg","cat":"Produção","forn":"","preco":12.2143,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0.29},{"id":"im181","nome":"Geleia de maracuja produção.","un":"kg","cat":"Produção","forn":"","preco":28.0249,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0},{"id":"im182","nome":"Fanta uva 2l","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":8.52,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":6.0},{"id":"im183","nome":"Suco delvalle maracuja","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":3.19,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":32.0},{"id":"im184","nome":"Chá guarana","un":"un","cat":"Bebidas","forn":"","preco":2.17,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":0},{"id":"im185","nome":"Chá açai","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":2.11,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":23.0},{"id":"im186","nome":"Maracuja in natura (bruto)","un":"kg","cat":"Hortifruti","forn":"Genesio","preco":9.43,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":0},{"id":"im187","nome":"Pepino in natura","un":"kg","cat":"Hortifruti","forn":"Mercado","preco":3.92,"min":3.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":0},{"id":"im188","nome":"Costela c/ osso","un":"kg","cat":"Proteínas","forn":"","preco":32.57,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":0},{"id":"im189","nome":"Goiabada","un":"kg","cat":"Laticínios","forn":"Sol de Minas","preco":18.9,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":0.41},{"id":"im190","nome":"Doce de leite","un":"kg","cat":"Laticínios","forn":"Sol de Minas","preco":24.65,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":1.33},{"id":"im191","nome":"Requeijao cremoso","un":"kg","cat":"Laticínios","forn":"Sol de Minas","preco":30.6,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":0},{"id":"im192","nome":"Cheddar delavita","un":"kg","cat":"Laticínios","forn":"Sol de Minas","preco":41.55,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":0},{"id":"im193","nome":"Ovo","un":"cx","cat":"Laticínios","forn":"Mercado","preco":9.6,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":0.65},{"id":"im194","nome":"Manteiga","un":"pote","cat":"Laticínios","forn":"Bem Mais","preco":6.59,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":14.0},{"id":"im195","nome":"Leite cx","un":"L","cat":"Laticínios","forn":"Mercado","preco":5.99,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":22.15},{"id":"im196","nome":"Tarê","un":"kg","cat":"Mercearia","forn":"Yuchen","preco":14.4783,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":33.18},{"id":"im197","nome":"Sweet chilli","un":"kg","cat":"Mercearia","forn":"JF Pescados","preco":20.5,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":1.71},{"id":"im198","nome":"Mostarda","un":"kg","cat":"Molhos","forn":"Bem Mais","preco":9.8167,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":5.49},{"id":"im199","nome":"Frango empanado","un":"kg","cat":"Proteínas","forn":"Cavgut","preco":29.5,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":0},{"id":"im200","nome":"Banana","un":"kg","cat":"Hortifruti","forn":"","preco":3.99,"min":1.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":2.43},{"id":"im201","nome":"Detergente antisseptico","un":"L","cat":"Limpeza","forn":"Superjoia","preco":6.398,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":29.0},{"id":"im202","nome":"Alcool","un":"L","cat":"Limpeza","forn":"Superjoia","preco":9.198,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":33.75},{"id":"im203","nome":"Quiboa","un":"L","cat":"Limpeza","forn":"Superjoia","preco":2.39,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":298.0},{"id":"im204","nome":"Detergente de louças","un":"galão","cat":"Limpeza","forn":"Superjoia","preco":30.99,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":50.0},{"id":"im205","nome":"Saco ref 7k","un":"un","cat":"Embalagens","forn":"Taborda","preco":0.29,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im206","nome":"Saco ref 5k","un":"un","cat":"Embalagens","forn":"Taborda","preco":0.24,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im207","nome":"Saco ref 3k","un":"un","cat":"Embalagens","forn":"Taborda","preco":0.19,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im208","nome":"Saco ref 2k","un":"un","cat":"Embalagens","forn":"Taborda","preco":0.12,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im209","nome":"Saco ref 1k","un":"un","cat":"Embalagens","forn":"Taborda","preco":0.12,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im210","nome":"Touca descartavel","un":"un","cat":"Mercearia","forn":"","preco":0.14,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":1500.0},{"id":"im211","nome":"Papel toalha","un":"pct","cat":"Limpeza","forn":"","preco":11.18,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":158.0},{"id":"im212","nome":"Papel interfolhado","un":"pct","cat":"Limpeza","forn":"Superjoia","preco":11.99,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":61.0},{"id":"im213","nome":"Desinfetante","un":"L","cat":"Limpeza","forn":"Superjoia","preco":2.798,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":104.0},{"id":"im214","nome":"Linguiça blumenau produção","un":"kg","cat":"Produção","forn":"","preco":1.9966,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0},{"id":"im215","nome":"Linguiça blumenau sem pele","un":"kg","cat":"Proteínas","forn":"","preco":0,"min":1.0,"local":"Freezer","tipo":"compra","ativo":true,"base":0},{"id":"im216","nome":"Coco ralado","un":"kg","cat":"Mercearia","forn":"","preco":99.99,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0.3},{"id":"im217","nome":"Saco reforçado 2kg","un":"un","cat":"Embalagens","forn":"Taborda","preco":0.19,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im218","nome":"Desincrustante","un":"L","cat":"Limpeza","forn":"Superjoia","preco":6.198,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":80.0},{"id":"im219","nome":"Tare produção","un":"kg","cat":"Produção","forn":"","preco":11.7021,"min":1.0,"local":"Câmara fria","tipo":"producao","ativo":true,"base":0},{"id":"im220","nome":"Perflex","un":"un","cat":"Limpeza","forn":"Superjoia","preco":0.21,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":304.0},{"id":"im221","nome":"Saco de lixo preto reforçado 150l","un":"un","cat":"Limpeza","forn":"Superjoia","preco":1.15,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":968.99},{"id":"im222","nome":"Bobina termica","un":"un","cat":"Mercearia","forn":"Superjoia","preco":4.99,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":90.0},{"id":"im223","nome":"Guardanapo","un":"un","cat":"Limpeza","forn":"","preco":0.07,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":4000.0},{"id":"im224","nome":"Coca 220ml","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":3.0,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":35.0},{"id":"im225","nome":"Granulado","un":"kg","cat":"Mercearia","forn":"","preco":17.99,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":3.97},{"id":"im226","nome":"Gengribre in natura","un":"kg","cat":"Mercearia","forn":"","preco":23.99,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im227","nome":"Amido de milho","un":"kg","cat":"Mercearia","forn":"","preco":19.95,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0.2},{"id":"im228","nome":"Suprema compartilhar","un":"un","cat":"Outros","forn":"","preco":7.42,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im229","nome":"Suprema individual","un":"un","cat":"Outros","forn":"","preco":4.1557,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im230","nome":"Crinkle individual cheddar e bacon","un":"un","cat":"Outros","forn":"","preco":3.364,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im231","nome":"Crinkle pra compartilhar cheddar e bacon","un":"un","cat":"Outros","forn":"","preco":5.8367,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im232","nome":"Açai","un":"kg","cat":"Mercearia","forn":"","preco":15.76,"min":0.0,"local":"Freezer","tipo":"compra","ativo":true,"base":0},{"id":"im233","nome":"Conhaque","un":"kg","cat":"Mercearia","forn":"","preco":22.67,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im234","nome":"Chocolate meio amargo pó","un":"kg","cat":"Mercearia","forn":"","preco":51.99,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0.5},{"id":"im235","nome":"Creme avelã","un":"kg","cat":"Laticínios","forn":"","preco":31.99,"min":0.0,"local":"Câmara fria","tipo":"compra","ativo":true,"base":0},{"id":"im236","nome":"Fini calda","un":"kg","cat":"Mercearia","forn":"","preco":23.9,"min":0.0,"local":"Estoque seco","tipo":"compra","ativo":true,"base":0},{"id":"im237","nome":"Chilli produção","un":"kg","cat":"Embalagens","forn":"","preco":22.26,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im238","nome":"Bolonhesa produção","un":"kg","cat":"Embalagens","forn":"","preco":14.06,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im239","nome":"Esponja","un":"un","cat":"Limpeza","forn":"Superjoia","preco":1.2475,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":148.0},{"id":"im240","nome":"Fanta lata (uva e laranja, guarana)","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":2.91,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":82.0},{"id":"im241","nome":"Kit embalagem","un":"un","cat":"Outros","forn":"","preco":0.7247,"min":1.0,"local":"Estoque seco","tipo":"venda","ativo":false,"base":0},{"id":"im242","nome":"Coca zero 220ml","un":"un","cat":"Bebidas","forn":"Coca-Cola","preco":2.09,"min":0.0,"local":"Bebidas","tipo":"compra","ativo":true,"base":0},{"id":"im243","nome":"Galvanotech 695","un":"un","cat":"Embalagens","forn":"","preco":0.2,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im244","nome":"Forma brigadeiro","un":"un","cat":"Embalagens","forn":"","preco":0.05,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im245","nome":"Embalagem brigadeiro","un":"un","cat":"Embalagens","forn":"","preco":0.3,"min":0.0,"local":"Embalagens","tipo":"compra","ativo":true,"base":0},{"id":"im246","nome":"Alcool em gel","un":"L","cat":"Limpeza","forn":"Superjoia","preco":10.6,"min":0.0,"local":"Limpeza","tipo":"compra","ativo":true,"base":0}];
+  var ES_ABAS = [{id:'contagem', label:'Contagem'}, {id:'entradas', label:'Entradas'}, {id:'saidas', label:'Saídas'}, {id:'insumos', label:'Insumos'}];
+  function esK(t, u, x){ return 'estoque-' + t + '-' + u + (x ? '-' + x : ''); }
+  function esNum(v){ var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+  function esFmt(n, d){ if(n===null || n===undefined || isNaN(n)) return '—'; return n.toLocaleString('pt-BR', {minimumFractionDigits:0, maximumFractionDigits:(d===undefined ? 2 : d)}); }
+  function esMoney(n){ return (n===null || n===undefined || isNaN(n)) ? '—' : 'R$ ' + n.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function esMeses(de, ate){
+    var r = [], p = de.split('-'), d = new Date(+p[0], +p[1]-1, 1), fim = ate.slice(0,7);
+    while(true){ var m = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); r.push(m); if(m>=fim) break; d.setMonth(d.getMonth()+1); }
+    return r;
+  }
+  async function esConfig(u){
+    var c = await getData(esK('config', u), null); if(!c || Array.isArray(c)) c = {};
+    return {locais: (c.locais && c.locais.length) ? c.locais : ES_LOCAIS_PADRAO.slice()};
+  }
+  // entradas com de < data <= ate
+  async function esEntradas(u, de, ate){
+    var listas = await Promise.all(esMeses(de, ate).map(function(m){ return ctLer(esK('entradas', u, m)); }));
+    var todas = []; listas.forEach(function(l){ todas = todas.concat(l); });
+    return todas.filter(function(e){ return e.data>de && e.data<=ate; });
+  }
+  function esAtivos(ins){ return ins.filter(function(i){ return i.ativo!==false && i.tipo!=='venda'; }); }
+  function esMapa(recs){ var m = {}; recs.forEach(function(r){ m[r.id] = r.qtd; }); return m; }
+  function esQtdContagem(cont, mapa, insumoId){
+    if(mapa[insumoId]!==undefined) return mapa[insumoId];
+    return cont.base ? 0 : null;
+  }
+  async function esFechadas(u){
+    return (await ctLer(esK('contagens', u))).filter(function(c){ return c.status==='fechada'; }).sort(function(a,b){ return a.id.localeCompare(b.id); });
+  }
+  // saídas = inicial + entradas − final, entre a contagem anterior e a informada
+  async function esCalcSaidas(u, cont, ins){
+    var fech = await esFechadas(u);
+    var idx = fech.findIndex(function(c){ return c.id===cont.id; });
+    if(idx<1) return null;
+    var prev = fech[idx-1];
+    var r = await Promise.all([ctLer(esK('cont', u, prev.id)), ctLer(esK('cont', u, cont.id)), esEntradas(u, prev.id, cont.id)]);
+    var mp = esMapa(r[0]), mc = esMapa(r[1]), ents = r[2];
+    var linhas = esAtivos(ins).map(function(i){
+      var ini = esQtdContagem(prev, mp, i.id), fin = esQtdContagem(cont, mc, i.id);
+      var es = ents.filter(function(e){ return e.insumoId===i.id; });
+      var ent = es.reduce(function(t, e){ return t + e.qtd; }, 0);
+      var preco = es.length ? es[es.length-1].preco : (i.preco||0);
+      var saida = (ini===null || fin===null) ? null : ini + ent - fin;
+      return {i:i, ini:ini, ent:ent, fin:fin, saida:saida, preco:preco, valor:(saida===null ? null : saida*preco)};
+    });
+    return {prev:prev, cont:cont, linhas:linhas};
+  }
+  // esperado hoje = última contagem fechada + entradas depois dela
+  async function esEsperado(u, ins){
+    var fech = await esFechadas(u); var ult = fech[fech.length-1];
+    if(!ult) return {ult:null, mapa:{}};
+    var r = await Promise.all([ctLer(esK('cont', u, ult.id)), esEntradas(u, ult.id, '9999-12-31')]);
+    var mp = esMapa(r[0]), out = {};
+    esAtivos(ins).forEach(function(i){
+      var ini = esQtdContagem(ult, mp, i.id); if(ini===null) return;
+      out[i.id] = ini + r[1].filter(function(e){ return e.insumoId===i.id; }).reduce(function(t, e){ return t + e.qtd; }, 0);
+    });
+    return {ult:ult, mapa:out};
+  }
+  async function esResumo(u){
+    var ins = await getData(esK('insumos', u), []);
+    if(!ins.length) return null;
+    var fech = (await ctLer(esK('contagens', u))).filter(function(c){ return c.status==='fechada' && !c.base; }).sort(function(a,b){ return b.id.localeCompare(a.id); });
+    var ult = fech[0] || null;
+    return {ultima: ult ? ult.id : null, dias: ult ? ctDiasEntre(ult.id, clHoje()) : null, n: esAtivos(ins).length};
+  }
+
+  async function renderEstoque(main){
+    var u = user.role==='dono' ? (window.__esUnit || 'unidade1') : user.unit;
+    window.__esUnit = u;
+    var aba = window.__esAba || 'contagem';
+    var admin = isAdmin();
+    var html = pageHead('Estoque', 'Insumos, contagem, entradas e saídas');
+    if(user.role==='dono'){
+      html += '<div class="unit-toggle" style="margin-bottom:12px;">' + UNITS.map(function(x){ return '<button data-unit="' + x.id + '" class="' + (u===x.id?'active':'') + '">' + x.label + '</button>'; }).join('') + '</div>';
+    }
+    html += '<div class="cl-tabs">' + ES_ABAS.map(function(a){ return '<button data-es-aba="' + a.id + '" class="' + (aba===a.id?'active':'') + '">' + a.label + '</button>'; }).join('') + '</div><div id="es-corpo"><div class="empty">Carregando…</div></div>';
+    main.innerHTML = html;
+    if(user.role==='dono') main.querySelectorAll('.unit-toggle button[data-unit]').forEach(function(b){ b.onclick = function(){ window.__esUnit = b.getAttribute('data-unit'); renderEstoque(main); }; });
+    main.querySelectorAll('[data-es-aba]').forEach(function(b){ b.onclick = function(){ window.__esAba = b.getAttribute('data-es-aba'); renderEstoque(main); }; });
+    var corpo = main.querySelector('#es-corpo');
+    var ctx = {main:main, corpo:corpo, u:u, admin:admin};
+    try{
+      ctx.ins = await ctLer(esK('insumos', u));
+      ctx.cfg = await esConfig(u);
+      if(aba==='contagem') await esContagem(ctx);
+      else if(aba==='entradas') await esEntradasTela(ctx);
+      else if(aba==='saidas') await esSaidas(ctx);
+      else await esInsumos(ctx);
+    }catch(e){ console.error(e); corpo.innerHTML = '<div class="empty">Não consegui carregar. Confira a internet e tente de novo.</div>'; }
+  }
+
+  // ---------- Contagem ----------
+  async function esContagem(ctx){
+    var u = ctx.u, corpo = ctx.corpo, ins = esAtivos(ctx.ins);
+    if(!ins.length){ corpo.innerHTML = '<div class="card"><div class="empty">Ainda não há insumos. Abra a aba <b>Insumos</b> para importar a lista.</div></div>'; return; }
+    var conts = await ctLer(esK('contagens', u));
+    var aberta = conts.find(function(c){ return c.status==='aberta'; });
+    var fech = conts.filter(function(c){ return c.status==='fechada' && !c.base; }).sort(function(a,b){ return b.id.localeCompare(a.id); });
+    var hoje = clHoje();
+    if(!aberta){
+      var h = '<div class="card"><div class="es-t">Nenhuma contagem em andamento</div>';
+      h += fech[0] ? '<div class="es-s">Última contagem fechada: <b>' + fmtDateBR(fech[0].id) + '</b> (' + ctDiasEntre(fech[0].id, hoje) + ' dia(s) atrás).</div>' : '<div class="es-s">Base inicial: saldo importado do Alô Chefia. A primeira contagem calcula as primeiras saídas.</div>';
+      var jaHoje = conts.find(function(c){ return c.id===hoje; });
+      if(jaHoje) h += '<div class="cl-aviso" style="margin-top:10px;">A contagem de hoje já foi feita. Reabra em Saídas se precisar corrigir.</div>';
+      else h += '<button class="mb-fin" id="es-ini" style="background:var(--ember); margin-top:12px;">Iniciar contagem de hoje (' + fmtDateBR(hoje) + ')</button>';
+      h += '</div>';
+      corpo.innerHTML = h;
+      var bi = corpo.querySelector('#es-ini');
+      if(bi) bi.onclick = async function(){
+        bi.disabled = true;
+        await ctSalvarItens(esK('contagens', u), [{id:hoje, status:'aberta', abertaPor:ctQuem(), abertaEm:new Date().toISOString()}]);
+        logAudit(u, 'Iniciou contagem de estoque', hoje);
+        renderEstoque(ctx.main);
+      };
+      return;
+    }
+    var recs = await ctLer(esK('cont', u, aberta.id));
+    var mapa = esMapa(recs);
+    var esp = await esEsperado(u, ctx.ins);
+    var S = window.__esS || (window.__esS = {local:'Todos', busca:'', so:false});
+    var chave = esK('cont', u, aberta.id);
+    var total = ins.length;
+    function feitos(){ return ins.filter(function(i){ return mapa[i.id]!==undefined; }).length; }
+    var h2 = '<div class="card es-cab"><div><div class="es-t">Contagem de ' + fmtDateBR(aberta.id) + '</div><div class="es-s">Iniciada por ' + escapeHtml(aberta.abertaPor||'') + '</div></div><div class="es-prog"><b id="es-n">' + feitos() + '</b> de ' + total + '</div></div>';
+    h2 += '<div class="cl-bar" style="margin-bottom:10px;"><div class="cl-bar-fill" id="es-bar" style="width:' + Math.round(feitos()/total*100) + '%"></div></div>';
+    h2 += '<div class="es-filtros"><div class="es-chips" id="es-locs">' + ['Todos'].concat(ctx.cfg.locais).map(function(l){ return '<button type="button" data-loc="' + escapeHtml(l) + '" class="' + (S.local===l?'active':'') + '">' + escapeHtml(l) + '</button>'; }).join('') + '</div>' +
+      '<input type="search" id="es-busca" placeholder="Buscar insumo" value="' + escapeHtml(S.busca) + '"><label class="es-so"><input type="checkbox" id="es-so"' + (S.so?' checked':'') + '> Só os que faltam contar</label></div>';
+    h2 += '<div id="es-lista"></div>';
+    if(ctx.admin || user.role==='supervisor') h2 += '<button class="mb-fin" id="es-fechar">Fechar contagem</button>';
+    corpo.innerHTML = h2;
+    var lista = corpo.querySelector('#es-lista');
+    var timers = {};
+    function desenhar(){
+      var q = clNorm(S.busca);
+      var vis = ins.filter(function(i){
+        if(S.local!=='Todos' && i.local!==S.local) return false;
+        if(q && clNorm(i.nome).indexOf(q)===-1) return false;
+        if(S.so && mapa[i.id]!==undefined) return false;
+        return true;
+      }).sort(function(a,b){ return (a.cat||'').localeCompare(b.cat||'') || a.nome.localeCompare(b.nome); });
+      if(!vis.length){ lista.innerHTML = '<div class="empty">Nada para mostrar.</div>'; return; }
+      var h = '', cat = null;
+      vis.forEach(function(i){
+        if(i.cat!==cat){ cat = i.cat; h += '<div class="es-cat">' + escapeHtml(cat||'Sem categoria') + '</div>'; }
+        var v = mapa[i.id];
+        h += '<div class="es-row' + (v!==undefined ? ' ok' : '') + '" data-id="' + i.id + '"><div class="es-nome">' + escapeHtml(i.nome) +
+          (esp.mapa[i.id]!==undefined ? '<small>esperado ' + esFmt(esp.mapa[i.id]) + ' ' + escapeHtml(i.un) + '</small>' : '') + '</div>' +
+          '<div class="es-in"><input type="text" inputmode="decimal" data-q="' + i.id + '" value="' + (v!==undefined ? String(v).replace('.', ',') : '') + '" placeholder="0"><span>' + escapeHtml(i.un) + '</span></div></div>';
+      });
+      lista.innerHTML = h;
+      lista.querySelectorAll('input[data-q]').forEach(function(inp){
+        var id = inp.getAttribute('data-q');
+        inp.addEventListener('focus', function(){ try{ inp.select(); }catch(e){} });
+        inp.addEventListener('input', function(){
+          var n = esNum(inp.value); var row = inp.closest('.es-row');
+          clearTimeout(timers[id]);
+          if(inp.value.trim()==='' ){ row.classList.remove('ok'); timers[id] = setTimeout(async function(){ delete mapa[id]; atualizar(); try{ await ctRemover(chave, id); }catch(e){} }, 600); return; }
+          if(n===null || n<0) return;
+          row.classList.add('ok'); mapa[id] = n; atualizar();
+          timers[id] = setTimeout(async function(){
+            try{ await ctSalvarItens(chave, [{id:id, qtd:n, por:ctQuem(), em:new Date().toISOString()}]); var ind = document.getElementById('es-ind'); if(ind) ind.textContent = 'Salvo ✓'; }
+            catch(e){ showToast('Não salvou. Confira a internet.', 'error'); }
+          }, 600);
+        });
+      });
+    }
+    function atualizar(){
+      var n = feitos(); document.getElementById('es-n').textContent = n; document.getElementById('es-bar').style.width = Math.round(n/total*100) + '%';
+    }
+    desenhar();
+    corpo.querySelectorAll('#es-locs button').forEach(function(b){ b.onclick = function(){ S.local = b.getAttribute('data-loc'); corpo.querySelectorAll('#es-locs button').forEach(function(o){ o.classList.toggle('active', o===b); }); desenhar(); }; });
+    corpo.querySelector('#es-busca').oninput = function(){ S.busca = this.value; desenhar(); };
+    corpo.querySelector('#es-so').onchange = function(){ S.so = this.checked; desenhar(); };
+    var bf = corpo.querySelector('#es-fechar');
+    if(bf) bf.onclick = async function(){
+      Object.keys(timers).forEach(function(k){ clearTimeout(timers[k]); });
+      var falta = ins.filter(function(i){ return mapa[i.id]===undefined; });
+      var msg = falta.length ? falta.length + ' insumo(s) ainda sem contagem. Fechar assim? Os que faltam ficam como NÃO CONTADOS (não entram nas saídas). Para contar como zero, volte e digite 0.' : 'Fechar a contagem de ' + fmtDateBR(aberta.id) + '? As saídas serão calculadas.';
+      if(!(await showConfirm(msg, 'Fechar contagem'))) return;
+      // grava o que ainda estava na fila
+      var pend = Object.keys(mapa).filter(function(id){ return !recs.find(function(r){ return r.id===id && r.qtd===mapa[id]; }); }).map(function(id){ return {id:id, qtd:mapa[id], por:ctQuem(), em:new Date().toISOString()}; });
+      try{ if(pend.length) await ctSalvarItens(chave, pend); }catch(e){}
+      await ctSalvarItens(esK('contagens', u), [{id:aberta.id, status:'fechada', abertaPor:aberta.abertaPor, abertaEm:aberta.abertaEm, fechadaPor:ctQuem(), fechadaEm:new Date().toISOString()}]);
+      logAudit(u, 'Fechou contagem de estoque', aberta.id + ' · ' + feitos() + ' de ' + total);
+      showToast('Contagem fechada.', 'success');
+      window.__esAba = 'saidas'; window.__esSel = aberta.id;
+      renderEstoque(ctx.main);
+    };
+    corpo.insertAdjacentHTML('beforeend', '<div class="es-ind" id="es-ind"></div>');
+  }
+
+  // ---------- Entradas ----------
+  async function esEntradasTela(ctx){
+    var u = ctx.u, corpo = ctx.corpo, ins = esAtivos(ctx.ins);
+    if(!ins.length){ corpo.innerHTML = '<div class="card"><div class="empty">Importe os insumos primeiro (aba Insumos).</div></div>'; return; }
+    var forns = {}; ins.forEach(function(i){ forns[i.forn||'Sem fornecedor'] = 1; });
+    var listaF = Object.keys(forns).sort();
+    var S = window.__esE || (window.__esE = {forn:'', data:clHoje()});
+    var h = '<div class="card"><div class="es-t">Lançar entrada de mercadoria</div>' +
+      '<div class="cl-e-grid"><div class="form-field"><label>Data da nota</label><input type="date" id="en-data" value="' + S.data + '" max="' + clHoje() + '"></div>' +
+      '<div class="form-field"><label>Fornecedor</label><select id="en-forn"><option value="">Escolha…</option>' + listaF.map(function(f){ return '<option' + (S.forn===f?' selected':'') + '>' + escapeHtml(f) + '</option>'; }).join('') + '</select></div></div>' +
+      '<div id="en-itens"></div></div>';
+    // recentes
+    var hoje = clHoje(), de = clSomaDias(hoje, -30);
+    var rec = (await esEntradas(u, de, hoje)).sort(function(a,b){ return (b.data+(b.em||'')).localeCompare(a.data+(a.em||'')); });
+    var mI = {}; ctx.ins.forEach(function(i){ mI[i.id] = i; });
+    h += '<div class="es-t" style="margin:16px 0 8px;">Entradas dos últimos 30 dias (' + rec.length + ')</div>';
+    if(!rec.length) h += '<div class="card"><div class="empty">Nenhuma entrada lançada ainda.</div></div>';
+    else {
+      h += '<div class="card" style="padding:0;"><div class="table-scroll"><table class="es-tab"><thead><tr><th>Data</th><th>Insumo</th><th>Qtd</th><th>Preço</th><th>Forn.</th>' + (ctx.admin?'<th></th>':'') + '</tr></thead><tbody>';
+      rec.slice(0, 150).forEach(function(e){
+        var i = mI[e.insumoId];
+        h += '<tr><td>' + fmtDateBR(e.data) + '</td><td>' + escapeHtml(i?i.nome:'(removido)') + '</td><td>' + esFmt(e.qtd) + ' ' + escapeHtml(i?i.un:'') + '</td><td>' + esMoney(e.preco) + '</td><td>' + escapeHtml(e.forn||'') + '</td>' + (ctx.admin ? '<td><button class="btn" data-del-en="' + e.id + '" data-mes="' + e.data.slice(0,7) + '">×</button></td>' : '') + '</tr>';
+      });
+      h += '</tbody></table></div></div>';
+    }
+    corpo.innerHTML = h;
+    var itens = corpo.querySelector('#en-itens');
+    function linhas(){
+      var f = corpo.querySelector('#en-forn').value; S.forn = f;
+      if(!f){ itens.innerHTML = '<div class="es-s">Escolha o fornecedor para ver os itens dele.</div>'; return; }
+      var meus = ins.filter(function(i){ return (i.forn||'Sem fornecedor')===f; }).sort(function(a,b){ return a.nome.localeCompare(b.nome); });
+      var h = '<div class="es-en-head"><span>Insumo</span><span>Qtd</span><span>Preço un.</span></div>';
+      meus.forEach(function(i){
+        h += '<div class="es-en" data-id="' + i.id + '"><div class="es-nome">' + escapeHtml(i.nome) + '<small>' + escapeHtml(i.un) + '</small></div><input type="text" inputmode="decimal" class="en-q" placeholder="0"><input type="text" inputmode="decimal" class="en-p" value="' + (i.preco ? String(Math.round(i.preco*10000)/10000).replace('.', ',') : '') + '"></div>';
+      });
+      h += '<div class="form-field" style="margin-top:10px;"><label>Outro insumo desse fornecedor (não listado)</label><select id="en-outro"><option value="">Adicionar…</option>' + ins.filter(function(i){ return (i.forn||'Sem fornecedor')!==f; }).sort(function(a,b){ return a.nome.localeCompare(b.nome); }).map(function(i){ return '<option value="' + i.id + '">' + escapeHtml(i.nome) + '</option>'; }).join('') + '</select></div>';
+      h += '<button class="mb-fin" id="en-salvar" style="background:var(--ember); margin-top:10px;">Salvar entrada</button>';
+      itens.innerHTML = h;
+      itens.querySelector('#en-outro').onchange = function(){
+        var id = this.value; if(!id) return; var i = ins.find(function(x){ return x.id===id; });
+        var row = document.createElement('div'); row.className = 'es-en'; row.setAttribute('data-id', i.id);
+        row.innerHTML = '<div class="es-nome">' + escapeHtml(i.nome) + '<small>' + escapeHtml(i.un) + '</small></div><input type="text" inputmode="decimal" class="en-q" placeholder="0"><input type="text" inputmode="decimal" class="en-p" value="' + (i.preco ? String(Math.round(i.preco*10000)/10000).replace('.', ',') : '') + '">';
+        itens.querySelector('.es-en-head').insertAdjacentElement('afterend', row); this.value = ''; row.querySelector('.en-q').focus();
+      };
+      itens.querySelector('#en-salvar').onclick = async function(){
+        var data = corpo.querySelector('#en-data').value; S.data = data;
+        if(!data){ showToast('Escolha a data.', 'error'); return; }
+        var novos = [], precoNovo = {};
+        itens.querySelectorAll('.es-en').forEach(function(r){
+          var q = esNum(r.querySelector('.en-q').value); if(q===null || q<=0) return;
+          var p = esNum(r.querySelector('.en-p').value); var id = r.getAttribute('data-id');
+          novos.push({id:'en' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), data:data, insumoId:id, qtd:q, preco:(p===null?0:p), forn:f, por:ctQuem(), em:new Date().toISOString()});
+          if(p!==null && p>0) precoNovo[id] = p;
+        });
+        if(!novos.length){ showToast('Digite a quantidade de pelo menos um item.', 'error'); return; }
+        this.disabled = true;
+        try{
+          await ctSalvarItens(esK('entradas', u, data.slice(0,7)), novos);
+          var mudou = ctx.ins.filter(function(i){ return precoNovo[i.id]!==undefined && Math.abs((i.preco||0) - precoNovo[i.id]) > 0.00001; }).map(function(i){ var c = JSON.parse(JSON.stringify(i)); c.preco = precoNovo[i.id]; return c; });
+          if(mudou.length) await ctSalvarItens(esK('insumos', u), mudou);
+          logAudit(u, 'Lançou entrada de estoque', f + ' · ' + novos.length + ' item(ns) · ' + data);
+          showToast('Entrada salva (' + novos.length + ' itens).', 'success');
+        }catch(e){ showToast('Não consegui salvar. Tente de novo.', 'error'); this.disabled = false; return; }
+        renderEstoque(ctx.main);
+      };
+    }
+    corpo.querySelector('#en-forn').onchange = linhas;
+    corpo.querySelector('#en-data').onchange = function(){ S.data = this.value; };
+    linhas();
+    corpo.querySelectorAll('[data-del-en]').forEach(function(b){
+      b.onclick = async function(){
+        if(!(await showConfirm('Excluir esta entrada?', 'Excluir'))) return;
+        await ctRemover(esK('entradas', u, b.getAttribute('data-mes')), b.getAttribute('data-del-en'));
+        logAudit(u, 'Excluiu entrada de estoque', b.getAttribute('data-del-en'));
+        renderEstoque(ctx.main);
+      };
+    });
+  }
+
+  // ---------- Saídas ----------
+  async function esSaidas(ctx){
+    var u = ctx.u, corpo = ctx.corpo;
+    var fech = await esFechadas(u);
+    var cand = fech.filter(function(c, i){ return i>0; });
+    if(!cand.length){
+      corpo.innerHTML = '<div class="card"><div class="es-t">Ainda não há saídas para mostrar</div><div class="es-s">A base inicial já está carregada. Faça a primeira contagem na aba Contagem e feche. As saídas do período aparecem aqui.</div></div>'; return;
+    }
+    var selId = window.__esSel && cand.find(function(c){ return c.id===window.__esSel; }) ? window.__esSel : cand[cand.length-1].id;
+    var cont = cand.find(function(c){ return c.id===selId; });
+    var calc = await esCalcSaidas(u, cont, ctx.ins);
+    var linhas = calc.linhas;
+    var comSaida = linhas.filter(function(l){ return l.saida!==null; });
+    var total = comSaida.reduce(function(t, l){ return t + (l.valor>0 ? l.valor : 0); }, 0);
+    var neg = comSaida.filter(function(l){ return l.saida < -0.0001; });
+    var naoCont = linhas.filter(function(l){ return l.fin===null; }).length;
+    var S = window.__esSa || (window.__esSa = {cat:'Todas'});
+    var cats = ['Todas']; linhas.forEach(function(l){ if(cats.indexOf(l.i.cat)===-1) cats.push(l.i.cat); });
+    var h = '<div class="es-filtros"><select id="sa-sel">' + cand.slice().reverse().map(function(c){ var ci = fech[fech.findIndex(function(x){ return x.id===c.id; })-1]; return '<option value="' + c.id + '"' + (c.id===selId?' selected':'') + '>' + fmtDateBR(ci.id) + ' → ' + fmtDateBR(c.id) + '</option>'; }).join('') + '</select>' +
+      '<select id="sa-cat">' + cats.map(function(c){ return '<option' + (S.cat===c?' selected':'') + '>' + escapeHtml(c||'') + '</option>'; }).join('') + '</select></div>';
+    h += '<div class="mb-sum" style="grid-template-columns:repeat(3,1fr);"><div class="mb-sum-tot"><b>' + esMoney(total) + '</b><span>valor das saídas</span></div><div><b>' + comSaida.length + '</b><span>insumos</span></div><div><b style="color:' + (neg.length?'#B3261E':'inherit') + '">' + neg.length + '</b><span>saída negativa</span></div></div>';
+    if(naoCont) h += '<div class="cl-aviso" style="margin-bottom:10px;">' + naoCont + ' insumo(s) não foram contados nesta contagem e ficam de fora.</div>';
+    var vis = linhas.filter(function(l){ return l.saida!==null && (S.cat==='Todas' || l.i.cat===S.cat) && (Math.abs(l.saida)>0.0001 || l.ent>0); }).sort(function(a,b){ return (b.valor||0) - (a.valor||0); });
+    h += '<div class="card" style="padding:0;"><div class="table-scroll"><table class="es-tab"><thead><tr><th>Insumo</th><th>Inicial</th><th>+ Entradas</th><th>Final</th><th>Saída</th><th>Valor</th></tr></thead><tbody>';
+    vis.forEach(function(l){
+      var ruim = l.saida < -0.0001;
+      h += '<tr' + (ruim ? ' class="es-neg"' : '') + '><td>' + escapeHtml(l.i.nome) + '</td><td>' + esFmt(l.ini) + '</td><td>' + esFmt(l.ent) + '</td><td>' + esFmt(l.fin) + '</td><td><b>' + esFmt(l.saida) + '</b> ' + escapeHtml(l.i.un) + '</td><td>' + esMoney(l.valor) + '</td></tr>';
+    });
+    h += '</tbody></table></div></div>';
+    h += '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;"><button class="btn" id="sa-csv"><i class="ti ti-download"></i> Baixar planilha (CSV)</button>' +
+      (ctx.admin && selId===cand[cand.length-1].id ? '<button class="btn" id="sa-reabrir">Reabrir contagem</button>' : '') + '</div>';
+    h += '<div class="es-s" style="margin-top:10px;">Saída = inicial + entradas − final. Saída negativa quer dizer que o saldo final ficou maior que o esperado: confira a contagem ou as entradas.</div>';
+    corpo.innerHTML = h;
+    corpo.querySelector('#sa-sel').onchange = function(){ window.__esSel = this.value; renderEstoque(ctx.main); };
+    corpo.querySelector('#sa-cat').onchange = function(){ S.cat = this.value; renderEstoque(ctx.main); };
+    corpo.querySelector('#sa-csv').onclick = function(){
+      var csv = '\ufeffInsumo;Unidade;Categoria;Inicial;Entradas;Final;Saida;Preco;Valor\n' + linhas.filter(function(l){ return l.saida!==null; }).map(function(l){
+        function n(x){ return x===null ? '' : String(Math.round(x*1000)/1000).replace('.', ','); }
+        return [l.i.nome, l.i.un, l.i.cat, n(l.ini), n(l.ent), n(l.fin), n(l.saida), n(l.preco), n(l.valor)].join(';');
+      }).join('\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'})); a.download = 'saidas-' + u + '-' + selId + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+    };
+    var br = corpo.querySelector('#sa-reabrir');
+    if(br) br.onclick = async function(){
+      if(!(await showConfirm('Reabrir a contagem de ' + fmtDateBR(selId) + ' para corrigir?', 'Reabrir'))) return;
+      await ctSalvarItens(esK('contagens', u), [{id:cont.id, status:'aberta', abertaPor:cont.abertaPor, abertaEm:cont.abertaEm}]);
+      logAudit(u, 'Reabriu contagem de estoque', cont.id);
+      window.__esAba = 'contagem'; renderEstoque(ctx.main);
+    };
+  }
+
+  // ---------- Insumos ----------
+  async function esInsumos(ctx){
+    var u = ctx.u, corpo = ctx.corpo, ins = ctx.ins;
+    if(!ins.length){
+      var h0 = '<div class="card"><div class="es-t">Nenhum insumo cadastrado</div>';
+      if(u==='unidade1' && ctx.admin){
+        var n = ES_SEED.filter(function(x){ return x.ativo; }).length;
+        h0 += '<div class="es-s">Importe a lista do Alô Chefia (Tatuquara): ' + ES_SEED.length + ' itens, sendo ' + n + ' ativos para contagem. Unidades e categorias já vêm arrumadas, e o saldo atual do Alô Chefia vira a base da primeira contagem.</div><button class="mb-fin" id="es-imp" style="background:var(--ember); margin-top:12px;">Importar do Alô Chefia</button>';
+      } else h0 += '<div class="es-s">' + (ctx.admin ? 'Cadastre os insumos desta unidade com o botão abaixo.' : 'Peça ao dono ou gerente para cadastrar.') + '</div>';
+      if(ctx.admin) h0 += '<button class="btn" id="es-novo" style="margin-top:10px;">+ Novo insumo</button>';
+      h0 += '</div>';
+      corpo.innerHTML = h0;
+      var bi = corpo.querySelector('#es-imp');
+      if(bi) bi.onclick = async function(){
+        bi.disabled = true; bi.textContent = 'Importando…';
+        try{
+          var lista = ES_SEED.map(function(x){ var c = {id:x.id, nome:x.nome, un:x.un, cat:x.cat, forn:x.forn, preco:x.preco, min:x.min, local:x.local, tipo:x.tipo, ativo:x.ativo}; return c; });
+          await setData(esK('insumos', u), lista);
+          var agora = new Date().toISOString(); var ES_BASE_DATA = clSomaDias(clHoje(), -1);
+          var recs = ES_SEED.filter(function(x){ return x.ativo && x.base>0; }).map(function(x){ return {id:x.id, qtd:x.base, por:'Importado do Alô Chefia', em:agora}; });
+          await setData(esK('cont', u, ES_BASE_DATA), recs);
+          await ctSalvarItens(esK('contagens', u), [{id:ES_BASE_DATA, status:'fechada', base:true, fechadaPor:'Importação do Alô Chefia', fechadaEm:agora}]);
+          logAudit(u, 'Importou insumos do Alô Chefia', lista.length + ' itens');
+          showToast('Insumos importados.', 'success');
+        }catch(e){ console.error(e); showToast('Não consegui importar. Tente de novo.', 'error'); }
+        renderEstoque(ctx.main);
+      };
+      var bn = corpo.querySelector('#es-novo'); if(bn) bn.onclick = function(){ esEditar(ctx, null); };
+      return;
+    }
+    var S = window.__esI || (window.__esI = {busca:'', cat:'Todas', inativos:false});
+    var cats = ['Todas']; ins.forEach(function(i){ if(cats.indexOf(i.cat)===-1) cats.push(i.cat); });
+    var h = '<div class="es-filtros"><input type="search" id="in-busca" placeholder="Buscar insumo" value="' + escapeHtml(S.busca) + '"><select id="in-cat">' + cats.map(function(c){ return '<option' + (S.cat===c?' selected':'') + '>' + escapeHtml(c||'') + '</option>'; }).join('') + '</select><label class="es-so"><input type="checkbox" id="in-ina"' + (S.inativos?' checked':'') + '> Mostrar inativos</label></div>';
+    h += '<div id="in-lista"></div>';
+    if(ctx.admin) h += '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;"><button class="btn primary" id="es-novo">+ Novo insumo</button><button class="btn" id="es-locais">Configurar locais</button></div>';
+    corpo.innerHTML = h;
+    var lista = corpo.querySelector('#in-lista');
+    function desenhar(){
+      var q = clNorm(S.busca);
+      var vis = ins.filter(function(i){
+        if(!S.inativos && (i.ativo===false || i.tipo==='venda')) return false;
+        if(S.cat!=='Todas' && i.cat!==S.cat) return false;
+        return !q || clNorm(i.nome).indexOf(q)>-1;
+      }).sort(function(a,b){ return a.nome.localeCompare(b.nome); });
+      lista.innerHTML = '<div class="es-s" style="margin-bottom:6px;">' + vis.length + ' insumo(s)</div>' + vis.map(function(i){
+        return '<div class="es-ins' + ((i.ativo===false||i.tipo==='venda') ? ' off' : '') + '" data-id="' + i.id + '"><div><div class="es-nome">' + escapeHtml(i.nome) + '</div><small>' + escapeHtml(i.cat||'') + ' · ' + escapeHtml(i.forn||'sem fornecedor') + ' · ' + escapeHtml(i.local||'') + '</small></div><div class="es-ins-d"><b>' + esMoney(i.preco) + '</b>/' + escapeHtml(i.un) + '</div></div>';
+      }).join('');
+      if(ctx.admin) lista.querySelectorAll('.es-ins').forEach(function(r){ r.onclick = function(){ esEditar(ctx, ins.find(function(x){ return x.id===r.getAttribute('data-id'); })); }; });
+    }
+    desenhar();
+    corpo.querySelector('#in-busca').oninput = function(){ S.busca = this.value; desenhar(); };
+    corpo.querySelector('#in-cat').onchange = function(){ S.cat = this.value; desenhar(); };
+    corpo.querySelector('#in-ina').onchange = function(){ S.inativos = this.checked; desenhar(); };
+    var bn2 = corpo.querySelector('#es-novo'); if(bn2) bn2.onclick = function(){ esEditar(ctx, null); };
+    var bl = corpo.querySelector('#es-locais');
+    if(bl) bl.onclick = function(){
+      var ov = document.createElement('div'); ov.className = 'form-modal-overlay';
+      ov.innerHTML = '<div class="form-modal-box"><div class="cl-run-title">Locais do estoque</div><div class="form-field" style="margin-top:10px;"><label>Um por linha</label><textarea id="lc-t" rows="8" class="grid-input wide" style="width:100%;">' + escapeHtml(ctx.cfg.locais.join('\n')) + '</textarea></div><div class="cl-run-acoes"><button class="btn" id="lc-c">Cancelar</button><button class="btn primary" id="lc-s">Salvar</button></div></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('#lc-c').onclick = function(){ ov.remove(); };
+      ov.querySelector('#lc-s').onclick = async function(){
+        var l = ov.querySelector('#lc-t').value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+        if(!l.length){ showToast('Informe pelo menos um local.', 'error'); return; }
+        await setData(esK('config', u), {locais:l}); ov.remove(); renderEstoque(ctx.main);
+      };
+    };
+  }
+  function esEditar(ctx, it){
+    var novo = !it;
+    var d = it ? JSON.parse(JSON.stringify(it)) : {id:'in' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), nome:'', un:'kg', cat:'', forn:'', preco:0, min:0, local:ctx.cfg.locais[0], tipo:'compra', ativo:true};
+    var cats = {}, forns = {}; ctx.ins.forEach(function(i){ if(i.cat) cats[i.cat] = 1; if(i.forn) forns[i.forn] = 1; });
+    var ov = document.createElement('div'); ov.className = 'form-modal-overlay';
+    function opt(lista, atual){ return lista.map(function(x){ return '<option' + (x===atual?' selected':'') + '>' + escapeHtml(x) + '</option>'; }).join(''); }
+    ov.innerHTML = '<div class="form-modal-box"><div class="cl-run-title">' + (novo ? 'Novo insumo' : 'Editar insumo') + '</div>' +
+      '<div class="form-field" style="margin-top:10px;"><label>Nome</label><input type="text" id="ed-n" value="' + escapeHtml(d.nome) + '"></div>' +
+      '<div class="cl-e-grid"><div class="form-field"><label>Unidade</label><select id="ed-u">' + opt(ES_UN, d.un) + '</select></div><div class="form-field"><label>Preço (R$ por unidade)</label><input type="text" inputmode="decimal" id="ed-p" value="' + String(d.preco||0).replace('.', ',') + '"></div></div>' +
+      '<div class="cl-e-grid"><div class="form-field"><label>Categoria</label><input type="text" id="ed-c" list="ed-cl" value="' + escapeHtml(d.cat||'') + '"><datalist id="ed-cl">' + Object.keys(cats).map(function(c){ return '<option>' + escapeHtml(c) + '</option>'; }).join('') + '</datalist></div><div class="form-field"><label>Fornecedor</label><input type="text" id="ed-f" list="ed-fl" value="' + escapeHtml(d.forn||'') + '"><datalist id="ed-fl">' + Object.keys(forns).map(function(c){ return '<option>' + escapeHtml(c) + '</option>'; }).join('') + '</datalist></div></div>' +
+      '<div class="cl-e-grid"><div class="form-field"><label>Local do estoque</label><select id="ed-l">' + opt(ctx.cfg.locais, d.local) + '</select></div><div class="form-field"><label>Mínimo</label><input type="text" inputmode="decimal" id="ed-m" value="' + String(d.min||0).replace('.', ',') + '"></div></div>' +
+      '<div class="form-field"><label>Tipo</label><select id="ed-t"><option value="compra"' + (d.tipo==='compra'?' selected':'') + '>Comprado</option><option value="producao"' + (d.tipo==='producao'?' selected':'') + '>Produzido na loja</option><option value="venda"' + (d.tipo==='venda'?' selected':'') + '>Item de venda (não conta)</option></select></div>' +
+      '<label class="es-so" style="margin-top:8px;"><input type="checkbox" id="ed-a"' + (d.ativo!==false?' checked':'') + '> Ativo na contagem</label>' +
+      '<div class="cl-run-acoes"><button class="btn" id="ed-c2">Cancelar</button><button class="btn primary" id="ed-s">Salvar</button></div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('#ed-c2').onclick = function(){ ov.remove(); };
+    ov.querySelector('#ed-s').onclick = async function(){
+      var nome = ov.querySelector('#ed-n').value.trim();
+      if(!nome){ showToast('Escreva o nome.', 'error'); return; }
+      d.nome = nome; d.un = ov.querySelector('#ed-u').value; d.preco = esNum(ov.querySelector('#ed-p').value) || 0; d.cat = ov.querySelector('#ed-c').value.trim();
+      d.forn = ov.querySelector('#ed-f').value.trim(); d.local = ov.querySelector('#ed-l').value; d.min = esNum(ov.querySelector('#ed-m').value) || 0;
+      d.tipo = ov.querySelector('#ed-t').value; d.ativo = ov.querySelector('#ed-a').checked;
+      try{ await ctSalvarItens(esK('insumos', ctx.u), [d]); logAudit(ctx.u, novo ? 'Cadastrou insumo' : 'Editou insumo', nome); ov.remove(); renderEstoque(ctx.main); }
+      catch(e){ showToast('Não consegui salvar.', 'error'); }
+    };
   }
 
   // ============ MANUTENÇÃO (pontos que precisam de conserto) ============
@@ -7682,7 +8129,7 @@
       'motoboys-turno-status','motoboys-turno-removidos','caixa-fechamento','caixa-fechamento-status','conteudo','nav-permissions','avaliacoes',
       'colaboradores-avaliacao','insumos-cadastro','insumos-nomes','insumos-precos','checklist-status','audit-log','users-list',
       'pedidos-folga','atestados-colaborador','sugestoes-ideias','sugestoes-compras','whatsapp-contatos','cargos-personalizados','producao-diaria',
-      'producao-diaria-fixas','producao-diaria-removidos','bebidas-cadastro','bebidas-fechamentos','bebidas-fechamento-status','recebimentos-anexos','checklists-categorias','checklists-modelos','checklists-migracoes','manutencao-unidade1','manutencao-unidade2','controles-config-unidade1','controles-config-unidade2','producao-lote-cfg','producao-lote-feitos','producao-turno-cfg','desperdicio-registros','itens-alochefia','colab-fichas','colab-docs-registros'];
+      'producao-diaria-fixas','producao-diaria-removidos','bebidas-cadastro','bebidas-fechamentos','bebidas-fechamento-status','recebimentos-anexos','checklists-categorias','checklists-modelos','checklists-migracoes','manutencao-unidade1','estoque-insumos-unidade1','estoque-insumos-unidade2','estoque-config-unidade1','estoque-config-unidade2','estoque-contagens-unidade1','estoque-contagens-unidade2','manutencao-unidade2','controles-config-unidade1','controles-config-unidade2','producao-lote-cfg','producao-lote-feitos','producao-turno-cfg','desperdicio-registros','itens-alochefia','colab-fichas','colab-docs-registros'];
 
     document.getElementById('limpar-rendimentos').onclick = async function(){
       var todosItens = await getConteudo();
