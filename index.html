@@ -412,6 +412,27 @@
   .pn-lid-l{display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:14px;} .pn-lid-l:last-child{border-bottom:0;}
   .pn-lid-l b.ok{color:#2e7d32;} .pn-lid-l b.bad{color:#C8281E;}
 
+  /* ---------- CONTROLES SANITÁRIOS ---------- */
+  .cl-tabs{width:100%;} .cl-tabs button{padding:9px 11px !important; font-size:12.5px !important;}
+  .cl-tabs{overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; -webkit-overflow-scrolling:touch;} .cl-tabs::-webkit-scrollbar{display:none;} .cl-tabs button{white-space:nowrap; flex-shrink:0;}
+  .ct-bar{display:flex; align-items:flex-end; gap:10px; margin-bottom:12px; flex-wrap:wrap;} .ct-bar label{font-size:12px; font-weight:700; color:var(--muted);} .ct-bar input[type=date]{display:block; padding:9px 10px; border:1px solid var(--line); border-radius:9px; background:var(--card);}
+  .ct-bar .cl-nav-mid{flex:1;} .ct-bar b{flex:1; text-align:center; font-family:'Barlow Condensed',sans-serif; font-size:20px; text-transform:uppercase;} .ct-bar .btn{font-size:20px; line-height:1; padding:6px 16px;}
+  .ct-card{padding:14px; margin-bottom:14px;} .ct-sub{font-size:12.5px; color:var(--muted); margin-bottom:10px;}
+  .ct-t{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; letter-spacing:.06em; text-transform:uppercase; margin:16px 0 8px;}
+  .ct-row{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-left:6px solid var(--steel); border-radius:10px; margin-bottom:8px; background:var(--paper);}
+  .ct-row.ok{border-left-color:#2e7d32;} .ct-row.warn{border-left-color:#E6A100;} .ct-row.bad{border-left-color:#C8281E; background:#FFF5F3;}
+  .ct-row-n b{display:block; font-size:14.5px;} .ct-row-n small{font-size:11.5px; color:var(--muted);}
+  .ct-row-i{display:flex; align-items:center; gap:6px;} .ct-row-i input{width:96px; padding:9px 10px; font-size:18px; font-weight:700; text-align:right; border:1px solid var(--line); border-radius:9px; background:var(--card);} .ct-row-i span{color:var(--muted); font-weight:700;}
+  .ct-dias{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:26px; text-align:right; line-height:1;} .ct-dias small{display:block; font-family:'Inter',system-ui,sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted);}
+  .ct-form{display:grid; grid-template-columns:1fr 1fr; gap:10px;} .ct-form label{font-size:12px; font-weight:700; color:var(--muted); display:block;} .ct-form input,.ct-form select{display:block; width:100%; margin-top:4px; padding:10px; border:1px solid var(--line); border-radius:9px; background:var(--card); font-size:16px;} .ct-wide{grid-column:1 / -1;}
+  @media (max-width:420px){ .ct-form{grid-template-columns:1fr;} }
+  .ct-tab{width:100%; border-collapse:collapse; font-size:13px;} .ct-tab th{white-space:nowrap; font-size:11px; text-transform:uppercase; color:var(--muted); text-align:left; padding:8px 6px; border-bottom:2px solid var(--ink);} .ct-tab td{padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; white-space:nowrap;} .ct-tab td.bad{background:#FBD9D0; color:#8A1B12; font-weight:800;}
+  .ct-small{display:block; font-size:11px; color:var(--muted); white-space:normal;}
+  .ct-conf{margin-top:12px; font-size:13px; padding:10px 12px; background:var(--card); border:1px dashed var(--line); border-radius:10px;}
+  .ct-limp{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr)); gap:8px;}
+  .ct-lp{display:flex; gap:10px; align-items:center; padding:11px 12px; border:1px solid var(--line); background:var(--paper); border-radius:10px; cursor:pointer; font-size:14px;} .ct-lp.feito{background:#E9F5E7; border-color:#B7DBB3;} .ct-lp input{width:24px; height:24px; accent-color:var(--ember); flex-shrink:0;} .ct-lp small{display:block; font-size:11px; color:var(--ok-txt);}
+  .ct-cal{display:grid; grid-template-columns:repeat(7,1fr); gap:5px;} .ct-cd{border:1px solid var(--line); background:var(--paper); border-radius:8px; padding:9px 0; font-weight:600; font-size:13px; text-align:center; color:var(--ink-2);} .ct-cd.fut{opacity:.4;} .ct-cd.ok{background:#D8EFD6; border-color:#9CCB98;} .ct-cd.warn{background:#FFF0C7; border-color:#E6C25A;} .ct-cd.bad{background:#FBD9D0; border-color:#E59C88;} .ct-cd.sel{outline:2px solid var(--ink);}
+
   .toast{position:fixed; bottom:calc(20px + env(safe-area-inset-bottom)); right:20px; z-index:10001; background:var(--ink); color:#fff; padding:12px 16px; border-radius:9px; font-size:13px; font-weight:500; box-shadow:var(--shadow-lg); opacity:0; transform:translateY(10px); transition:opacity .25s, transform .25s; z-index:9999; max-width:300px; line-height:1.4;}
   .toast.show{opacity:1; transform:translateY(0);}
   .toast.error{background:var(--ember-dark);}
@@ -509,7 +530,9 @@
     {id:'documentos', label:'Documentos', icon:'ti-folder', roles:['dono','gerente']},
     {id:'conteudo', label:'Receitas & Processos', icon:'ti-book-2', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'regra-tres', label:'Regra de três', icon:'ti-calculator', roles:['dono','gerente','supervisor','equipe','caixa']},
-    {id:'producao', label:'Produção', icon:'ti-chef-hat', roles:['dono','gerente','supervisor','equipe','caixa']},
+    {id:'controles', label:'Controles sanitários', icon:'ti-thermometer', roles:['dono','gerente','supervisor','equipe','caixa']},
+    {id:'producao', label:'Produção do dia', icon:'ti-chef-hat', roles:['dono','gerente','supervisor','equipe','caixa']},
+    {id:'producao-lote', label:'Produção em lote', icon:'ti-box-multiple', roles:['dono','gerente']},
     {id:'checklists', label:'Checklists', icon:'ti-checkbox', roles:['dono','gerente','supervisor','equipe','caixa']},
     // {id:'area-colaborador', label:'Área do Colaborador', icon:'ti-user-heart', roles:['dono','gerente','supervisor','equipe','caixa']}, // desativado a pedido — reative removendo o comentário
     // {id:'avaliacoes', label:'Avaliações', icon:'ti-star', roles:['dono','gerente','supervisor']}, // desativado a pedido — reative removendo o comentário
@@ -990,7 +1013,7 @@
   }
   function hasNavAccess(navItem){
     if(user.role==='dono') return true;
-    if(navItem.id==='meudia' || navItem.id==='checklists' || navItem.id==='producao') return true;
+    if(navItem.id==='meudia' || navItem.id==='checklists' || navItem.id==='producao' || navItem.id==='controles') return true;
     var cargo = cargoDoUsuario();
     if(cargo) return (cargo.navIds||[]).indexOf(navItem.id) !== -1;
     return effectiveRoles(navItem).indexOf(user.role) !== -1;
@@ -1122,6 +1145,8 @@
     else if(currentPage === 'regra-tres') await renderRegraTres(main);
     else if(currentPage === 'checklists') await renderChecklists(main);
     else if(currentPage === 'producao') await renderProducao(main);
+    else if(currentPage === 'controles') await renderControles(main);
+    else if(currentPage === 'producao-lote') await renderProducaoLote(main);
     // else if(currentPage === 'area-colaborador') await renderAreaColaborador(main); // desativado a pedido
     // else if(currentPage === 'avaliacoes') await renderAvaliacoes(main); // desativado a pedido
     else if(currentPage === 'auditoria') await renderAuditoria(main);
@@ -5206,7 +5231,9 @@
     {id:'recebimentos', label:'Recebimentos'},
     {id:'desperdicio', label:'Desperdício'},
     {id:'motoboys', label:'Motoboys'},
-    {id:'producao', label:'Produção (quantidades)'},
+    {id:'controles', label:'Controles sanitários'},
+    {id:'producao', label:'Produção do dia'},
+    {id:'producao-lote', label:'Produção em lote'},
     {id:'conteudo', label:'Receitas e rendimento'},
     {id:'colab-fichas', label:'Documentos · Colaboradores'},
     {id:'checklists', label:'Checklists'}
@@ -5217,6 +5244,7 @@
     if(/desperd/.test(t)) return 'desperdicio';
     if(/checklist de ontem|chek por turno/.test(t)) return 'checklists';
     if(/motoboy/.test(t)) return 'motoboys';
+    if(/monitorar|planilha/.test(t)) return 'controles';
     if(/cronograma de producao/.test(t)) return 'producao';
     if(/aplicativo central|app central/.test(t)) return 'conteudo';
     if(/notas? recebidas?|recebi as mercadorias/.test(t)) return 'recebimentos';
@@ -5413,16 +5441,16 @@
   function prQuem(){ return user.nome || labelRole(user.role); }
   function prHora(){ return new Date().toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}); }
 
-  async function renderProducao(main){
-    var aba = window.__prAba || 'turno';
-    var html = pageHead('Produção', 'Quanto produzir, por dia e por lote · base Tatuquara');
+  async function renderProducao(main){ return prPagina(main, 'turno'); }
+  async function renderProducaoLote(main){ return prPagina(main, 'lote'); }
+  async function prPagina(main, aba){
+    var html = aba==='turno' ? pageHead('Produção do dia', 'Quanto deixar pronto por turno e dia da semana · base Tatuquara')
+                             : pageHead('Produção em lote', 'Quanto produzir de cada item para durar vários dias · líder de produção');
     if(user.role!=='dono' && user.unit==='unidade2'){
       main.innerHTML = html + '<div class="empty">Esta tela usa as vendas do Tatuquara. Para o Boqueirão ainda não existe.</div>'; return;
     }
-    html += '<div class="cl-tabs"><button data-pr-aba="turno" class="' + (aba==='turno'?'active':'') + '">Quantidade por dia</button><button data-pr-aba="lote" class="' + (aba==='lote'?'active':'') + '">Produção em lote</button></div>';
     html += '<div id="pr-corpo"><div class="empty">Carregando…</div></div>';
     main.innerHTML = html;
-    main.querySelectorAll('[data-pr-aba]').forEach(function(b){ b.onclick = function(){ window.__prAba = b.getAttribute('data-pr-aba'); renderProducao(main); }; });
     var corpo = main.querySelector('#pr-corpo');
     try{ if(aba==='turno') await prTurno(corpo); else await prLote(corpo); }
     catch(e){ corpo.innerHTML = '<div class="empty">Não consegui carregar. Verifique a internet e tente de novo.</div>'; }
@@ -5673,6 +5701,17 @@
       var prN2 = prD.length + prN.length;
       cards.push(pnCard(prN2>0 ? 'ok' : 'info', 'Produção de hoje', prN2 + ' insumo(s)', 'marcados como feitos (Dia + Noite)', 'producao'));
     }
+    // 7) Controles sanitários
+    try{
+      var cs = await ctResumo(unit);
+      var nvT = cs.foraPadrao>0 ? 'bad' : (cs.turnosEquip>=2 ? 'ok' : (cs.turnosEquip===1 ? 'ok' : (new Date().getHours()>=10 ? 'warn' : 'info')));
+      if(nvT==='bad' || nvT==='warn') atencao++;
+      cards.push(pnCard(nvT, 'Temperatura dos equipamentos', cs.turnosEquip + ' turno(s) hoje', cs.foraPadrao ? cs.foraPadrao + ' leitura(s) fora do padrão' : (cs.turnosEquip ? 'Todas dentro do padrão' : 'Nada registrado hoje'), 'controles'));
+      var nvO = cs.oleoSem ? 'warn' : (cs.oleoDias>=15 ? 'bad' : (cs.oleoDias>=7 ? 'warn' : 'ok'));
+      if(nvO!=='ok') atencao++;
+      cards.push(pnCard(nvO, 'Óleo da fritadeira', cs.oleoSem ? 'sem registro' : cs.oleoDias + ' dia(s)', cs.oleoDias>=15 ? 'Vencido: trocar já' : (cs.oleoDias>=7 ? 'Hora de trocar (7 dias)' : (cs.oleoSem ? 'Registre a última troca' : 'Dentro do prazo')), 'controles'));
+      cards.push(pnCard(cs.limpFeitos===cs.limpTotal ? 'ok' : (cs.limpFeitos>0 ? 'info' : 'info'), 'Limpeza de hoje', cs.limpFeitos + ' de ' + cs.limpTotal, 'locais limpos', 'controles'));
+    }catch(e){}
     // líderes: ontem
     var nomes = Object.keys(porLider);
     var lid = '';
@@ -5706,10 +5745,407 @@
           window.__clDia = go==='chk-ontem' ? clSomaDias(clHoje(), -1) : clHoje(); window.__clMes = window.__clDia.slice(0,7);
           currentPage = 'checklists'; renderApp(); window.scrollTo(0,0); return;
         }
-        if(go==='motoboys' || go==='producao'){ window.__voltarMeuDia = false; currentPage = go; renderApp(); window.scrollTo(0,0); return; }
+        if(go==='motoboys' || go==='producao' || go==='controles'){ if(go==='controles') window.__ctUnit = unit; window.__voltarMeuDia = false; currentPage = go; renderApp(); window.scrollTo(0,0); return; }
         var tile = main.querySelector('[data-atalho="' + go + '"]'); if(tile) tile.click();
       };
     });
+  }
+
+  // ============ CONTROLES SANITÁRIOS ============
+  // Digital das planilhas de papel (Monitorar): temperatura de equipamentos e alimentos,
+  // recebimento de mercadorias, troca do óleo da fritadeira e limpeza mensal.
+  var CT_ABAS = [
+    {id:'equip', label:'Equipamentos'},
+    {id:'alim', label:'Alimentos'},
+    {id:'receb', label:'Recebimento'},
+    {id:'oleo', label:'Óleo'},
+    {id:'limpeza', label:'Limpeza'}
+  ];
+  var CT_PADRAO = {
+    equip:[{id:'e1',nome:'Geladeira 1',tipo:'gel'},{id:'e2',nome:'Geladeira 2',tipo:'gel'},{id:'e3',nome:'Geladeira 3',tipo:'gel'},{id:'e4',nome:'Geladeira 4',tipo:'gel'},{id:'e5',nome:'Freezer 1',tipo:'fre'},{id:'e6',nome:'Freezer 2',tipo:'fre'},{id:'e7',nome:'Freezer 3',tipo:'fre'},{id:'e8',nome:'Estufa',tipo:'est'}],
+    limpeza:['Piso','Ralo','Parede','Portas','Interruptor','Teto','Luminárias','Janelas / vidros','Bancadas','Prateleiras','Geladeira 1','Geladeira 2','Geladeira 3','Geladeira 4','Freezer 1','Freezer 2','Freezer 3','Lixeiras','Masseira','Forno'],
+    fritadeiras:['Fritadeira 1'],
+    setores:['Cozinha','Salão','Expedição'],
+    refResfriado:7, refCongelado:-12
+  };
+  var CT_TIPOS = {gel:'Geladeira (até 4°C)', fre:'Freezer (−18 a −5°C)', est:'Estufa (acima de 60°C)'};
+  function ctEquipOk(tipo, t){
+    if(tipo==='gel') return t<=4;
+    if(tipo==='fre') return t<=-5; // mais frio que -18 também está bom
+    if(tipo==='est') return t>60;
+    return true;
+  }
+  function ctPadraoTxt(tipo){ return tipo==='gel' ? 'até 4°C' : (tipo==='fre' ? '−18 a −5°C' : 'acima de 60°C'); }
+  function ctNum(v){ var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+  function ctMes(iso){ return iso.slice(0,7); }
+  function ctQuem(){ return user.nome || labelRole(user.role); }
+  function ctId(){ return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2,5); }
+  function ctDiasDoMes(mes){ var p = mes.split('-'); return new Date(+p[0], +p[1], 0).getDate(); }
+  async function ctConfig(unit){
+    var c = await getData('controles-config-' + unit, null);
+    if(!c || Array.isArray(c)) c = {};
+    var out = JSON.parse(JSON.stringify(CT_PADRAO));
+    Object.keys(c).forEach(function(k){ if(c[k]!==undefined && c[k]!==null) out[k] = c[k]; });
+    return out;
+  }
+  async function ctLer(chave){ return await getDataFresh(chave, []).catch(function(){ return getData(chave, []); }); }
+  async function ctSalvarItens(chave, itens){
+    var all = await getDataFresh(chave, []);
+    itens.forEach(function(it){ var i = all.findIndex(function(x){ return x.id===it.id; }); if(i>-1) all[i] = it; else all.push(it); });
+    if(!(await setData(chave, all))) throw new Error('falha');
+  }
+  async function ctRemover(chave, id){
+    var all = await getDataFresh(chave, []);
+    all = all.filter(function(x){ return x.id!==id; });
+    if(!(await setData(chave, all))) throw new Error('falha');
+  }
+  function ctNavMes(mes, n){ var p = mes.split('-'); var d = new Date(+p[0], +p[1]-1+n, 1); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
+  var CT_MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  function ctMesTxt(mes){ var p = mes.split('-'); return CT_MESES[+p[1]-1] + ' ' + p[0]; }
+
+  async function renderControles(main){
+    var admin = isAdmin();
+    var canPickUnit = user.role==='dono';
+    var unit = canPickUnit ? (window.__ctUnit || 'unidade1') : (user.unit || 'unidade1');
+    var aba = window.__ctAba || 'equip';
+    var html = pageHead('Controles sanitários', 'Registros das planilhas de segurança dos alimentos');
+    if(canPickUnit){
+      html += '<div class="unit-toggle" style="margin-bottom:12px; width:fit-content;">' + UNITS.map(function(u){ return '<button data-ct-unit="' + u.id + '" class="' + (unit===u.id?'active':'') + '">' + u.label + '</button>'; }).join('') + '</div>';
+    }
+    html += '<div class="cl-tabs">' + CT_ABAS.map(function(a){ return '<button data-ct-aba="' + a.id + '" class="' + (aba===a.id?'active':'') + '">' + a.label + '</button>'; }).join('') + '</div>';
+    html += '<div id="ct-corpo"><div class="empty">Carregando…</div></div>';
+    main.innerHTML = html;
+    main.querySelectorAll('[data-ct-unit]').forEach(function(b){ b.onclick = function(){ window.__ctUnit = b.getAttribute('data-ct-unit'); renderControles(main); }; });
+    main.querySelectorAll('[data-ct-aba]').forEach(function(b){ b.onclick = function(){ window.__ctAba = b.getAttribute('data-ct-aba'); renderControles(main); }; });
+    var corpo = main.querySelector('#ct-corpo');
+    var ctx = {unit:unit, admin:admin, cfg:await ctConfig(unit), main:main};
+    try{
+      if(aba==='equip') await ctEquip(corpo, ctx);
+      else if(aba==='alim') await ctAlim(corpo, ctx);
+      else if(aba==='receb') await ctReceb(corpo, ctx);
+      else if(aba==='oleo') await ctOleo(corpo, ctx);
+      else await ctLimpeza(corpo, ctx);
+    }catch(e){ corpo.innerHTML = '<div class="empty">Não consegui carregar. Verifique a internet e tente de novo.</div>'; }
+  }
+
+  // conferência mensal (assinatura de quem conferiu)
+  async function ctConferencia(tipo, mes, unit, admin, rerender){
+    var chave = 'controles-conf-' + tipo + '-' + mes + '-' + unit;
+    var c = (await getData(chave, [])).find(function(x){ return x.id==='c'; });
+    var h = '<div class="ct-conf">';
+    if(c) h += 'Conferido por <b>' + escapeHtml(c.por) + '</b> em ' + escapeHtml(c.em);
+    else h += 'Mês ainda não conferido.';
+    if(admin) h += ' <button class="btn" id="ct-conf-btn" style="margin-left:8px;">' + (c ? 'Conferir de novo' : 'Marcar como conferido') + '</button>';
+    h += '</div>';
+    return {html:h, ligar:function(root){
+      var b = root.querySelector('#ct-conf-btn'); if(!b) return;
+      b.onclick = async function(){
+        try{ await ctSalvarItens(chave, [{id:'c', por:ctQuem(), em:new Date().toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'})}]); logAudit(unit, 'Conferiu controle sanitário', tipo + ' · ' + mes); }
+        catch(e){ showToast('Não consegui salvar.', 'error'); return; }
+        rerender();
+      };
+    }};
+  }
+
+  // ---------- Temperatura dos equipamentos ----------
+  async function ctEquip(corpo, ctx){
+    var S = window.__ctE || (window.__ctE = {data:clHoje(), turno:(new Date().getHours()<15 ? 'Dia' : 'Noite')});
+    var hoje = clHoje();
+    var data = S.data > hoje ? hoje : S.data;
+    var mes = ctMes(data);
+    var chave = 'controles-temp-equip-' + mes + '-' + ctx.unit;
+    var regs = await ctLer(chave);
+    var podeEditar = (data===hoje) || ctx.admin;
+    var h = '<div class="ct-bar"><label>Data<input type="date" id="ce-data" value="' + data + '" max="' + hoje + '"></label><div class="unit-toggle"><button data-ce-t="Dia" class="' + (S.turno==='Dia'?'active':'') + '">Dia</button><button data-ce-t="Noite" class="' + (S.turno==='Noite'?'active':'') + '">Noite</button></div></div>';
+    if(!podeEditar) h += '<div class="cl-aviso" style="margin-bottom:10px;">Só dono e gerente alteram dias passados.</div>';
+    h += '<div class="card ct-card"><div class="ct-sub">Padrão: geladeiras até 4°C · freezers de −18 a −5°C · estufa acima de 60°C</div>';
+    ctx.cfg.equip.forEach(function(e){
+      var r = regs.find(function(x){ return x.id===data + '|' + S.turno + '|' + e.id; });
+      var bad = r && !ctEquipOk(e.tipo, r.temp);
+      h += '<div class="ct-row' + (bad ? ' bad' : (r ? ' ok' : '')) + '"><div class="ct-row-n"><b>' + escapeHtml(e.nome) + '</b><small>' + ctPadraoTxt(e.tipo) + (r ? ' · ' + escapeHtml(r.por||'') : '') + '</small></div>' +
+        '<div class="ct-row-i"><input type="number" step="0.1" inputmode="decimal" data-ce-eq="' + e.id + '" value="' + (r ? r.temp : '') + '"' + (podeEditar ? '' : ' disabled') + '><span>°C</span></div></div>';
+    });
+    if(podeEditar) h += '<button class="btn primary" id="ce-salvar" style="margin-top:12px; width:100%;">Salvar temperaturas</button>';
+    h += '</div>';
+    // histórico do mês
+    var chaves = {}; regs.forEach(function(r){ chaves[r.data + '|' + r.turno] = 1; });
+    var linhas = Object.keys(chaves).sort().reverse();
+    h += '<div class="ct-t">Registros de ' + ctMesTxt(mes) + '</div>';
+    if(!linhas.length) h += '<div class="empty">Nenhum registro neste mês.</div>';
+    else {
+      h += '<div class="table-scroll"><table class="ct-tab"><thead><tr><th>Dia</th>' + ctx.cfg.equip.map(function(e){ return '<th>' + escapeHtml(e.nome) + '</th>'; }).join('') + '</tr></thead><tbody>';
+      linhas.forEach(function(k){
+        var p = k.split('|');
+        h += '<tr><td>' + fmtDateBR(p[0]).slice(0,5) + ' ' + p[1] + '</td>' + ctx.cfg.equip.map(function(e){
+          var r = regs.find(function(x){ return x.id===k + '|' + e.id; });
+          return '<td class="' + (r ? (ctEquipOk(e.tipo, r.temp) ? '' : 'bad') : '') + '">' + (r ? r.temp : '·') + '</td>';
+        }).join('') + '</tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+    var conf = await ctConferencia('equip', mes, ctx.unit, ctx.admin, function(){ ctEquip(corpo, ctx); });
+    h += conf.html;
+    if(ctx.admin) h += '<button class="btn" id="ct-cfg" style="margin-top:12px;"><i class="ti ti-settings"></i> Configurar equipamentos</button>';
+    corpo.innerHTML = h;
+    conf.ligar(corpo);
+    corpo.querySelector('#ce-data').onchange = function(ev){ S.data = ev.target.value || hoje; ctEquip(corpo, ctx); };
+    corpo.querySelectorAll('[data-ce-t]').forEach(function(b){ b.onclick = function(){ S.turno = b.getAttribute('data-ce-t'); ctEquip(corpo, ctx); }; });
+    var sv = corpo.querySelector('#ce-salvar');
+    if(sv) sv.onclick = async function(){
+      var itens = [], fora = [];
+      corpo.querySelectorAll('[data-ce-eq]').forEach(function(inp){
+        var t = ctNum(inp.value); if(t===null) return;
+        var e = ctx.cfg.equip.find(function(x){ return x.id===inp.getAttribute('data-ce-eq'); });
+        itens.push({id:data + '|' + S.turno + '|' + e.id, data:data, turno:S.turno, equipId:e.id, temp:t, por:ctQuem(), em:new Date().toISOString()});
+        if(!ctEquipOk(e.tipo, t)) fora.push(e.nome + ' ' + t + '°C');
+      });
+      if(!itens.length){ showToast('Digite ao menos uma temperatura.', 'error'); return; }
+      try{ await ctSalvarItens(chave, itens); }catch(e){ showToast('Não consegui salvar. Tente de novo.', 'error'); return; }
+      if(fora.length){ showToast('Fora do padrão: ' + fora.join(', ') + '. Avise o líder.', 'error'); logAudit(ctx.unit, 'Temperatura fora do padrão', fora.join(', ') + ' · ' + data + ' ' + S.turno); }
+      else showToast('Temperaturas salvas.', 'success');
+      ctEquip(corpo, ctx);
+    };
+    var cf = corpo.querySelector('#ct-cfg'); if(cf) cf.onclick = function(){ ctConfigurar(ctx, function(){ renderControles(ctx.main); }); };
+  }
+
+  // ---------- Temperatura dos alimentos ----------
+  async function ctAlim(corpo, ctx){
+    var hoje = clHoje();
+    var mes = window.__ctMesA || ctMes(hoje);
+    var chave = 'controles-temp-alim-' + mes + '-' + ctx.unit;
+    var regs = await ctLer(chave);
+    var h = '<div class="card ct-card"><div class="ct-sub">Frios: abaixo de 10°C por até 4 h de exposição. Acima disso, repor o item (em menos de 2 h). Quentes: acima de 60°C.</div>' +
+      '<div class="ct-form"><label>Data<input type="date" id="ca-data" value="' + hoje + '" max="' + hoje + '"></label>' +
+      '<label>Turno<select id="ca-turno"><option>Dia</option><option>Noite</option></select></label>' +
+      '<label>Setor<input id="ca-setor" list="ca-setores" placeholder="Ex: Cozinha"><datalist id="ca-setores">' + ctx.cfg.setores.map(function(s){ return '<option value="' + escapeHtml(s) + '">'; }).join('') + '</datalist></label>' +
+      '<label>Alimento<input id="ca-alim" placeholder="Ex: Maionese"></label>' +
+      '<label>Tipo<select id="ca-tipo"><option value="frio">Frio (abaixo de 10°C)</option><option value="quente">Quente (acima de 60°C)</option></select></label>' +
+      '<label>Temperatura (°C)<input type="number" step="0.1" inputmode="decimal" id="ca-temp"></label>' +
+      '<label class="ct-wide">Ação tomada (se fora do padrão)<input id="ca-acao" placeholder="Ex: item reposto"></label></div>' +
+      '<button class="btn primary" id="ca-add" style="margin-top:10px; width:100%;">Registrar temperatura</button></div>';
+    h += '<div class="ct-bar"><button class="btn" data-ca-mes="-1">‹</button><b>' + ctMesTxt(mes) + '</b><button class="btn" data-ca-mes="1">›</button></div>';
+    if(!regs.length) h += '<div class="empty">Nenhum registro neste mês.</div>';
+    else {
+      h += '<div class="table-scroll"><table class="ct-tab"><thead><tr><th>Dia</th><th>Turno</th><th>Setor</th><th>Alimento</th><th>°C</th><th>Por</th><th></th></tr></thead><tbody>';
+      regs.slice().sort(function(a,b){ return (b.data + b.em).localeCompare(a.data + a.em); }).forEach(function(r){
+        var ok = r.tipo==='quente' ? r.temp>60 : r.temp<10;
+        h += '<tr><td>' + fmtDateBR(r.data).slice(0,5) + '</td><td>' + escapeHtml(r.turno) + '</td><td>' + escapeHtml(r.setor||'') + '</td><td>' + escapeHtml(r.alimento) + (r.acao ? '<small class="ct-small">Ação: ' + escapeHtml(r.acao) + '</small>' : '') + '</td><td class="' + (ok ? '' : 'bad') + '">' + r.temp + '</td><td>' + escapeHtml(r.por||'') + '</td><td>' + (ctx.admin ? '<button class="btn" data-ca-del="' + r.id + '">✕</button>' : '') + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+    var conf = await ctConferencia('alim', mes, ctx.unit, ctx.admin, function(){ ctAlim(corpo, ctx); });
+    h += conf.html;
+    corpo.innerHTML = h; conf.ligar(corpo);
+    corpo.querySelectorAll('[data-ca-mes]').forEach(function(b){ b.onclick = function(){ window.__ctMesA = ctNavMes(mes, +b.getAttribute('data-ca-mes')); ctAlim(corpo, ctx); }; });
+    corpo.querySelectorAll('[data-ca-del]').forEach(function(b){ b.onclick = async function(){ if(!(await showConfirm('Excluir este registro?', 'Excluir'))) return; try{ await ctRemover(chave, b.getAttribute('data-ca-del')); }catch(e){ showToast('Não consegui excluir.', 'error'); } ctAlim(corpo, ctx); }; });
+    corpo.querySelector('#ca-add').onclick = async function(){
+      var t = ctNum(corpo.querySelector('#ca-temp').value), al = corpo.querySelector('#ca-alim').value.trim();
+      if(!al || t===null){ showToast('Informe o alimento e a temperatura.', 'error'); return; }
+      var d = corpo.querySelector('#ca-data').value || hoje, tipo = corpo.querySelector('#ca-tipo').value;
+      var r = {id:ctId(), data:d, turno:corpo.querySelector('#ca-turno').value, setor:corpo.querySelector('#ca-setor').value.trim(), alimento:al, tipo:tipo, temp:t, acao:corpo.querySelector('#ca-acao').value.trim(), por:ctQuem(), em:new Date().toISOString()};
+      var ok = tipo==='quente' ? t>60 : t<10;
+      if(!ok && !r.acao){ showToast('Temperatura fora do padrão: escreva a ação tomada.', 'error'); return; }
+      try{ await ctSalvarItens('controles-temp-alim-' + ctMes(d) + '-' + ctx.unit, [r]); }catch(e){ showToast('Não consegui salvar.', 'error'); return; }
+      if(!ok) logAudit(ctx.unit, 'Temperatura de alimento fora do padrão', al + ' ' + t + '°C · ' + d);
+      showToast('Registrado.', 'success'); window.__ctMesA = ctMes(d); ctAlim(corpo, ctx);
+    };
+  }
+
+  // ---------- Recebimento de mercadorias (temperatura) ----------
+  async function ctReceb(corpo, ctx){
+    var hoje = clHoje();
+    var mes = window.__ctMesR || ctMes(hoje);
+    var chave = 'controles-receb-' + mes + '-' + ctx.unit;
+    var regs = await ctLer(chave);
+    var refR = ctx.cfg.refResfriado, refC = ctx.cfg.refCongelado;
+    var h = '<div class="card ct-card"><div class="ct-sub">Temperatura de referência: resfriado até ' + refR + '°C · congelado até ' + refC + '°C. Marque a forma de conservação conforme o pedido ou o rótulo.</div>' +
+      '<div class="ct-form"><label>Data<input type="date" id="cr-data" value="' + hoje + '" max="' + hoje + '"></label>' +
+      '<label>Produto<input id="cr-prod" placeholder="Ex: Frango"></label>' +
+      '<label>Fornecedor<input id="cr-forn"></label>' +
+      '<label>Temperatura (°C)<input type="number" step="0.1" inputmode="decimal" id="cr-temp"></label>' +
+      '<label>Conservação<select id="cr-cons"><option value="resfriado">Resfriado</option><option value="congelado">Congelado</option><option value="ambiente">Ambiente / seco</option></select></label>' +
+      '<label>Irregularidade?<select id="cr-irr"><option value="nao">Não</option><option value="sim">Sim</option></select></label>' +
+      '<label>Devolução?<select id="cr-dev"><option value="nao">Não</option><option value="sim">Sim</option></select></label>' +
+      '<label class="ct-wide">Se houve problema: não conformidade e ação corretiva<input id="cr-nc" placeholder="O que aconteceu e o que foi feito"></label></div>' +
+      '<button class="btn primary" id="cr-add" style="margin-top:10px; width:100%;">Registrar recebimento</button></div>';
+    h += '<div class="ct-bar"><button class="btn" data-cr-mes="-1">‹</button><b>' + ctMesTxt(mes) + '</b><button class="btn" data-cr-mes="1">›</button></div>';
+    if(!regs.length) h += '<div class="empty">Nenhum recebimento neste mês.</div>';
+    else {
+      h += '<div class="table-scroll"><table class="ct-tab"><thead><tr><th>Data</th><th>Produto</th><th>Fornecedor</th><th>°C</th><th>Conserv.</th><th>Irreg.</th><th>Dev.</th><th>Por</th><th></th></tr></thead><tbody>';
+      regs.slice().sort(function(a,b){ return (b.data + b.em).localeCompare(a.data + a.em); }).forEach(function(r){
+        var ref = r.conserv==='resfriado' ? refR : (r.conserv==='congelado' ? refC : null);
+        var fora = ref!==null && r.temp!==null && r.temp>ref;
+        h += '<tr><td>' + fmtDateBR(r.data).slice(0,5) + '</td><td>' + escapeHtml(r.produto) + (r.nc ? '<small class="ct-small">' + escapeHtml(r.nc) + '</small>' : '') + '</td><td>' + escapeHtml(r.fornecedor||'') + '</td><td class="' + (fora ? 'bad' : '') + '">' + (r.temp===null ? '—' : r.temp) + '</td><td>' + escapeHtml(r.conserv) + '</td><td class="' + (r.irreg==='sim' ? 'bad' : '') + '">' + (r.irreg==='sim' ? 'Sim' : 'Não') + '</td><td>' + (r.devol==='sim' ? 'Sim' : 'Não') + '</td><td>' + escapeHtml(r.por||'') + '</td><td>' + (ctx.admin ? '<button class="btn" data-cr-del="' + r.id + '">✕</button>' : '') + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+    if(ctx.admin) h += '<button class="btn" id="ct-cfg" style="margin-top:12px;"><i class="ti ti-settings"></i> Configurar referências</button>';
+    corpo.innerHTML = h;
+    corpo.querySelectorAll('[data-cr-mes]').forEach(function(b){ b.onclick = function(){ window.__ctMesR = ctNavMes(mes, +b.getAttribute('data-cr-mes')); ctReceb(corpo, ctx); }; });
+    corpo.querySelectorAll('[data-cr-del]').forEach(function(b){ b.onclick = async function(){ if(!(await showConfirm('Excluir este registro?', 'Excluir'))) return; try{ await ctRemover(chave, b.getAttribute('data-cr-del')); }catch(e){ showToast('Não consegui excluir.', 'error'); } ctReceb(corpo, ctx); }; });
+    corpo.querySelector('#cr-add').onclick = async function(){
+      var prod = corpo.querySelector('#cr-prod').value.trim();
+      if(!prod){ showToast('Informe o produto.', 'error'); return; }
+      var cons = corpo.querySelector('#cr-cons').value, t = ctNum(corpo.querySelector('#cr-temp').value);
+      if((cons==='resfriado' || cons==='congelado') && t===null){ showToast('Informe a temperatura do produto.', 'error'); return; }
+      var d = corpo.querySelector('#cr-data').value || hoje;
+      var r = {id:ctId(), data:d, produto:prod, fornecedor:corpo.querySelector('#cr-forn').value.trim(), temp:t, conserv:cons, irreg:corpo.querySelector('#cr-irr').value, devol:corpo.querySelector('#cr-dev').value, nc:corpo.querySelector('#cr-nc').value.trim(), por:ctQuem(), em:new Date().toISOString()};
+      var ref = cons==='resfriado' ? refR : (cons==='congelado' ? refC : null);
+      var fora = ref!==null && t!==null && t>ref;
+      if((fora || r.irreg==='sim' || r.devol==='sim') && !r.nc){ showToast('Há problema no recebimento: escreva a não conformidade e a ação corretiva.', 'error'); return; }
+      try{ await ctSalvarItens('controles-receb-' + ctMes(d) + '-' + ctx.unit, [r]); }catch(e){ showToast('Não consegui salvar.', 'error'); return; }
+      if(fora || r.irreg==='sim') logAudit(ctx.unit, 'Recebimento com problema', prod + ' · ' + (r.fornecedor||'') + ' · ' + d);
+      showToast(fora ? 'Temperatura acima da referência. Registrado.' : 'Registrado.', fora ? 'error' : 'success');
+      window.__ctMesR = ctMes(d); ctReceb(corpo, ctx);
+    };
+    var cf = corpo.querySelector('#ct-cfg'); if(cf) cf.onclick = function(){ ctConfigurar(ctx, function(){ renderControles(ctx.main); }); };
+  }
+
+  // ---------- Troca do óleo da fritadeira ----------
+  async function ctOleo(corpo, ctx){
+    var hoje = clHoje(), ano = hoje.slice(0,4);
+    var chave = 'controles-oleo-' + ano + '-' + ctx.unit;
+    var regs = await ctLer(chave);
+    var ant = ctNavMes(hoje.slice(0,7), -1).slice(0,4);
+    var regsAnt = ant!==ano ? await ctLer('controles-oleo-' + ant + '-' + ctx.unit) : [];
+    var todos = regsAnt.concat(regs);
+    var h = '<div class="card ct-card"><div class="ct-sub">Trocar o óleo a cada 7 dias, ou antes se escurecer e esfumaçar. Nunca passar de 15 dias.</div>';
+    ctx.cfg.fritadeiras.forEach(function(f){
+      var ult = todos.filter(function(r){ return r.fritadeira===f; }).sort(function(a,b){ return b.data.localeCompare(a.data); })[0];
+      var dias = ult ? Math.round((new Date(hoje+'T12:00') - new Date(ult.data+'T12:00'))/86400000) : null;
+      var nv = dias===null ? 'warn' : (dias>=15 ? 'bad' : (dias>=7 ? 'warn' : 'ok'));
+      h += '<div class="ct-row ' + nv + '"><div class="ct-row-n"><b>' + escapeHtml(f) + '</b><small>' + (ult ? 'Última troca: ' + fmtDateBR(ult.data) + ' por ' + escapeHtml(ult.por||'—') : 'Nenhuma troca registrada') + '</small></div><div class="ct-dias">' + (dias===null ? '—' : dias + ' d') + '<small>' + (dias===null ? '' : (dias>=15 ? 'vencido' : (dias>=7 ? 'trocar' : 'ok'))) + '</small></div></div>';
+    });
+    h += '</div><div class="card ct-card"><div class="ct-t" style="margin-top:0;">Registrar troca</div><div class="ct-form"><label>Data<input type="date" id="co-data" value="' + hoje + '" max="' + hoje + '"></label>' +
+      '<label>Fritadeira<select id="co-fri">' + ctx.cfg.fritadeiras.map(function(f){ return '<option>' + escapeHtml(f) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Motivo<select id="co-mot"><option value="7 dias">Prazo de 7 dias</option><option value="escureceu">Óleo escureceu / esfumaçou</option></select></label>' +
+      '<label>Responsável<input id="co-por" value="' + escapeHtml(ctQuem()) + '"></label></div><button class="btn primary" id="co-add" style="margin-top:10px; width:100%;">Registrar troca de óleo</button></div>';
+    h += '<div class="ct-t">Trocas de ' + ano + '</div>';
+    if(!regs.length) h += '<div class="empty">Nenhuma troca registrada neste ano.</div>';
+    else {
+      h += '<div class="table-scroll"><table class="ct-tab"><thead><tr><th>Data</th><th>Fritadeira</th><th>Motivo</th><th>Responsável</th><th></th></tr></thead><tbody>';
+      regs.slice().sort(function(a,b){ return b.data.localeCompare(a.data); }).forEach(function(r){
+        h += '<tr><td>' + fmtDateBR(r.data) + '</td><td>' + escapeHtml(r.fritadeira) + '</td><td>' + escapeHtml(r.motivo||'') + '</td><td>' + escapeHtml(r.por||'') + '</td><td>' + (ctx.admin ? '<button class="btn" data-co-del="' + r.id + '">✕</button>' : '') + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+    if(ctx.admin) h += '<button class="btn" id="ct-cfg" style="margin-top:12px;"><i class="ti ti-settings"></i> Configurar fritadeiras</button>';
+    corpo.innerHTML = h;
+    corpo.querySelectorAll('[data-co-del]').forEach(function(b){ b.onclick = async function(){ if(!(await showConfirm('Excluir este registro?', 'Excluir'))) return; try{ await ctRemover(chave, b.getAttribute('data-co-del')); }catch(e){ showToast('Não consegui excluir.', 'error'); } ctOleo(corpo, ctx); }; });
+    corpo.querySelector('#co-add').onclick = async function(){
+      var d = corpo.querySelector('#co-data').value || hoje;
+      var r = {id:ctId(), data:d, fritadeira:corpo.querySelector('#co-fri').value, motivo:corpo.querySelector('#co-mot').value, por:corpo.querySelector('#co-por').value.trim() || ctQuem(), em:new Date().toISOString()};
+      try{ await ctSalvarItens('controles-oleo-' + d.slice(0,4) + '-' + ctx.unit, [r]); }catch(e){ showToast('Não consegui salvar.', 'error'); return; }
+      showToast('Troca registrada.', 'success'); ctOleo(corpo, ctx);
+    };
+    var cf = corpo.querySelector('#ct-cfg'); if(cf) cf.onclick = function(){ ctConfigurar(ctx, function(){ renderControles(ctx.main); }); };
+  }
+
+  // ---------- Limpeza mensal ----------
+  async function ctLimpeza(corpo, ctx){
+    var hoje = clHoje();
+    var S = window.__ctL || (window.__ctL = {dia:hoje});
+    var dia = S.dia > hoje ? hoje : S.dia;
+    var mes = ctMes(dia);
+    var chave = 'controles-limpeza-' + mes + '-' + ctx.unit;
+    var regs = await ctLer(chave);
+    var areas = ctx.cfg.limpeza;
+    var podeEditar = (dia===hoje) || ctx.admin;
+    var feitosDia = areas.filter(function(a, i){ return regs.find(function(r){ return r.id===dia + '|' + i; }); }).length;
+    var h = '<div class="ct-bar"><button class="btn" id="cl-ant">‹</button><div class="cl-nav-mid"><div class="cl-nav-dia" style="font-size:20px;">' + fmtDateBR(dia) + (dia===hoje ? ' · hoje' : '') + '</div><div class="cl-nav-data">' + feitosDia + ' de ' + areas.length + ' limpos</div></div><button class="btn" id="cl-prox"' + (dia>=hoje ? ' disabled' : '') + '>›</button></div>';
+    if(!podeEditar) h += '<div class="cl-aviso" style="margin-bottom:10px;">Só dono e gerente alteram dias passados.</div>';
+    h += '<div class="cl-bar" style="margin-bottom:12px;"><div class="cl-bar-fill" style="width:' + (areas.length ? Math.round(feitosDia/areas.length*100) : 0) + '%"></div></div><div class="ct-limp">';
+    areas.forEach(function(a, i){
+      var r = regs.find(function(x){ return x.id===dia + '|' + i; });
+      h += '<label class="ct-lp' + (r ? ' feito' : '') + '"><input type="checkbox" data-cl-a="' + i + '"' + (r ? ' checked' : '') + (podeEditar ? '' : ' disabled') + '><span>' + escapeHtml(a) + (r ? '<small>' + escapeHtml(r.por||'') + '</small>' : '') + '</span></label>';
+    });
+    h += '</div>';
+    // resumo do mês
+    var nd = ctDiasDoMes(mes);
+    h += '<div class="ct-t">Resumo de ' + ctMesTxt(mes) + '</div><div class="ct-cal">';
+    for(var d=1; d<=nd; d++){
+      var iso = mes + '-' + String(d).padStart(2,'0');
+      if(iso>hoje){ h += '<span class="ct-cd fut">' + d + '</span>'; continue; }
+      var n = areas.filter(function(a, i){ return regs.find(function(r){ return r.id===iso + '|' + i; }); }).length;
+      var cls = n===areas.length ? 'ok' : (n>0 ? 'warn' : 'bad');
+      h += '<button class="ct-cd ' + cls + (iso===dia ? ' sel' : '') + '" data-cl-d="' + iso + '">' + d + '</button>';
+    }
+    h += '</div>';
+    var conf = await ctConferencia('limpeza', mes, ctx.unit, ctx.admin, function(){ ctLimpeza(corpo, ctx); });
+    h += conf.html;
+    if(ctx.admin) h += '<button class="btn" id="ct-cfg" style="margin-top:12px;"><i class="ti ti-settings"></i> Configurar locais de limpeza</button>';
+    corpo.innerHTML = h; conf.ligar(corpo);
+    corpo.querySelector('#cl-ant').onclick = function(){ S.dia = clSomaDias(dia, -1); ctLimpeza(corpo, ctx); };
+    corpo.querySelector('#cl-prox').onclick = function(){ S.dia = clSomaDias(dia, 1); ctLimpeza(corpo, ctx); };
+    corpo.querySelectorAll('[data-cl-d]').forEach(function(b){ b.onclick = function(){ S.dia = b.getAttribute('data-cl-d'); ctLimpeza(corpo, ctx); }; });
+    corpo.querySelectorAll('[data-cl-a]').forEach(function(cb){
+      cb.onchange = async function(){
+        var i = +cb.getAttribute('data-cl-a'), id = dia + '|' + i;
+        cb.disabled = true;
+        try{
+          if(cb.checked) await ctSalvarItens(chave, [{id:id, data:dia, area:areas[i], por:ctQuem(), em:new Date().toISOString()}]);
+          else await ctRemover(chave, id);
+        }catch(e){ showToast('Não consegui salvar. Tente de novo.', 'error'); }
+        var y = window.scrollY; await ctLimpeza(corpo, ctx); window.scrollTo(0, y);
+      };
+    });
+    var cf = corpo.querySelector('#ct-cfg'); if(cf) cf.onclick = function(){ ctConfigurar(ctx, function(){ renderControles(ctx.main); }); };
+  }
+
+  // ---------- Configuração (dono e gerente) ----------
+  function ctConfigurar(ctx, depois){
+    var cfg = ctx.cfg;
+    var ov = document.createElement('div'); ov.className = 'form-modal-overlay';
+    ov.innerHTML = '<div class="form-modal-box"><div class="cl-run-title">Configurar controles · ' + labelUnit(ctx.unit) + '</div>' +
+      '<div class="form-field" style="margin-top:12px;"><label>Equipamentos (um por linha: nome | tipo). Tipos: gel, fre, est</label><textarea id="cf-eq" rows="9" class="grid-input wide" style="width:100%;">' + escapeHtml(cfg.equip.map(function(e){ return e.nome + ' | ' + e.tipo; }).join('\n')) + '</textarea><div class="cl-card-sub">gel = geladeira (até 4°C) · fre = freezer (−18 a −5°C) · est = estufa (acima de 60°C). Máximo de 9 equipamentos no papel; aqui não há limite.</div></div>' +
+      '<div class="form-field" style="margin-top:10px;"><label>Locais da limpeza (um por linha)</label><textarea id="cf-lp" rows="8" class="grid-input wide" style="width:100%;">' + escapeHtml(cfg.limpeza.join('\n')) + '</textarea></div>' +
+      '<div class="form-field" style="margin-top:10px;"><label>Fritadeiras (uma por linha)</label><textarea id="cf-fr" rows="3" class="grid-input wide" style="width:100%;">' + escapeHtml(cfg.fritadeiras.join('\n')) + '</textarea></div>' +
+      '<div class="form-field" style="margin-top:10px;"><label>Setores (um por linha)</label><textarea id="cf-st" rows="3" class="grid-input wide" style="width:100%;">' + escapeHtml(cfg.setores.join('\n')) + '</textarea></div>' +
+      '<div class="cl-e-grid"><div class="form-field"><label>Recebimento: resfriado até (°C)</label><input type="number" step="0.1" id="cf-rr" class="grid-input wide" style="width:100%;" value="' + cfg.refResfriado + '"></div><div class="form-field"><label>Recebimento: congelado até (°C)</label><input type="number" step="0.1" id="cf-rc" class="grid-input wide" style="width:100%;" value="' + cfg.refCongelado + '"></div></div>' +
+      '<div class="cl-card-sub" style="margin-top:8px;">Atenção: mudar o nome de um local da limpeza não perde o histórico. Mudar a ordem ou apagar um local muda a leitura dos registros antigos desse mês.</div>' +
+      '<div class="cl-run-acoes"><button class="btn" id="cf-cancel">Cancelar</button><button class="btn primary" id="cf-salvar">Salvar</button></div></div>';
+    document.body.appendChild(ov);
+    function linhas(id){ return ov.querySelector(id).value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean); }
+    ov.querySelector('#cf-cancel').onclick = function(){ ov.remove(); };
+    ov.onclick = function(ev){ if(ev.target===ov) ov.remove(); };
+    ov.querySelector('#cf-salvar').onclick = async function(){
+      var equip = linhas('#cf-eq').map(function(l, i){
+        var p = l.split('|'); var nome = p[0].trim(); var tipo = (p[1]||'gel').trim().toLowerCase();
+        if(!CT_TIPOS[tipo]) tipo = 'gel';
+        var antigo = cfg.equip.find(function(e){ return e.nome===nome; });
+        return {id: antigo ? antigo.id : ctId(), nome:nome, tipo:tipo};
+      });
+      var novo = {equip:equip, limpeza:linhas('#cf-lp'), fritadeiras:linhas('#cf-fr'), setores:linhas('#cf-st'), refResfriado:ctNum(ov.querySelector('#cf-rr').value), refCongelado:ctNum(ov.querySelector('#cf-rc').value)};
+      if(!novo.equip.length || !novo.limpeza.length || !novo.fritadeiras.length){ showToast('Preencha equipamentos, locais da limpeza e fritadeiras.', 'error'); return; }
+      if(novo.refResfriado===null) novo.refResfriado = 7; if(novo.refCongelado===null) novo.refCongelado = -12;
+      if(!(await setData('controles-config-' + ctx.unit, novo))){ showToast('Não consegui salvar.', 'error'); return; }
+      logAudit(ctx.unit, 'Configurou controles sanitários', '');
+      ov.remove(); depois();
+    };
+  }
+
+  // Resumo para o painel de controle e o Meu dia
+  async function ctResumo(unit){
+    var hoje = clHoje(), mes = ctMes(hoje);
+    var cfg = await ctConfig(unit);
+    var res = await Promise.all([
+      getDataFresh('controles-temp-equip-' + mes + '-' + unit, []).catch(function(){ return []; }),
+      getDataFresh('controles-limpeza-' + mes + '-' + unit, []).catch(function(){ return []; }),
+      getDataFresh('controles-oleo-' + hoje.slice(0,4) + '-' + unit, []).catch(function(){ return []; }),
+      getDataFresh('controles-oleo-' + String(+hoje.slice(0,4)-1) + '-' + unit, []).catch(function(){ return []; })
+    ]);
+    var eq = res[0].filter(function(r){ return r.data===hoje; });
+    var turnos = {}; eq.forEach(function(r){ turnos[r.turno] = 1; });
+    var foraPadrao = eq.filter(function(r){ var e = cfg.equip.find(function(x){ return x.id===r.equipId; }); return e && !ctEquipOk(e.tipo, r.temp); }).length;
+    var limp = cfg.limpeza.filter(function(a, i){ return res[1].find(function(r){ return r.id===hoje + '|' + i; }); }).length;
+    var oleo = res[2].concat(res[3]);
+    var maxDias = -1, semTroca = false;
+    cfg.fritadeiras.forEach(function(f){
+      var u = oleo.filter(function(r){ return r.fritadeira===f; }).sort(function(a,b){ return b.data.localeCompare(a.data); })[0];
+      if(!u){ semTroca = true; return; }
+      var d = Math.round((new Date(hoje+'T12:00') - new Date(u.data+'T12:00'))/86400000); if(d>maxDias) maxDias = d;
+    });
+    return {turnosEquip:Object.keys(turnos).length, foraPadrao:foraPadrao, limpFeitos:limp, limpTotal:cfg.limpeza.length, oleoDias:maxDias, oleoSem:semTroca};
   }
 
   // ============ AVALIAÇÕES (supervisor avalia; dono/gerente acompanham) ============
@@ -6861,7 +7297,7 @@
       'motoboys-turno-status','motoboys-turno-removidos','caixa-fechamento','caixa-fechamento-status','conteudo','nav-permissions','avaliacoes',
       'colaboradores-avaliacao','insumos-cadastro','insumos-nomes','insumos-precos','checklist-status','audit-log','users-list',
       'pedidos-folga','atestados-colaborador','sugestoes-ideias','sugestoes-compras','whatsapp-contatos','cargos-personalizados','producao-diaria',
-      'producao-diaria-fixas','producao-diaria-removidos','bebidas-cadastro','bebidas-fechamentos','bebidas-fechamento-status','recebimentos-anexos','checklists-categorias','checklists-modelos','producao-lote-cfg','producao-lote-feitos','producao-turno-cfg','desperdicio-registros','itens-alochefia','colab-fichas','colab-docs-registros'];
+      'producao-diaria-fixas','producao-diaria-removidos','bebidas-cadastro','bebidas-fechamentos','bebidas-fechamento-status','recebimentos-anexos','checklists-categorias','checklists-modelos','controles-config-unidade1','controles-config-unidade2','producao-lote-cfg','producao-lote-feitos','producao-turno-cfg','desperdicio-registros','itens-alochefia','colab-fichas','colab-docs-registros'];
 
     document.getElementById('limpar-rendimentos').onclick = async function(){
       var todosItens = await getConteudo();
