@@ -256,6 +256,68 @@
   .r3-assim{text-align:center; font-weight:700; color:var(--muted); margin:12px 0; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase;}
 
 
+  /* ---------- CHECKLISTS ---------- */
+  .cl-tabs{display:flex; gap:6px; margin-bottom:16px; background:var(--steel-soft); padding:4px; border-radius:12px; width:fit-content; max-width:100%;}
+  .cl-tabs button{border:none; background:transparent; padding:9px 16px; border-radius:9px; font-weight:700; font-size:13px; color:var(--ink-2);}
+  .cl-tabs button.active{background:var(--ink); color:#fff;}
+  .cl-nav{display:flex; align-items:center; gap:8px; margin-bottom:12px;}
+  .cl-nav-mid{flex:1; text-align:center;}
+  .cl-nav .btn,.cl-cal-head .btn{font-size:22px; line-height:1; padding:6px 16px;}
+  .cl-nav-dia{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:22px; text-transform:uppercase; line-height:1;}
+  .cl-nav-data{font-size:12.5px; color:var(--muted); margin-top:2px;}
+  .cl-prog{font-size:14px; margin:6px 0 12px;}
+  .cl-cal-box{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:14px;}
+  .cl-cal-box summary{cursor:pointer; font-weight:700; font-size:13px; padding:4px 0;}
+  .cl-cal-head{display:flex; justify-content:space-between; align-items:center; margin:10px 0;}
+  .cl-cal{display:grid; grid-template-columns:repeat(7,1fr); gap:5px;}
+  .cl-cal-h{text-align:center; font-size:10.5px; text-transform:uppercase; color:var(--muted); font-weight:700;}
+  .cl-cal-dia{border:1px solid var(--line); background:var(--paper); border-radius:8px; padding:9px 0; font-weight:600; font-size:13px; color:var(--ink-2);}
+  .cl-cal-dia.ok{background:#D8EFD6; border-color:#9CCB98;} .cl-cal-dia.warn{background:#FFF0C7; border-color:#E6C25A;} .cl-cal-dia.bad{background:#FBD9D0; border-color:#E59C88;}
+  .cl-cal-dia.hoje{outline:2px solid var(--ember);} .cl-cal-dia.sel{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .cl-cat{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; letter-spacing:.06em; text-transform:uppercase; margin:18px 0 8px; display:flex; align-items:center; gap:8px;}
+  .cl-cat-dot{width:14px; height:14px; border-radius:4px; border:1px solid rgba(0,0,0,.15);}
+  .cl-card{display:block; width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-left:8px solid var(--steel); border-radius:12px; padding:13px 14px; margin-bottom:10px; box-shadow:var(--shadow-sm); color:var(--ink);}
+  .cl-card.meu{box-shadow:0 0 0 2px var(--ember);}
+  .cl-card:active{transform:scale(.99);}
+  .cl-card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .cl-card-title{font-weight:700; font-size:14.5px; line-height:1.25;}
+  .cl-card-sub{font-size:12.5px; color:var(--muted); margin-top:4px;}
+  .cl-card-prog{font-size:11.5px; color:var(--muted); margin-top:4px;}
+  .cl-seu{color:var(--ember-dark); font-weight:700;}
+  .cl-bar{height:7px; background:var(--paper); border-radius:5px; overflow:hidden; margin-top:9px; border:1px solid var(--line);}
+  .cl-bar-fill{height:100%; background:var(--ember); transition:width .2s;}
+  .cl-badge{display:inline-block; font-size:11px; font-weight:700; padding:4px 9px; border-radius:20px; white-space:nowrap; flex-shrink:0;}
+  .cl-badge.ok{background:var(--ok-bg); color:var(--ok-txt);} .cl-badge.warn{background:#FFF0C7; color:#7A5A00;} .cl-badge.info{background:#DCEBFF; color:#1F4E8C;} .cl-badge.idle{background:var(--brass-bg); color:var(--brass);} .cl-badge.bad{background:var(--warn-bg); color:var(--warn-txt);}
+  .cl-run{max-width:620px;}
+  .cl-run-head{display:flex; justify-content:space-between; gap:10px; align-items:flex-start;}
+  .cl-run-title{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:24px; text-transform:uppercase; line-height:1.05;}
+  .cl-run-desc{font-size:12.5px; color:var(--muted); margin-top:8px;}
+  .cl-aviso{background:#FFF0C7; color:#7A5A00; border-radius:8px; padding:8px 10px; font-size:12.5px; margin-top:10px;}
+  .cl-itens{margin-top:10px; display:flex; flex-direction:column; gap:8px;}
+  .cl-item{display:flex; gap:12px; align-items:flex-start; border:1px solid var(--line); background:var(--paper); border-radius:12px; padding:12px; cursor:pointer;}
+  .cl-item.feito{background:#E9F5E7; border-color:#B7DBB3;}
+  .cl-item input{width:24px; height:24px; flex-shrink:0; margin-top:1px; accent-color:var(--ember);}
+  .cl-item-txt{display:flex; flex-direction:column; gap:4px; font-size:14px; line-height:1.35;}
+  .cl-item.feito .cl-item-txt > span:first-child{text-decoration:line-through; color:var(--muted);}
+  .cl-instr{font-size:12px; color:var(--brass);} .cl-quem{font-size:11px; color:var(--ok-txt); font-weight:600;}
+  .cl-run-acoes{display:flex; gap:8px; justify-content:flex-end; margin-top:16px; flex-wrap:wrap;}
+  .cl-ger-acoes{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;}
+  .cl-ger-card{margin-bottom:10px; padding:14px 16px;} .cl-ger-card.inativo{opacity:.6;}
+  .cl-ger-meta{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--ink-2); margin-top:8px;}
+  .cl-ger-botoes{display:flex; gap:8px; margin-top:10px;}
+  .cl-e-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;}
+  @media (max-width:520px){ .cl-e-grid{grid-template-columns:1fr;} }
+  .cl-dias{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;}
+  .cl-dia-btn{border:1px solid var(--line); background:var(--paper); border-radius:20px; padding:8px 13px; font-weight:700; font-size:12.5px; text-transform:uppercase;}
+  .cl-dia-btn.on{background:var(--ember); border-color:var(--ember); color:#fff;}
+  .cl-e-item{border:1px solid var(--line); border-radius:10px; padding:8px; margin-bottom:8px; background:var(--paper);}
+  .cl-e-item-top{display:flex; gap:6px; align-items:center;}
+  .cl-e-n{font-weight:800; width:22px; text-align:center; color:var(--muted);}
+  .cl-e-item .btn{padding:7px 9px;}
+  .cl-ativo{display:flex; gap:8px; align-items:center; margin-top:14px; font-size:13px; font-weight:600;}
+  .cl-cat-row{display:flex; gap:8px; align-items:center; margin-bottom:8px;}
+  .cl-cat-row input[type=color]{width:42px; height:38px; border:1px solid var(--line); border-radius:8px; padding:2px; background:var(--paper);}
+
   .toast{position:fixed; bottom:calc(20px + env(safe-area-inset-bottom)); right:20px; z-index:10001; background:var(--ink); color:#fff; padding:12px 16px; border-radius:9px; font-size:13px; font-weight:500; box-shadow:var(--shadow-lg); opacity:0; transform:translateY(10px); transition:opacity .25s, transform .25s; z-index:9999; max-width:300px; line-height:1.4;}
   .toast.show{opacity:1; transform:translateY(0);}
   .toast.error{background:var(--ember-dark);}
@@ -352,7 +414,7 @@
     {id:'documentos', label:'Documentos', icon:'ti-folder', roles:['dono','gerente']},
     {id:'conteudo', label:'Receitas & Processos', icon:'ti-book-2', roles:['dono','gerente','supervisor','equipe','caixa']},
     {id:'regra-tres', label:'Regra de três', icon:'ti-calculator', roles:['dono','gerente','supervisor','equipe','caixa']},
-    // {id:'checklists', label:'Checklists', icon:'ti-checkbox', roles:['dono','gerente','supervisor','equipe']}, // desativado a pedido — reative removendo o comentário
+    {id:'checklists', label:'Checklists', icon:'ti-checkbox', roles:['dono','gerente','supervisor','equipe','caixa']},
     // {id:'area-colaborador', label:'Área do Colaborador', icon:'ti-user-heart', roles:['dono','gerente','supervisor','equipe','caixa']}, // desativado a pedido — reative removendo o comentário
     // {id:'avaliacoes', label:'Avaliações', icon:'ti-star', roles:['dono','gerente','supervisor']}, // desativado a pedido — reative removendo o comentário
     {id:'auditoria', label:'Auditoria', icon:'ti-history', roles:['dono','gerente']},
@@ -642,7 +704,7 @@
   function labelUnit(id){ var u = UNITS.find(function(x){return x.id===id;}); return u ? u.label : 'Todas as unidades'; }
   function labelRole(id){ return ROLES.find(function(r){return r.id===id;}).label; }
   function money(v){ return 'R$ ' + (Math.round((v||0)*100)/100).toFixed(2).replace('.',','); }
-  function todayISO(){ return new Date().toISOString().slice(0,10); }
+  function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
   function isoDate(d){ return d.toISOString().slice(0,10); }
   function weekDefaultRange(){
     var now = new Date();
@@ -909,7 +971,7 @@
 
     // barra inferior (celular): 4 atalhos + Menu
     var acessiveis = NAV.filter(hasNavAccess);
-    var prefer = ['dashboard','recebimentos','desperdicio','conteudo','motoboys'];
+    var prefer = ['dashboard','checklists','recebimentos','desperdicio','conteudo','motoboys'];
     var fav = [];
     prefer.forEach(function(id){ var n = acessiveis.find(function(x){ return x.id===id; }); if(n && fav.length<4) fav.push(n); });
     acessiveis.forEach(function(n){ if(fav.length<4 && fav.indexOf(n)<0) fav.push(n); });
@@ -959,7 +1021,7 @@
     else if(currentPage === 'documentos') await renderDocumentos(main);
     else if(currentPage === 'conteudo') await renderConteudo(main);
     else if(currentPage === 'regra-tres') await renderRegraTres(main);
-    // else if(currentPage === 'checklists') await renderChecklists(main); // desativado a pedido
+    else if(currentPage === 'checklists') await renderChecklists(main);
     // else if(currentPage === 'area-colaborador') await renderAreaColaborador(main); // desativado a pedido
     // else if(currentPage === 'avaliacoes') await renderAvaliacoes(main); // desativado a pedido
     else if(currentPage === 'auditoria') await renderAuditoria(main);
@@ -1025,6 +1087,8 @@
     var ehDono = user.role==='dono';
     var verU1 = ehDono || user.unit==='unidade1';
     var verU2 = ehDono || user.unit==='unidade2';
+    var clU1 = verU1 ? await clResumoHoje('unidade1') : null;
+    var clU2 = verU2 ? await clResumoHoje('unidade2') : null;
     var meuLocalDesp = (user.unit==='unidade2') ? 'boqueirao' : 'unidade1';
     var html = pageHead('Visão geral', ehDono ? 'Comparativo entre as duas unidades' : labelUnit(user.unit));
 
@@ -1038,6 +1102,8 @@
         '<span class="t-num">' + valor + '</span>' +
       '</button>';
     }
+    if(clU1 && clU1.total) html += atalhoTile('checklists-unidade1', 'Checklists de hoje · ' + labelUnit('unidade1') + ' (concluídos)', clU1.feitos + ' / ' + clU1.total);
+    if(clU2 && clU2.total) html += atalhoTile('checklists-unidade2', 'Checklists de hoje · ' + labelUnit('unidade2') + ' (concluídos)', clU2.feitos + ' / ' + clU2.total);
     if(verU1) html += atalhoTile('recebimentos-unidade1', 'Recebimentos pendentes · ' + labelUnit('unidade1'), pendRcU1);
     if(verU2) html += atalhoTile('recebimentos-unidade2', 'Recebimentos pendentes · ' + labelUnit('unidade2'), pendRcU2);
     if(verU1) html += atalhoTile('rendimento-unidade1', 'Rendimento · ' + labelUnit('unidade1') + ' (hoje / semana)', rendHojeU1 + ' / ' + rendSemanaU1);
@@ -1066,7 +1132,8 @@
     main.querySelectorAll('[data-atalho]').forEach(function(btn){
       btn.onclick = function(){
         var key = btn.getAttribute('data-atalho');
-        if(key==='recebimentos-unidade1'){ window.__rcUnit='unidade1'; currentPage='recebimentos'; renderApp(); }
+        if(key.indexOf('checklists-')===0){ window.__clUnit = key.slice('checklists-'.length); window.__clAba='dia'; window.__clDia = clHoje(); window.__clMes = clHoje().slice(0,7); currentPage='checklists'; renderApp(); }
+        else if(key==='recebimentos-unidade1'){ window.__rcUnit='unidade1'; currentPage='recebimentos'; renderApp(); }
         else if(key==='recebimentos-unidade2'){ window.__rcUnit='unidade2'; currentPage='recebimentos'; renderApp(); }
         else if(key==='rendimento-unidade1'){ window.__rendUnit='unidade1'; window.__ctTab='rendimento'; currentPage='conteudo'; renderApp(); }
         else if(key==='rendimento-unidade2'){ window.__rendUnit='unidade2'; window.__ctTab='rendimento'; currentPage='conteudo'; renderApp(); }
@@ -4582,45 +4649,443 @@
   }
 
 
+  var CL_SEED_CATS = [{"id": "c512", "titulo": "TURNO DIA", "cor": "#E5CCFF"}, {"id": "c513", "titulo": "TURNO NOITE", "cor": "#CCFFDD"}, {"id": "c514", "titulo": "SALÃO", "cor": "#EFDFDA"}, {"id": "c565", "titulo": "GERENCIA", "cor": "#CCE5FF"}, {"id": "c0", "titulo": "SEM CATEGORIA", "cor": "#CCCCCC"}];
+  var CL_SEED_MODELOS = [{"id": "cl3919", "unit": "unidade1", "titulo": "LÍDER COZINHA DIA — INICIAL", "descricao": "Abertura do turno do dia. Conferente: Ailon.", "categoriaId": "c512", "responsavel": "MATHEUS", "conferente": "Ailon", "recorrencia": {"tipo": "diaria", "dias": []}, "hora": 10, "ativo": true, "itens": [{"id": "i1", "titulo": "Loja aberta (gás, coifa, KDS, Saipos e iFood). Conferi e assinei as folhas de abertura das 3 linhas da cozinha.", "instrucao": ""}, {"id": "i2", "titulo": "Conferi e assinei a folha de abertura das praças.", "instrucao": ""}, {"id": "i3", "titulo": "Reunião rápida: quem fica em cada posto e o ponto de atenção da semana.", "instrucao": ""}, {"id": "i4", "titulo": "Abrir o portal do iFood no notebook, no Chrome.", "instrucao": ""}]}, {"id": "cl4091", "unit": "unidade1", "titulo": "LÍDER COZINHA DIA — FINAL", "descricao": "Fechamento do turno do dia. Conferente: Ailon.", "categoriaId": "c512", "responsavel": "MATHEUS", "conferente": "Ailon", "recorrencia": {"tipo": "diaria", "dias": []}, "hora": 17, "ativo": true, "itens": [{"id": "i1", "titulo": "Recebi as mercadorias e conferi a nota (quantidade, peso e validade). Nota entregue ao Ailon.", "instrucao": ""}, {"id": "i2", "titulo": "Planilhas da Monitorar do turno conferidas.", "instrucao": ""}, {"id": "i3", "titulo": "Passagem para o Daniel, conversa presencial: postos limpos e repostos, o que falta, o que deu problema e as prioridades da noite.", "instrucao": ""}, {"id": "i4", "titulo": "Só no sábado: contagem do estoque fechado junto com o Ailon.", "instrucao": ""}]}, {"id": "cl3920", "unit": "unidade1", "titulo": "LÍDER COZINHA NOITE — INICIAL", "descricao": "Abertura do turno da noite. Conferente: Ailon.", "categoriaId": "c513", "responsavel": "DANIEL", "conferente": "Ailon", "recorrencia": {"tipo": "diaria", "dias": []}, "hora": 18, "ativo": true, "itens": [{"id": "i1", "titulo": "Passagem com o Matheus feita e mensagem do Adryan lida no grupo Liderança.", "instrucao": ""}, {"id": "i2", "titulo": "Conferi e assinei as folhas de abertura das 3 linhas da cozinha.", "instrucao": ""}, {"id": "i3", "titulo": "Funções e intervalos definidos.", "instrucao": ""}]}, {"id": "cl4092", "unit": "unidade1", "titulo": "LÍDER COZINHA NOITE — FINAL", "descricao": "Fechamento do turno da noite. Conferente: Ailon.", "categoriaId": "c513", "responsavel": "DANIEL", "conferente": "Ailon", "recorrencia": {"tipo": "diaria", "dias": []}, "hora": 21, "ativo": true, "itens": [{"id": "i1", "titulo": "Planilhas da Monitorar do turno conferidas.", "instrucao": ""}, {"id": "i2", "titulo": "Conferi e assinei a folha de fechamento da cozinha: fritadeiras desligadas, gás fechado, geladeiras fechadas.", "instrucao": ""}, {"id": "i3", "titulo": "Insumos descongelando, conforme a mensagem do Adryan.", "instrucao": ""}, {"id": "i4", "titulo": "Lista de compras da linha feita (pão, vina, hortifrúti, embalagens), junto com a do Adryan.", "instrucao": ""}, {"id": "i5", "titulo": "Desperdício do dia lançado.", "instrucao": ""}, {"id": "i6", "titulo": "Só no sábado: contagem do estoque aberto junto com o Ailon.", "instrucao": ""}]}, {"id": "cl3922", "unit": "unidade1", "titulo": "LÍDER SALÃO E DELIVERY — INICIAL", "descricao": "Abertura do salão e do despacho. Conferente: Ailon.", "categoriaId": "c514", "responsavel": "Mariana Marques", "conferente": "Ailon", "recorrencia": {"tipo": "diaria", "dias": []}, "hora": 18, "ativo": true, "itens": [{"id": "i1", "titulo": "Conferi e assinei as folhas de abertura do salão e do despacho.", "instrucao": ""}, {"id": "i2", "titulo": "Tempo dos iFoods ajustado e tablets ligados.", "instrucao": ""}, {"id": "i3", "titulo": "Escala de motoboys da noite confirmada com o Ailon.", "instrucao": ""}, {"id": "i4", "titulo": "Cardápio conferido nos canais: item em falta pausado.", "instrucao": ""}]}, {"id": "cl4094", "unit": "unidade1", "titulo": "LÍDER SALÃO E DELIVERY — FINAL", "descricao": "Fechamento do salão e do delivery. Conferente: Ailon.", "categoriaId": "c514", "responsavel": "Mariana Marques", "conferente": "Ailon", "recorrencia": {"tipo": "diaria", "dias": []}, "hora": 21, "ativo": true, "itens": [{"id": "i1", "titulo": "Todos os chamados respondidos. Nenhum aberto ao fim do turno.", "instrucao": ""}, {"id": "i2", "titulo": "Caixa fechado e conferido com a planilha.", "instrucao": ""}, {"id": "i3", "titulo": "Motoboys fechados.", "instrucao": ""}, {"id": "i4", "titulo": "Conferi e assinei a folha de fechamento do despacho e do salão.", "instrucao": ""}, {"id": "i5", "titulo": "Lista de compras do salão feita.", "instrucao": ""}]}, {"id": "cl3923", "unit": "unidade1", "titulo": "GERENTE DIÁRIO", "descricao": "Conferência diária dos líderes, caixa, notas e padrão da loja. Conferente: Igor.", "categoriaId": "c565", "responsavel": "AILON", "conferente": "Igor", "recorrencia": {"tipo": "diaria", "dias": []}, "hora": 10, "ativo": true, "itens": [{"id": "i1", "titulo": "Os 4 líderes fecharam o checklist de ontem? Quem não fechou, conversa hoje", "instrucao": ""}, {"id": "i2", "titulo": "CONFERIDO CHEK POR TURNO, E POR SETOR E SE REALMENTE FEITO", "instrucao": ""}, {"id": "i3", "titulo": "Caixa e motoboys de ontem batem com a Saipos", "instrucao": ""}, {"id": "i4", "titulo": "DESPERDICIO FEITO PELO LIDER??", "instrucao": ""}, {"id": "i5", "titulo": "Notas recebidas ontem conferidas pelo Matheus e lançadas no Alô Chefia", "instrucao": ""}, {"id": "i6", "titulo": "Motoboys do dia definidos e lista enviada no grupo (para chamar extra se precisar)", "instrucao": ""}, {"id": "i7", "titulo": "Trello de responsabilidades atualizado", "instrucao": ""}, {"id": "i8", "titulo": "Listas de compras diárias dos líderes de cada setor recebidas e conferidas", "instrucao": ""}, {"id": "i9", "titulo": "Atestados e faltas de ontem registrados e arquivados na pasta do colaborador", "instrucao": ""}, {"id": "i10", "titulo": "Responder avaliações puladas pelo Claude", "instrucao": ""}]}, {"id": "cl3924", "unit": "unidade1", "titulo": "GERENTE SEGUNDA-FEIRA", "descricao": "Rotina semanal de segunda do gerente. Conferente: Igor.", "categoriaId": "c565", "responsavel": "AILON", "conferente": "Igor", "recorrencia": {"tipo": "semanal", "dias": [1]}, "hora": 11, "ativo": true, "itens": [{"id": "i1", "titulo": "Fechar os motoboys da semana", "instrucao": ""}, {"id": "i2", "titulo": "Finalizar as compras pela contagem de sábado", "instrucao": ""}, {"id": "i3", "titulo": "Reunião semanal com os líderes: cada um traz objetivo, resultado e o que vai fazer", "instrucao": ""}]}, {"id": "cl3925", "unit": "unidade1", "titulo": "GERENTE QUINTA-FEIRA", "descricao": "Rotina semanal de quinta do gerente. Conferente: Igor.", "categoriaId": "c565", "responsavel": "AILON", "conferente": "Igor", "recorrencia": {"tipo": "semanal", "dias": [4]}, "hora": 11, "ativo": true, "itens": [{"id": "i1", "titulo": "Conferir as compras para o fim de semana: nada pode faltar de sexta a domingo", "instrucao": ""}]}, {"id": "cl3926", "unit": "unidade1", "titulo": "GERENTE SÁBADO", "descricao": "Contagem semanal de estoque. Conferente: Igor.", "categoriaId": "c565", "responsavel": "AILON", "conferente": "Igor", "recorrencia": {"tipo": "semanal", "dias": [6]}, "hora": 11, "ativo": true, "itens": [{"id": "i1", "titulo": "Contagem do estoque fechado no turno do dia, junto com o Matheus", "instrucao": ""}, {"id": "i2", "titulo": "Contagem do estoque aberto no fim do turno da noite, junto com a equipe", "instrucao": ""}, {"id": "i3", "titulo": "Contagem lançada no Alô Chefia", "instrucao": ""}]}, {"id": "cl3946", "unit": "unidade1", "titulo": "VISITA TURNO DIA", "descricao": "Visita no pico do almoço. Fechar 3 vezes por semana, em dias variados. Conferente: Igor.", "categoriaId": "c565", "responsavel": "AILON", "conferente": "Igor", "recorrencia": {"tipo": "semanal", "dias": [1, 2, 3, 4, 5, 6]}, "hora": 11, "ativo": true, "itens": [{"id": "i1", "titulo": "Folhas das 3 linhas marcadas e assinadas, e o que está marcado foi feito de verdade", "instrucao": ""}, {"id": "i2", "titulo": "Fluxo no pico: pedidos saindo sem acumular, ninguém parado nem atropelado", "instrucao": ""}, {"id": "i3", "titulo": "KDS com baixa item a item e pedido pronto saindo rápido", "instrucao": ""}, {"id": "i4", "titulo": "Abri 1 pedido de cada linha antes de sair e conferi o padrão", "instrucao": ""}, {"id": "i5", "titulo": "O que encontrei de errado foi passado ao Matheus na hora", "instrucao": ""}]}, {"id": "cl3921", "unit": "unidade1", "titulo": "LÍDER DE PRODUÇÃO — INICIAL", "descricao": "Início do turno da produção. Conferente: Ailon.", "categoriaId": "c0", "responsavel": "ADRYAN", "conferente": "Ailon", "recorrencia": {"tipo": "diaria", "dias": []}, "hora": 9, "ativo": true, "itens": [{"id": "i1", "titulo": "Alinhei com o líder de cozinha do turno quem me ajuda na produção e em que horário.", "instrucao": ""}, {"id": "i2", "titulo": "Conferi o cronograma de produção do dia.", "instrucao": ""}, {"id": "i3", "titulo": "Conferi se as produções do dia anterior estão registradas no aplicativo central de gestão, com receita e rendimento.", "instrucao": ""}, {"id": "i4", "titulo": "Conferi se as produções do dia anterior estão lançadas no Alô Chefia e lancei o que faltava.", "instrucao": "Movimentações > Registrar Movimentações > Por ficha técnica > tipo Produção."}]}, {"id": "cl4093", "unit": "unidade1", "titulo": "LÍDER DE PRODUÇÃO — FINAL", "descricao": "Fim do turno da produção. Conferente: Ailon.", "categoriaId": "c0", "responsavel": "ADRYAN", "conferente": "Ailon", "recorrencia": {"tipo": "diaria", "dias": []}, "hora": 15, "ativo": true, "itens": [{"id": "i1", "titulo": "Produção do dia feita conforme o cronograma. Pendências anotadas na folha do cronograma.", "instrucao": ""}, {"id": "i2", "titulo": "Tudo etiquetado com data e guardado em PVPS. Câmara e estoque fechado organizados, nada no chão.", "instrucao": ""}, {"id": "i3", "titulo": "Equipamentos, utensílios e prateleiras da produção higienizados.", "instrucao": ""}, {"id": "i4", "titulo": "Planilhas da Monitorar, produção e limpeza conferidas.", "instrucao": ""}, {"id": "i5", "titulo": "Antes de sair: mandei no grupo Liderança o que descongelar e o que comprar.", "instrucao": ""}, {"id": "i6", "titulo": "Registrei todas as produções do dia no aplicativo central de gestão, com receita e rendimento.", "instrucao": ""}, {"id": "i7", "titulo": "Lancei no Alô Chefia todas as produções do dia, com os mesmos números do aplicativo central.", "instrucao": "Movimentações > Registrar Movimentações > Por ficha técnica > tipo Produção."}]}];
+
   // ============ CHECKLISTS ============
+  // Mesma ideia do Alô Chefia: modelos (por turno/função), execução diária, histórico.
+  // Chaves no banco: checklists-categorias, checklists-modelos (editáveis) e
+  // checklists-exec-<data>-<unidade> (um registro por checklist feito no dia).
+  var CL_DIAS = ['dom','seg','ter','qua','qui','sex','sáb'];
+  var CL_STATUS = {
+    concluida:     {label:'Concluída',         cls:'ok'},
+    parcial:       {label:'Parcial',           cls:'warn'},
+    andamento:     {label:'Em andamento',      cls:'info'},
+    aguardando:    {label:'Aguardando início', cls:'idle'},
+    nao_realizada: {label:'Não realizada',     cls:'bad'}
+  };
+  function clHoje(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function clSomaDias(iso, n){ var p = iso.split('-'); var d = new Date(+p[0], +p[1]-1, +p[2]+n); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function clDiaSemana(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1]-1, +p[2]).getDay(); }
+  function clNorm(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+  function clEhMeu(modelo){
+    var r = clNorm(modelo.responsavel), n = clNorm(user.nome);
+    if(!r || !n) return false;
+    return r===n || r.split(' ')[0]===n.split(' ')[0];
+  }
+  function clAcontece(m, iso){
+    if(m.ativo===false) return false;
+    if(m.desde && iso < m.desde) return false;
+    if(!m.recorrencia || m.recorrencia.tipo==='diaria') return true;
+    return (m.recorrencia.dias||[]).indexOf(clDiaSemana(iso)) > -1;
+  }
+  function clRecorrenciaTxt(m){
+    if(!m.recorrencia || m.recorrencia.tipo==='diaria') return 'Diária';
+    var dias = (m.recorrencia.dias||[]).slice().sort().map(function(d){ return CL_DIAS[d]; });
+    return 'Semanal (' + dias.join(' / ') + ')';
+  }
+  function clHoraTxt(h){ return (h===undefined||h===null||h==='') ? '' : (String(h).indexOf(':')>-1 ? h : String(h).padStart(2,'0') + ':00'); }
+  function clStatus(m, rec, iso){
+    var ids = {}; (m.itens||[]).forEach(function(i){ ids[i.id] = 1; });
+    var n = (m.itens||[]).length, feitos = 0;
+    if(rec && rec.itens){ Object.keys(rec.itens).forEach(function(k){ if(ids[k]) feitos++; }); }
+    var hoje = clHoje();
+    if(n>0 && feitos===n) return {k:'concluida', feitos:feitos, n:n};
+    if(feitos>0) return {k:(iso<hoje || (rec && rec.finalizadoEm)) ? 'parcial' : 'andamento', feitos:feitos, n:n};
+    if(iso<hoje) return {k:'nao_realizada', feitos:0, n:n};
+    return {k:(rec && rec.finalizadoEm) ? 'parcial' : 'aguardando', feitos:0, n:n};
+  }
+  function clBadge(k){ var s = CL_STATUS[k]; return '<span class="cl-badge ' + s.cls + '">' + s.label + '</span>'; }
+  function clChaveExec(iso, unit){ return 'checklists-exec-' + iso + '-' + unit; }
+
+  async function clCarregarBase(){
+    var cats = await getData('checklists-categorias', null);
+    var mods = await getData('checklists-modelos', null);
+    if(cats===null || mods===null){
+      cats = await getDataFresh('checklists-categorias', null); // confirma no banco antes de criar
+      mods = await getDataFresh('checklists-modelos', null);
+      if(cats===null){ cats = JSON.parse(JSON.stringify(CL_SEED_CATS)); await setData('checklists-categorias', cats); }
+      if(mods===null){ mods = JSON.parse(JSON.stringify(CL_SEED_MODELOS)); mods.forEach(function(m){ m.desde = clHoje(); }); await setData('checklists-modelos', mods); }
+    }
+    return {cats:cats, mods:mods};
+  }
+  // Resumo para a Visão geral: quantos checklists de hoje já estão concluídos.
+  async function clResumoHoje(unit){
+    try{
+      var base = await clCarregarBase();
+      var hoje = clHoje();
+      var mods = base.mods.filter(function(m){ return m.unit===unit && clAcontece(m, hoje); });
+      var execs = await getDataFresh(clChaveExec(hoje, unit), []);
+      var feitos = 0;
+      mods.forEach(function(m){
+        var rec = execs.find(function(e){ return e.id===m.id; });
+        if(clStatus(m, rec, hoje).k==='concluida') feitos++;
+      });
+      return {total:mods.length, feitos:feitos};
+    }catch(e){ return {total:0, feitos:0}; }
+  }
+
   async function renderChecklists(main){
-    var status = await getData('checklist-status', {});
-    var unitsToShow = user.role==='dono' ? UNITS.map(function(u){return u.id;}) : [user.unit];
+    var admin = isAdmin();
+    var canPickUnit = user.role==='dono';
+    var viewUnit = canPickUnit ? (window.__clUnit || 'unidade1') : (user.unit || 'unidade1');
+    window.__clUnit = viewUnit;
+    var aba = (admin && window.__clAba==='gerenciar') ? 'gerenciar' : 'dia';
+    var dia = window.__clDia || clHoje();
+    window.__clDia = dia;
+    var mesRef = window.__clMes || dia.slice(0,7);
 
-    var html = pageHead('Checklists', 'Operação e limpeza de equipamentos seguem no Alô Chefia');
+    var base;
+    try{ base = await clCarregarBase(); }
+    catch(e){ main.innerHTML = pageHead('Checklists', '') + '<div class="empty">Não consegui carregar os checklists. Verifique a internet e tente de novo.</div>'; return; }
+    var cats = base.cats;
+    var mods = base.mods.filter(function(m){ return m.unit===viewUnit; });
 
-    html += '<div class="card">';
-    html += '<div style="font-weight:600; font-size:14px;">Abrir checklists no Alô Chefia</div>';
-    html += '<div style="font-size:12.5px; color:var(--muted); margin-top:4px;">O detalhe de cada checklist continua na Alô Chefia. Aqui você só acompanha se o checklist do dia foi concluído.</div>';
-    html += '<div style="margin-top:14px;"><a class="btn primary" href="https://app.alochefia.com.br/login" target="_blank" rel="noopener">Abrir Alô Chefia <i class="ti ti-external-link" aria-hidden="true"></i></a></div>';
-    html += '</div>';
+    var html = pageHead('Checklists', 'Rotinas por turno e função, com conferência diária');
+    if(canPickUnit){
+      html += '<div class="unit-toggle" style="margin-bottom:14px; width:fit-content;">';
+      UNITS.forEach(function(u){ html += '<button data-cl-unit="' + u.id + '" class="' + (viewUnit===u.id?'active':'') + '">' + u.label + '</button>'; });
+      html += '</div>';
+    }
+    if(admin){
+      html += '<div class="cl-tabs"><button data-cl-aba="dia" class="' + (aba==='dia'?'active':'') + '">Visão diária</button><button data-cl-aba="gerenciar" class="' + (aba==='gerenciar'?'active':'') + '">Gerenciar checklists</button></div>';
+    }
 
-    html += '<div style="height:16px"></div>';
-
-    unitsToShow.forEach(function(uid){
-      var st = status[uid] || {};
-      var done = st.date===todayISO() && st.done;
-      html += '<div class="card" style="margin-bottom:12px;">';
-      html += '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">';
-      html += '<div><div style="font-weight:600; font-size:14px;">' + labelUnit(uid) + '</div><div style="font-size:12px; color:var(--muted);">Checklist do dia · ' + todayISO() + '</div></div>';
-      html += '<button class="toggle-pill ' + (done?'on':'off') + '" data-unit="' + uid + '"><i class="ti ' + (done?'ti-check':'ti-clock') + '" aria-hidden="true"></i> ' + (done?'Concluído hoje':'Pendente hoje') + '</button>';
-      html += '</div></div>';
-    });
+    if(aba==='dia') html += await clHtmlDia(mods, cats, viewUnit, dia, mesRef);
+    else html += clHtmlGerenciar(mods, cats, viewUnit);
 
     main.innerHTML = html;
 
-    main.querySelectorAll('.toggle-pill').forEach(function(btn){
-      btn.onclick = async function(){
-        var uid = btn.getAttribute('data-unit');
-        var st = await getData('checklist-status', {});
-        var cur = st[uid] || {};
-        var nowDone = !(cur.date===todayISO() && cur.done);
-        st[uid] = {date: todayISO(), done: nowDone};
-        var saved = await setData('checklist-status', st);
-        if(saved){ logAudit(uid, 'Alterou checklist do dia', nowDone ? 'Marcado concluído' : 'Marcado pendente'); }
-        renderChecklists(main);
-      };
+    main.querySelectorAll('[data-cl-unit]').forEach(function(b){ b.onclick = function(){ window.__clUnit = b.getAttribute('data-cl-unit'); renderChecklists(main); }; });
+    main.querySelectorAll('[data-cl-aba]').forEach(function(b){ b.onclick = function(){ window.__clAba = b.getAttribute('data-cl-aba'); renderChecklists(main); }; });
+
+    if(aba==='dia') clLigarDia(main, mods, cats, viewUnit, dia, admin);
+    else clLigarGerenciar(main, base, viewUnit);
+  }
+
+  // ---------- Visão diária ----------
+  async function clHtmlDia(mods, cats, unit, dia, mesRef){
+    var hoje = clHoje();
+    var execs = await getDataFresh(clChaveExec(dia, unit), []).catch(function(){ return getData(clChaveExec(dia, unit), []); });
+    var doDia = mods.filter(function(m){ return clAcontece(m, dia); });
+    var cont = {concluida:0, parcial:0, andamento:0, aguardando:0, nao_realizada:0};
+    var stat = {};
+    doDia.forEach(function(m){ var rec = execs.find(function(e){ return e.id===m.id; }); var s = clStatus(m, rec, dia); stat[m.id] = s; cont[s.k]++; });
+    var pend = cont.aguardando + cont.andamento;
+
+    var html = '';
+    // navegação do dia
+    var p = dia.split('-');
+    var nomeDia = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'][clDiaSemana(dia)];
+    html += '<div class="cl-nav"><button class="btn" data-cl-dia-ant aria-label="Dia anterior">‹</button>' +
+      '<div class="cl-nav-mid"><div class="cl-nav-dia">' + nomeDia + '</div><div class="cl-nav-data">' + fmtDateBR(dia) + (dia===hoje ? ' · hoje' : '') + '</div></div>' +
+      '<button class="btn" data-cl-dia-prox aria-label="Próximo dia">›</button>' +
+      (dia!==hoje ? '<button class="btn primary" data-cl-hoje>Hoje</button>' : '') + '</div>';
+    // mini calendário do mês
+    html += await clHtmlCalendario(mods, unit, mesRef, dia);
+    // contadores
+    html += '<div class="cl-prog">Progresso: <b>' + cont.concluida + ' de ' + doDia.length + '</b> checklists concluídos</div>';
+    html += '<div class="grid-4" style="margin-bottom:18px;">' +
+      statCard('Pendentes', pend, false) + statCard('Concluídos', cont.concluida, false) + statCard('Parciais', cont.parcial, false) + statCard('Não realizados', cont.nao_realizada, false) + '</div>';
+
+    if(doDia.length===0){ html += '<div class="empty">Nenhum checklist programado para este dia.' + (isAdmin() && mods.length===0 ? ' Use a aba "Gerenciar checklists" para criar ou copiar.' : '') + '</div>'; return html; }
+
+    var ordemCats = cats.map(function(c){ return c.id; });
+    var grupos = {};
+    doDia.forEach(function(m){ var cid = m.categoriaId || 'c0'; (grupos[cid] = grupos[cid] || []).push(m); });
+    Object.keys(grupos).sort(function(a,b){ var ia = ordemCats.indexOf(a), ib = ordemCats.indexOf(b); return (ia<0?99:ia) - (ib<0?99:ib); }).forEach(function(cid){
+      var cat = cats.find(function(c){ return c.id===cid; }) || {titulo:'SEM CATEGORIA', cor:'#CCCCCC'};
+      html += '<div class="cl-cat"><span class="cl-cat-dot" style="background:' + escapeHtml(cat.cor) + '"></span>' + escapeHtml(cat.titulo) + '</div>';
+      grupos[cid].sort(function(a,b){ return (+a.hora||0) - (+b.hora||0) || a.titulo.localeCompare(b.titulo); }).forEach(function(m){
+        var s = stat[m.id];
+        var pct = s.n ? Math.round(s.feitos/s.n*100) : 0;
+        html += '<button type="button" class="cl-card' + (clEhMeu(m) ? ' meu' : '') + '" data-cl-abrir="' + m.id + '" style="border-left-color:' + escapeHtml(cat.cor) + '">' +
+          '<div class="cl-card-top"><span class="cl-card-title">' + escapeHtml(m.titulo) + '</span>' + clBadge(s.k) + '</div>' +
+          '<div class="cl-card-sub">Responsável: <b>' + escapeHtml(m.responsavel||'—') + '</b>' + (m.hora!==undefined && m.hora!=='' ? ' · ' + clHoraTxt(m.hora) : '') + (clEhMeu(m) ? ' · <span class="cl-seu">É seu</span>' : '') + '</div>' +
+          '<div class="cl-bar"><div class="cl-bar-fill" style="width:' + pct + '%"></div></div>' +
+          '<div class="cl-card-prog">' + s.feitos + ' de ' + s.n + ' itens</div></button>';
+      });
     });
+    return html;
+  }
+
+  async function clHtmlCalendario(mods, unit, mesRef, diaSel){
+    var p = mesRef.split('-'); var ano = +p[0], mes = +p[1];
+    var primeiro = new Date(ano, mes-1, 1), qtd = new Date(ano, mes, 0).getDate();
+    var nomes = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    var hoje = clHoje();
+    var datas = []; for(var d=1; d<=qtd; d++){ datas.push(mesRef + '-' + String(d).padStart(2,'0')); }
+    var lidos = await Promise.all(datas.map(function(iso){ return iso>hoje ? Promise.resolve([]) : getData(clChaveExec(iso, unit), []); }));
+    var html = '<details class="cl-cal-box"' + (window.__clCalAberto ? ' open' : '') + '><summary>Calendário · ' + nomes[mes-1] + ' ' + ano + '</summary>';
+    html += '<div class="cl-cal-head"><button class="btn" data-cl-mes="-1" aria-label="Mês anterior">‹</button><b>' + nomes[mes-1] + ' ' + ano + '</b><button class="btn" data-cl-mes="1" aria-label="Próximo mês">›</button></div>';
+    html += '<div class="cl-cal">' + CL_DIAS.map(function(x){ return '<div class="cl-cal-h">' + x + '</div>'; }).join('');
+    for(var i=0; i<primeiro.getDay(); i++) html += '<div></div>';
+    datas.forEach(function(iso, idx){
+      var doDia = mods.filter(function(m){ return clAcontece(m, iso); });
+      var feitos = 0;
+      doDia.forEach(function(m){ var rec = lidos[idx].find(function(e){ return e.id===m.id; }); if(clStatus(m, rec, iso).k==='concluida') feitos++; });
+      var cor = '';
+      if(doDia.length && iso<=hoje){ cor = feitos===doDia.length ? 'ok' : (feitos>0 ? 'warn' : (iso<hoje ? 'bad' : '')); }
+      html += '<button class="cl-cal-dia ' + cor + (iso===diaSel ? ' sel' : '') + (iso===hoje ? ' hoje' : '') + '" data-cl-ir="' + iso + '">' + (idx+1) + '</button>';
+    });
+    html += '</div></details>';
+    return html;
+  }
+
+  function clLigarDia(main, mods, cats, unit, dia, admin){
+    var hoje = clHoje();
+    function ir(iso){ window.__clDia = iso; window.__clMes = iso.slice(0,7); renderChecklists(main); }
+    var a = main.querySelector('[data-cl-dia-ant]'); if(a) a.onclick = function(){ ir(clSomaDias(dia, -1)); };
+    var b = main.querySelector('[data-cl-dia-prox]'); if(b) b.onclick = function(){ ir(clSomaDias(dia, 1)); };
+    var h = main.querySelector('[data-cl-hoje]'); if(h) h.onclick = function(){ ir(hoje); };
+    var det = main.querySelector('.cl-cal-box'); if(det) det.addEventListener('toggle', function(){ window.__clCalAberto = det.open; });
+    main.querySelectorAll('[data-cl-ir]').forEach(function(x){ x.onclick = function(){ ir(x.getAttribute('data-cl-ir')); }; });
+    main.querySelectorAll('[data-cl-mes]').forEach(function(x){
+      x.onclick = function(ev){ ev.preventDefault(); var pp = (window.__clMes || dia.slice(0,7)).split('-'); var dt = new Date(+pp[0], +pp[1]-1+(+x.getAttribute('data-cl-mes')), 1); window.__clMes = dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0'); window.__clCalAberto = true; renderChecklists(main); };
+    });
+    main.querySelectorAll('[data-cl-abrir]').forEach(function(card){
+      card.onclick = function(){ clAbrirExecucao(main, card.getAttribute('data-cl-abrir'), unit, dia, admin); };
+    });
+  }
+
+  // Janela de execução: marcar itens, observação, finalizar.
+  async function clAbrirExecucao(main, modeloId, unit, dia, admin){
+    var base = await clCarregarBase();
+    var m = base.mods.find(function(x){ return x.id===modeloId; });
+    if(!m) return;
+    var hoje = clHoje();
+    var podeEditar = dia===hoje || admin;
+    var chave = clChaveExec(dia, unit);
+    var execs = await getDataFresh(chave, []);
+    var rec = execs.find(function(e){ return e.id===m.id; }) || {id:m.id, itens:{}, obs:''};
+    if(!rec.itens) rec.itens = {};
+    var quem = user.nome || labelRole(user.role);
+
+    var overlay = document.createElement('div');
+    overlay.className = 'form-modal-overlay';
+    document.body.appendChild(overlay);
+
+    async function gravar(r){
+      var all = await getDataFresh(chave, []);
+      var i = all.findIndex(function(e){ return e.id===r.id; });
+      if(i>-1) all[i] = r; else all.push(r);
+      var ok = await setData(chave, all);
+      if(!ok) throw new Error('falha ao salvar');
+    }
+    function desenhar(){
+      var s = clStatus(m, rec, dia);
+      var h = '<div class="form-modal-box cl-run">';
+      h += '<div class="cl-run-head"><div><div class="cl-run-title">' + escapeHtml(m.titulo) + '</div><div class="cl-card-sub">' + fmtDateBR(dia) + ' · Responsável: <b>' + escapeHtml(m.responsavel||'—') + '</b>' + (m.conferente ? ' · Conferente: ' + escapeHtml(m.conferente) : '') + '</div></div>' + clBadge(s.k) + '</div>';
+      if(m.descricao) h += '<div class="cl-run-desc">' + escapeHtml(m.descricao) + '</div>';
+      if(!podeEditar) h += '<div class="cl-aviso">Só dono e gerente alteram checklists de dias passados.</div>';
+      h += '<div class="cl-bar" style="margin:10px 0 4px;"><div class="cl-bar-fill" style="width:' + (s.n ? Math.round(s.feitos/s.n*100) : 0) + '%"></div></div><div class="cl-card-prog">' + s.feitos + ' de ' + s.n + ' itens</div>';
+      h += '<div class="cl-itens">';
+      m.itens.forEach(function(it){
+        var f = rec.itens[it.id];
+        h += '<label class="cl-item' + (f ? ' feito' : '') + '"><input type="checkbox" data-cl-item="' + it.id + '"' + (f ? ' checked' : '') + (podeEditar ? '' : ' disabled') + '>' +
+          '<span class="cl-item-txt"><span>' + escapeHtml(it.titulo) + '</span>' + (it.instrucao ? '<small class="cl-instr"><i class="ti ti-info-circle" aria-hidden="true"></i> ' + escapeHtml(it.instrucao) + '</small>' : '') +
+          (f ? '<small class="cl-quem">' + escapeHtml(f.por||'') + ' · ' + new Date(f.em).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + '</small>' : '') + '</span></label>';
+      });
+      h += '</div>';
+      h += '<div class="form-field" style="margin-top:12px;"><label for="cl-obs">Observação</label><textarea id="cl-obs" rows="2" class="grid-input wide" style="width:100%;"' + (podeEditar ? '' : ' disabled') + '>' + escapeHtml(rec.obs||'') + '</textarea></div>';
+      if(rec.finalizadoEm) h += '<div class="cl-card-prog" style="margin-top:8px;">Finalizado por ' + escapeHtml(rec.finalizadoPor||'—') + ' · ' + fmtDateTime(rec.finalizadoEm) + '</div>';
+      h += '<div class="cl-run-acoes"><button class="btn" id="cl-fechar">Fechar</button>' + (podeEditar && !rec.finalizadoEm && s.k!=='concluida' ? '<button class="btn primary" id="cl-finalizar">Finalizar checklist</button>' : '') + '</div>';
+      h += '</div>';
+      overlay.innerHTML = h;
+
+      overlay.querySelectorAll('[data-cl-item]').forEach(function(cb){
+        cb.onchange = async function(){
+          var id = cb.getAttribute('data-cl-item');
+          var antes = JSON.stringify(rec);
+          if(cb.checked) rec.itens[id] = {por:quem, em:new Date().toISOString()}; else delete rec.itens[id];
+          var st = clStatus(m, rec, dia);
+          if(st.k==='concluida' && !rec.finalizadoEm){ rec.finalizadoPor = quem; rec.finalizadoEm = new Date().toISOString(); }
+          if(st.k!=='concluida' && rec.finalizadoEm && dia===hoje){ delete rec.finalizadoPor; delete rec.finalizadoEm; }
+          desenhar();
+          try{ await gravar(rec); }
+          catch(e){ rec = JSON.parse(antes); showToast('Não consegui salvar. Tente de novo.', 'error'); desenhar(); }
+        };
+      });
+      var obs = overlay.querySelector('#cl-obs');
+      if(obs) obs.onchange = async function(){ rec.obs = obs.value.trim(); try{ await gravar(rec); }catch(e){ showToast('Não consegui salvar a observação.', 'error'); } };
+      overlay.querySelector('#cl-fechar').onclick = function(){ overlay.remove(); renderChecklists(main); };
+      var fin = overlay.querySelector('#cl-finalizar');
+      if(fin) fin.onclick = async function(){
+        var st = clStatus(m, rec, dia);
+        if(st.feitos<st.n && !(await showConfirm('Finalizar com ' + (st.n-st.feitos) + ' item(ns) sem marcar? O checklist fica como parcial.', 'Finalizar'))) return;
+        rec.finalizadoPor = quem; rec.finalizadoEm = new Date().toISOString();
+        try{ await gravar(rec); logAudit(unit, 'Finalizou checklist', m.titulo + ' · ' + dia); }catch(e){ showToast('Não consegui salvar.', 'error'); return; }
+        overlay.remove(); renderChecklists(main);
+      };
+    }
+    overlay.onclick = function(ev){ if(ev.target===overlay){ overlay.remove(); renderChecklists(main); } };
+    desenhar();
+  }
+
+  // ---------- Gerenciar ----------
+  function clHtmlGerenciar(mods, cats, unit){
+    var html = '<div class="cl-ger-acoes"><button class="btn primary" data-cl-novo><i class="ti ti-plus"></i> Criar checklist</button><button class="btn" data-cl-cats><i class="ti ti-tags"></i> Categorias</button>' +
+      (mods.length===0 && unit!=='unidade1' ? '<button class="btn" data-cl-copiar><i class="ti ti-copy"></i> Copiar do Tatuquara</button>' : '') + '</div>';
+    if(mods.length===0){ return html + '<div class="empty">Nenhum checklist nesta unidade ainda.</div>'; }
+    var grupos = {};
+    mods.forEach(function(m){ var cid = m.categoriaId || 'c0'; (grupos[cid] = grupos[cid] || []).push(m); });
+    var ordem = cats.map(function(c){ return c.id; });
+    Object.keys(grupos).sort(function(a,b){ var ia = ordem.indexOf(a), ib = ordem.indexOf(b); return (ia<0?99:ia) - (ib<0?99:ib); }).forEach(function(cid){
+      var cat = cats.find(function(c){ return c.id===cid; }) || {titulo:'SEM CATEGORIA', cor:'#CCCCCC'};
+      html += '<div class="cl-cat"><span class="cl-cat-dot" style="background:' + escapeHtml(cat.cor) + '"></span>' + escapeHtml(cat.titulo) + '</div>';
+      grupos[cid].sort(function(a,b){ return a.titulo.localeCompare(b.titulo); }).forEach(function(m){
+        html += '<div class="card cl-ger-card' + (m.ativo===false ? ' inativo' : '') + '">' +
+          '<div class="cl-card-top"><span class="cl-card-title">' + escapeHtml(m.titulo) + '</span>' + (m.ativo===false ? '<span class="cl-badge idle">Desativado</span>' : '') + '</div>' +
+          (m.descricao ? '<div class="cl-card-sub">' + escapeHtml(m.descricao) + '</div>' : '') +
+          '<div class="cl-ger-meta"><span><i class="ti ti-user"></i> ' + escapeHtml(m.responsavel||'—') + '</span><span><i class="ti ti-repeat"></i> ' + clRecorrenciaTxt(m) + '</span><span><i class="ti ti-clock"></i> ' + clHoraTxt(m.hora) + '</span><span><i class="ti ti-list-check"></i> ' + m.itens.length + ' itens</span></div>' +
+          '<div class="cl-ger-botoes"><button class="btn" data-cl-edit="' + m.id + '">Editar</button><button class="btn" data-cl-hist="' + m.id + '">Histórico</button></div></div>';
+      });
+    });
+    return html;
+  }
+
+  function clLigarGerenciar(main, base, unit){
+    var novo = main.querySelector('[data-cl-novo]'); if(novo) novo.onclick = function(){ clEditar(main, base, unit, null); };
+    var cts = main.querySelector('[data-cl-cats]'); if(cts) cts.onclick = function(){ clEditarCategorias(main, base); };
+    var cp = main.querySelector('[data-cl-copiar]');
+    if(cp) cp.onclick = async function(){
+      if(!(await showConfirm('Copiar todos os checklists do Tatuquara para esta unidade? Depois você ajusta o que for diferente.', 'Copiar'))) return;
+      var fonte = base.mods.filter(function(m){ return m.unit==='unidade1'; });
+      var copia = fonte.map(function(m){ var c = JSON.parse(JSON.stringify(m)); c.id = 'cl' + Date.now() + Math.random().toString(36).slice(2,6); c.unit = unit; c.desde = clHoje(); return c; });
+      var all = await getDataFresh('checklists-modelos', []);
+      copia.forEach(function(c){ all.push(c); });
+      if(await setData('checklists-modelos', all)){ logAudit(unit, 'Copiou checklists do Tatuquara', copia.length + ' checklists'); renderChecklists(main); }
+    };
+    main.querySelectorAll('[data-cl-edit]').forEach(function(b){ b.onclick = function(){ clEditar(main, base, unit, b.getAttribute('data-cl-edit')); }; });
+    main.querySelectorAll('[data-cl-hist]').forEach(function(b){ b.onclick = function(){ clHistorico(base, unit, b.getAttribute('data-cl-hist')); }; });
+  }
+
+  async function clHistorico(base, unit, id){
+    var m = base.mods.find(function(x){ return x.id===id; }); if(!m) return;
+    var hoje = clHoje();
+    var datas = []; for(var i=0; i<30; i++) datas.push(clSomaDias(hoje, -i));
+    var lidos = await Promise.all(datas.map(function(iso){ return getDataFresh(clChaveExec(iso, unit), []).catch(function(){ return []; }); }));
+    var linhas = '';
+    datas.forEach(function(iso, idx){
+      if(!clAcontece(m, iso)) return;
+      var rec = lidos[idx].find(function(e){ return e.id===m.id; });
+      var s = clStatus(m, rec, iso);
+      var quem = rec && rec.finalizadoPor ? escapeHtml(rec.finalizadoPor) : '—';
+      linhas += '<tr><td>' + fmtDateBR(iso) + ' (' + CL_DIAS[clDiaSemana(iso)] + ')</td><td>' + clBadge(s.k) + '</td><td class="num-cell">' + s.feitos + '/' + s.n + '</td><td>' + quem + '</td></tr>';
+    });
+    var overlay = document.createElement('div');
+    overlay.className = 'form-modal-overlay';
+    overlay.innerHTML = '<div class="form-modal-box"><div class="cl-run-title">Histórico · ' + escapeHtml(m.titulo) + '</div><div class="cl-card-sub" style="margin-bottom:10px;">Últimos 30 dias</div><div class="table-scroll"><table><thead><tr><th>Dia</th><th>Situação</th><th>Itens</th><th>Finalizou</th></tr></thead><tbody>' + (linhas || '<tr><td colspan="4">Nenhum dia programado.</td></tr>') + '</tbody></table></div><div class="cl-run-acoes"><button class="btn" id="cl-h-fechar">Fechar</button></div></div>';
+    document.body.appendChild(overlay);
+    overlay.querySelector('#cl-h-fechar').onclick = function(){ overlay.remove(); };
+    overlay.onclick = function(ev){ if(ev.target===overlay) overlay.remove(); };
+  }
+
+  async function clEditar(main, base, unit, id){
+    var existente = id ? base.mods.find(function(x){ return x.id===id; }) : null;
+    var m = existente ? JSON.parse(JSON.stringify(existente)) : {id:'cl' + Date.now() + Math.random().toString(36).slice(2,6), unit:unit, titulo:'', descricao:'', categoriaId:(base.cats[0]||{}).id || 'c0', responsavel:'', conferente:'', recorrencia:{tipo:'diaria', dias:[]}, hora:9, ativo:true, desde:clHoje(), itens:[]};
+    var usuarios = await getData('users-list', []);
+    var overlay = document.createElement('div');
+    overlay.className = 'form-modal-overlay';
+    document.body.appendChild(overlay);
+
+    function desenhar(){
+      var h = '<div class="form-modal-box"><div class="cl-run-title">' + (existente ? 'Editar checklist' : 'Novo checklist') + '</div>';
+      h += '<div class="form-field" style="margin-top:12px;"><label>Título</label><input id="cl-e-titulo" class="grid-input wide" style="width:100%;" value="' + escapeHtml(m.titulo) + '"></div>';
+      h += '<div class="form-field" style="margin-top:10px;"><label>Descrição</label><input id="cl-e-desc" class="grid-input wide" style="width:100%;" value="' + escapeHtml(m.descricao||'') + '"></div>';
+      h += '<div class="cl-e-grid"><div class="form-field"><label>Categoria</label><select id="cl-e-cat" class="grid-select" style="width:100%;">' + base.cats.map(function(c){ return '<option value="' + c.id + '"' + (c.id===m.categoriaId ? ' selected' : '') + '>' + escapeHtml(c.titulo) + '</option>'; }).join('') + '</select></div>';
+      h += '<div class="form-field"><label>Responsável</label><input id="cl-e-resp" list="cl-users" class="grid-input wide" style="width:100%;" value="' + escapeHtml(m.responsavel||'') + '"><datalist id="cl-users">' + usuarios.map(function(u){ return '<option value="' + escapeHtml(u.nome||u.username) + '">'; }).join('') + '</datalist></div>';
+      h += '<div class="form-field"><label>Conferente</label><input id="cl-e-conf" class="grid-input wide" style="width:100%;" value="' + escapeHtml(m.conferente||'') + '"></div>';
+      h += '<div class="form-field"><label>Horário</label><input id="cl-e-hora" type="time" class="grid-input wide" style="width:100%;" value="' + escapeHtml(clHoraTxt(m.hora)) + '"></div></div>';
+      h += '<div class="form-field" style="margin-top:10px;"><label>Recorrência</label><select id="cl-e-rec" class="grid-select" style="width:100%;"><option value="diaria"' + (m.recorrencia.tipo==='diaria' ? ' selected' : '') + '>Diária</option><option value="semanal"' + (m.recorrencia.tipo==='semanal' ? ' selected' : '') + '>Semanal</option></select></div>';
+      if(m.recorrencia.tipo==='semanal'){
+        h += '<div class="cl-dias">' + CL_DIAS.map(function(n, i){ return '<button type="button" class="cl-dia-btn' + (m.recorrencia.dias.indexOf(i)>-1 ? ' on' : '') + '" data-cl-dsem="' + i + '">' + n + '</button>'; }).join('') + '</div>';
+      }
+      h += '<div class="field-label">Itens do checklist</div><div id="cl-e-itens">';
+      m.itens.forEach(function(it, i){
+        h += '<div class="cl-e-item"><div class="cl-e-item-top"><span class="cl-e-n">' + (i+1) + '</span><input class="grid-input wide" style="flex:1; min-width:0;" data-cl-it-t="' + i + '" value="' + escapeHtml(it.titulo) + '" placeholder="O que precisa ser feito"><button class="btn" data-cl-it-up="' + i + '" aria-label="Subir"' + (i===0 ? ' disabled' : '') + '>↑</button><button class="btn" data-cl-it-dn="' + i + '" aria-label="Descer"' + (i===m.itens.length-1 ? ' disabled' : '') + '>↓</button><button class="btn" data-cl-it-rm="' + i + '" aria-label="Remover">✕</button></div>' +
+          '<input class="grid-input wide" style="width:100%; margin-top:6px;" data-cl-it-i="' + i + '" value="' + escapeHtml(it.instrucao||'') + '" placeholder="Instrução (opcional)"></div>';
+      });
+      h += '</div><button class="btn" id="cl-e-add" style="margin-top:8px;"><i class="ti ti-plus"></i> Adicionar item</button>';
+      h += '<label class="cl-ativo"><input type="checkbox" id="cl-e-ativo"' + (m.ativo!==false ? ' checked' : '') + '> Checklist ativo</label>';
+      h += '<div class="cl-run-acoes">' + (existente ? '<button class="btn" id="cl-e-del" style="margin-right:auto; color:var(--ember-dark);">Excluir</button>' : '') + '<button class="btn" id="cl-e-cancel">Cancelar</button><button class="btn primary" id="cl-e-salvar">Salvar</button></div></div>';
+      overlay.innerHTML = h;
+      ligar();
+    }
+    function ler(){
+      m.titulo = overlay.querySelector('#cl-e-titulo').value;
+      m.descricao = overlay.querySelector('#cl-e-desc').value;
+      m.categoriaId = overlay.querySelector('#cl-e-cat').value;
+      m.responsavel = overlay.querySelector('#cl-e-resp').value;
+      m.conferente = overlay.querySelector('#cl-e-conf').value;
+      var hv = overlay.querySelector('#cl-e-hora').value; m.hora = hv ? parseInt(hv.split(':')[0],10) + (parseInt(hv.split(':')[1],10)||0)/60 : '';
+      m.ativo = overlay.querySelector('#cl-e-ativo').checked;
+      overlay.querySelectorAll('[data-cl-it-t]').forEach(function(x){ m.itens[+x.getAttribute('data-cl-it-t')].titulo = x.value; });
+      overlay.querySelectorAll('[data-cl-it-i]').forEach(function(x){ m.itens[+x.getAttribute('data-cl-it-i')].instrucao = x.value; });
+    }
+    function ligar(){
+      overlay.querySelector('#cl-e-rec').onchange = function(ev){ ler(); m.recorrencia.tipo = ev.target.value; if(m.recorrencia.tipo==='semanal' && !m.recorrencia.dias.length) m.recorrencia.dias = [1]; desenhar(); };
+      overlay.querySelectorAll('[data-cl-dsem]').forEach(function(b){ b.onclick = function(){ ler(); var d = +b.getAttribute('data-cl-dsem'); var i = m.recorrencia.dias.indexOf(d); if(i>-1) m.recorrencia.dias.splice(i,1); else m.recorrencia.dias.push(d); desenhar(); }; });
+      overlay.querySelector('#cl-e-add').onclick = function(){ ler(); var n = 0; m.itens.forEach(function(it){ var k = parseInt(String(it.id).replace(/\D/g,''),10)||0; if(k>n) n = k; }); m.itens.push({id:'i' + (n+1), titulo:'', instrucao:''}); desenhar(); };
+      overlay.querySelectorAll('[data-cl-it-rm]').forEach(function(b){ b.onclick = function(){ ler(); m.itens.splice(+b.getAttribute('data-cl-it-rm'),1); desenhar(); }; });
+      overlay.querySelectorAll('[data-cl-it-up]').forEach(function(b){ b.onclick = function(){ ler(); var i = +b.getAttribute('data-cl-it-up'); var t = m.itens[i]; m.itens[i] = m.itens[i-1]; m.itens[i-1] = t; desenhar(); }; });
+      overlay.querySelectorAll('[data-cl-it-dn]').forEach(function(b){ b.onclick = function(){ ler(); var i = +b.getAttribute('data-cl-it-dn'); var t = m.itens[i]; m.itens[i] = m.itens[i+1]; m.itens[i+1] = t; desenhar(); }; });
+      overlay.querySelector('#cl-e-cancel').onclick = function(){ overlay.remove(); };
+      var del = overlay.querySelector('#cl-e-del');
+      if(del) del.onclick = async function(){
+        if(!(await showConfirm('Excluir este checklist? O histórico dele deixa de aparecer. Para só parar de usar, desative.', 'Excluir'))) return;
+        var all = await getDataFresh('checklists-modelos', []);
+        all = all.filter(function(x){ return x.id!==m.id; });
+        if(await setData('checklists-modelos', all)){ logAudit(unit, 'Excluiu checklist', existente.titulo); overlay.remove(); renderChecklists(main); }
+      };
+      overlay.querySelector('#cl-e-salvar').onclick = async function(){
+        ler();
+        if(!m.titulo.trim()){ showToast('Escreva o título do checklist.', 'error'); return; }
+        m.itens = m.itens.filter(function(it){ return it.titulo.trim(); });
+        if(!m.itens.length){ showToast('Coloque pelo menos um item.', 'error'); return; }
+        if(m.recorrencia.tipo==='semanal' && !m.recorrencia.dias.length){ showToast('Escolha ao menos um dia da semana.', 'error'); return; }
+        m.titulo = m.titulo.trim();
+        var all = await getDataFresh('checklists-modelos', []);
+        var i = all.findIndex(function(x){ return x.id===m.id; });
+        if(i>-1) all[i] = m; else all.push(m);
+        if(await setData('checklists-modelos', all)){ logAudit(unit, existente ? 'Editou checklist' : 'Criou checklist', m.titulo); overlay.remove(); renderChecklists(main); }
+      };
+    }
+    overlay.onclick = function(ev){ if(ev.target===overlay) overlay.remove(); };
+    desenhar();
+  }
+
+  function clEditarCategorias(main, base){
+    var cats = JSON.parse(JSON.stringify(base.cats));
+    var overlay = document.createElement('div');
+    overlay.className = 'form-modal-overlay';
+    document.body.appendChild(overlay);
+    function desenhar(){
+      var h = '<div class="form-modal-box"><div class="cl-run-title">Categorias</div><div class="cl-card-sub" style="margin-bottom:10px;">Agrupam os checklists por turno ou função.</div>';
+      cats.forEach(function(c, i){
+        h += '<div class="cl-cat-row"><input type="color" data-cl-c-cor="' + i + '" value="' + escapeHtml(c.cor) + '"><input class="grid-input wide" style="flex:1; min-width:0;" data-cl-c-t="' + i + '" value="' + escapeHtml(c.titulo) + '"><button class="btn" data-cl-c-rm="' + i + '" aria-label="Remover">✕</button></div>';
+      });
+      h += '<button class="btn" id="cl-c-add" style="margin-top:8px;"><i class="ti ti-plus"></i> Nova categoria</button>';
+      h += '<div class="cl-run-acoes"><button class="btn" id="cl-c-cancel">Cancelar</button><button class="btn primary" id="cl-c-salvar">Salvar</button></div></div>';
+      overlay.innerHTML = h;
+      function ler(){
+        overlay.querySelectorAll('[data-cl-c-t]').forEach(function(x){ cats[+x.getAttribute('data-cl-c-t')].titulo = x.value; });
+        overlay.querySelectorAll('[data-cl-c-cor]').forEach(function(x){ cats[+x.getAttribute('data-cl-c-cor')].cor = x.value; });
+      }
+      overlay.querySelector('#cl-c-add').onclick = function(){ ler(); cats.push({id:'c' + Date.now(), titulo:'NOVA CATEGORIA', cor:'#DDDDDD'}); desenhar(); };
+      overlay.querySelectorAll('[data-cl-c-rm]').forEach(function(b){ b.onclick = function(){
+        ler(); var c = cats[+b.getAttribute('data-cl-c-rm')];
+        if(base.mods.some(function(mm){ return mm.categoriaId===c.id; })){ showToast('Há checklists nesta categoria. Mude a categoria deles antes.', 'error'); return; }
+        cats.splice(+b.getAttribute('data-cl-c-rm'), 1); desenhar();
+      }; });
+      overlay.querySelector('#cl-c-cancel').onclick = function(){ overlay.remove(); };
+      overlay.querySelector('#cl-c-salvar').onclick = async function(){
+        ler(); cats = cats.filter(function(c){ return c.titulo.trim(); });
+        if(await setData('checklists-categorias', cats)){ overlay.remove(); renderChecklists(main); }
+      };
+    }
+    overlay.onclick = function(ev){ if(ev.target===overlay) overlay.remove(); };
+    desenhar();
   }
 
   // ============ AVALIAÇÕES (supervisor avalia; dono/gerente acompanham) ============
@@ -5772,7 +6237,7 @@
       'motoboys-turno-status','motoboys-turno-removidos','caixa-fechamento','caixa-fechamento-status','conteudo','nav-permissions','avaliacoes',
       'colaboradores-avaliacao','insumos-cadastro','insumos-nomes','insumos-precos','checklist-status','audit-log','users-list',
       'pedidos-folga','atestados-colaborador','sugestoes-ideias','sugestoes-compras','whatsapp-contatos','cargos-personalizados','producao-diaria',
-      'producao-diaria-fixas','producao-diaria-removidos','bebidas-cadastro','bebidas-fechamentos','bebidas-fechamento-status','recebimentos-anexos','desperdicio-registros','itens-alochefia','colab-fichas','colab-docs-registros'];
+      'producao-diaria-fixas','producao-diaria-removidos','bebidas-cadastro','bebidas-fechamentos','bebidas-fechamento-status','recebimentos-anexos','checklists-categorias','checklists-modelos','desperdicio-registros','itens-alochefia','colab-fichas','colab-docs-registros'];
 
     document.getElementById('limpar-rendimentos').onclick = async function(){
       var todosItens = await getConteudo();
